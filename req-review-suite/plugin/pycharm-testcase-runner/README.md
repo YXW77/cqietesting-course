@@ -11,6 +11,15 @@
 3. 重启 PyCharm，右侧出现 `TestCaseRunner` 工具窗口
 
 构建依赖：JDK 11+（`JDK_HOME`）、PyCharm 安装目录的 `lib`（`PYCHARM_LIB`）。不联网、不需要 gradle。
+编译 PyCharm 2026.2 插件时推荐直接用 IDE 自带的 JBR 编译，避免 JDK 版本低于平台 jar 的字节码版本：
+
+```powershell
+$env:JDK_HOME   = "C:\Program Files\JetBrains\PyCharm 2026.2.4\jbr"
+$env:PYCHARM_LIB = "C:\Program Files\JetBrains\PyCharm 2026.2.4\lib"
+powershell -ExecutionPolicy Bypass -File build.ps1
+```
+
+JBR 里只有 `javac` 没有 `jar`，脚本会自动回退去找 `JAVA_HOME` 或 `C:\Program Files\Java\jdk-19` 下的 `jar.exe`。
 
 ## 使用
 
@@ -55,8 +64,9 @@
 ## 已知限制（请如实告知学生）
 
 - 密码明文保存在 IDE 配置目录 `cqie-testcase-zentao.xml`，仅适用于教学与内网环境
-- 适配 `since-build 212`（PyCharm 2021.2.x）；更高版本需调整 `plugin.xml` 的 `until-build` 后重编
-- 已验证：Java 编译通过、jar 内含 `META-INF/plugin.xml` 与全部 class、JSON 读写回环正确；**未在 IDE 内做人工点击验证**，首次使用请按住上面的步骤逐条试
+- 兼容区间 `since-build 223` ～ `until-build 262.*`（PyCharm 2022.3 ～ 2026.2）。本仓库的 `v1.1.0` 是按 PyCharm 2026.2.4（`PY-262.11879.98`）的平台 jar 重新编译的；旧版 `v1.0.0` 只声明了 212，在 2026.x 上会因「不兼容」被拒绝安装
+- 已验证：在 PyCharm 2026.2.4 的 `lib/*` 上编译通过（无报错、无 `[removal]` 告警）、jar 内含 `META-INF/plugin.xml` 与全部 class、字节码为 Java 11（major 55，可在 JBR 25 上运行）；**未在 IDE 内做人工点击验证**，首次使用请按住上面的步骤逐条试
+- 换 IDE 大版本（如 2026.3 / 263）时，改 `plugin.xml` 的 `until-build` 后按同样的方式重编即可，源码本身不依赖具体版本
 - 插件只回写用例模型内字段，自定义扩展字段会原样保留但不显示
 
 ## 目录

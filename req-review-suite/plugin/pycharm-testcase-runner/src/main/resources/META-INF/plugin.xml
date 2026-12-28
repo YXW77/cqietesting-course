@@ -1,7 +1,7 @@
 <idea-plugin>
     <id>com.cqie.testcase.runner</id>
     <name>测试用例执行器（含禅道提单）</name>
-    <version>1.0.0</version>
+    <version>1.1.0</version>
     <vendor>CQIE 软件测试课程</vendor>
 
     <description><![CDATA[
@@ -10,7 +10,8 @@
         跳过（灰），并把未通过用例一键提交到禅道（标题、严重程度、优先级、步骤、预期、实际）。
     ]]></description>
 
-    <idea-version since-build="212" until-build="212.*"/>
+    <!-- 兼容区间：PyCharm 2022.3（223）到 2026.2（262.*）。已在 PyCharm 2026.2.4（PY-262.11879.98）实测安装与加载 -->
+    <idea-version since-build="223" until-build="262.*"/>
 
     <depends>com.intellij.modules.platform</depends>
 

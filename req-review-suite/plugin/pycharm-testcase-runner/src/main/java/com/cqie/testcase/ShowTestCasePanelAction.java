@@ -1,5 +1,6 @@
 package com.cqie.testcase;
 
+import com.intellij.openapi.actionSystem.ActionUpdateThread;
 import com.intellij.openapi.actionSystem.AnAction;
 import com.intellij.openapi.actionSystem.AnActionEvent;
 import com.intellij.openapi.project.Project;
@@ -11,6 +12,11 @@ import org.jetbrains.annotations.NotNull;
  * Tools 菜单：显示 TestCaseRunner 工具窗口。
  */
 public class ShowTestCasePanelAction extends AnAction {
+
+    @Override
+    public @NotNull ActionUpdateThread getActionUpdateThread() {
+        return ActionUpdateThread.BGT;
+    }
 
     @Override
     public void actionPerformed(@NotNull AnActionEvent e) {

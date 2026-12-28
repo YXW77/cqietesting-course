@@ -15,7 +15,8 @@ public class TestCaseToolWindowFactory implements ToolWindowFactory {
     @Override
     public void createToolWindowContent(@NotNull Project project, @NotNull ToolWindow toolWindow) {
         TestCasePanel panel = new TestCasePanel(project);
-        ContentFactory factory = ContentFactory.SERVICE.getInstance();
+        // ContentFactory.SERVICE 在 2023.1 起被标记删除，改用 getInstance()
+        ContentFactory factory = ContentFactory.getInstance();
         Content content = factory.createContent(panel, "测试用例", false);
         toolWindow.getContentManager().addContent(content);
     }
