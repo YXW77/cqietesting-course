@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>需求评审结果汇总 · 249970944 杨学文</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --ink:#0f172a; --ink2:#334155; --muted:#64748b; --line:#e2e8f0;
+    --bg:#f6f8fb; --card:#fff; --brand:#1d4ed8; --brand2:#0ea5e9;
+    --ok:#15803d; --warn:#b45309; --bad:#b91c1c; --chip:#eef2ff;
+  }
+  body{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 20px 64px}
+  header{background:linear-gradient(120deg,#0f172a 0%,#12306b 55%,#0b6a8f 100%);color:#fff;padding:40px 0 34px;margin-bottom:-28px}
+  header .wrap{padding-bottom:0}
+  .eyebrow{font-size:13px;letter-spacing:.22em;color:#9cc5ff;text-transform:uppercase}
+  h1{font-size:32px;font-weight:700;margin:10px 0 8px;letter-spacing:.5px}
+  .sub{color:#c7d7ee;font-size:14px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .chip{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);padding:5px 12px;border-radius:999px;font-size:12.5px;color:#e6efff}
+  .kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:44px}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:0 2px 10px rgba(15,23,42,.05)}
+  .kpi .lbl{font-size:12.5px;color:var(--muted)}
+  .kpi .val{font-size:28px;font-weight:700;margin-top:2px;font-variant-numeric:tabular-nums}
+  .kpi .val small{font-size:13px;font-weight:500;color:var(--muted);margin-left:3px}
+  .tabs{display:flex;gap:6px;margin:26px 0 18px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+  .tab{padding:9px 16px;border:none;background:none;font-size:14px;color:var(--ink2);cursor:pointer;border-bottom:2px solid transparent;font-weight:500}
+  .tab.on{color:var(--brand);border-bottom-color:var(--brand);font-weight:700}
+  .view{display:none}.view.on{display:block}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin-bottom:18px;box-shadow:0 2px 10px rgba(15,23,42,.04)}
+  .card h2{font-size:17px;font-weight:700;margin-bottom:4px}
+  .card .hint{font-size:12.5px;color:var(--muted);margin-bottom:16px}
+  .two{display:grid;grid-template-columns:1.05fr .95fr;gap:18px}
+  .donut-row{display:flex;align-items:center;gap:26px}
+  .donut{width:150px;height:150px;border-radius:50%;position:relative;flex:0 0 auto}
+  .donut::after{content:"";position:absolute;inset:22px;background:#fff;border-radius:50%}
+  .donut .mid{position:absolute;inset:0;display:grid;place-content:center;text-align:center;z-index:2}
+  .donut .mid b{font-size:26px;line-height:1}
+  .donut .mid span{font-size:11.5px;color:var(--muted)}
+  .legend{font-size:13px;color:var(--ink2);display:grid;gap:7px}
+  .legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:7px}
+  .bar{display:grid;grid-template-columns:96px 1fr 46px;align-items:center;gap:10px;font-size:13px;margin-bottom:9px}
+  .bar .nm{color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bar .track{height:11px;background:#eef2f7;border-radius:6px;overflow:hidden}
+  .bar .fill{height:100%;border-radius:6px;background:linear-gradient(90deg,#2563eb,#22b8cf)}
+  .bar .fill.warn{background:linear-gradient(90deg,#f59e0b,#f97316)}
+  .bar .fill.bad{background:linear-gradient(90deg,#ef4444,#b91c1c)}
+  .bar .num{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink2)}
+  .stack{display:flex;height:26px;border-radius:7px;overflow:hidden;margin:6px 0 10px}
+  .stack div{display:grid;place-content:center;font-size:11.5px;color:#fff;font-weight:600}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--muted);font-weight:600;font-size:12px;background:#f8fafc;white-space:nowrap}
+  tr:last-child td{border-bottom:none}
+  .badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:600;white-space:nowrap}
+  .b-阻断{background:#fee2e2;color:#991b1b}
+  .b-严重{background:#ffedd5;color:#9a3412}
+  .b-一般{background:#fef9c3;color:#854d0e}
+  .b-建议{background:#e0f2fe;color:#075985}
+  .v-退回修改{background:#fee2e2;color:#991b1b}
+  .v-有条件通过{background:#fef3c7;color:#92400e}
+  .v-通过{background:#dcfce7;color:#166534}
+  .doc{border:1px solid var(--line);border-radius:12px;margin-bottom:12px;overflow:hidden;background:#fff}
+  .doc summary{cursor:pointer;padding:14px 18px;display:flex;align-items:center;gap:12px;list-style:none;background:#fbfdff}
+  .doc summary::-webkit-details-marker{display:none}
+  .doc summary:hover{background:#f4f8ff}
+  .doc .idx{width:26px;height:26px;border-radius:7px;background:var(--chip);color:var(--brand);display:grid;place-content:center;font-size:12px;font-weight:700;flex:0 0 auto}
+  .doc .nm{font-weight:600;font-size:14.5px;flex:1 1 auto}
+  .doc .nm em{font-style:normal;color:var(--muted);font-weight:400;font-size:12px;margin-left:8px}
+  .doc .sc{font-variant-numeric:tabular-nums;font-weight:700;font-size:15px}
+  .doc .bef{font-size:12px;color:#94a3b8;font-variant-numeric:tabular-nums}
+  .doc .body{padding:6px 18px 18px}
+  .dimrow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 20px;margin:12px 0 16px}
+  .mini{font-size:12.5px;color:var(--ink2)}
+  .mini .t{display:flex;justify-content:space-between;margin-bottom:3px}
+  .mini .tr{height:6px;background:#eef2f7;border-radius:4px;overflow:hidden}
+  .mini .fi{height:100%;border-radius:4px;background:#3b82f6}
+  .ev{color:var(--muted);font-size:12.5px;margin-top:3px}
+  .note{font-size:12.5px;color:var(--muted);background:#f8fafc;border-left:3px solid #cbd5e1;padding:10px 14px;border-radius:0 8px 8px 0}
+  footer{margin-top:28px;font-size:12px;color:var(--muted);text-align:center}
+  @media (max-width:880px){
+    .kpis{grid-template-columns:repeat(2,1fr)}
+    .two{grid-template-columns:1fr}
+    .dimrow{grid-template-columns:1fr 1fr}
+    h1{font-size:24px}
+  }
+  @media print{
+    body{background:#fff}
+    .tabs{display:none}
+    .view{display:block !important}
+    .doc .body{display:block !important}
+    header{background:#12306b !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="eyebrow">Requirement Review Summary</div>
+    <h1>需求评审结果汇总</h1>
+    <div class="sub">患者术后随访管理系统 · 需求细化文档全量评审（16 份）</div>
+    <div class="chips">
+      <span class="chip">学号 249970944</span>
+      <span class="chip">姓名 杨学文</span>
+      <span class="chip">行政班级 24级软工14班</span>
+      <span class="chip">教学班 24级软测3班</span>
+      <span class="chip" id="dateChip"></span>
+    </div>
+  </div>
+</header>
+<div class="wrap">
+  <div class="kpis" id="kpis"></div>
+  <div class="tabs">
+    <button class="tab on" data-v="overview">总览</button>
+    <button class="tab" data-v="rules">共性问题</button>
+    <button class="tab" data-v="docs">文档明细</button>
+    <button class="tab" data-v="method">评审说明</button>
+  </div>
+
+  <section class="view on" id="overview">
+    <div class="two">
+      <div class="card">
+        <h2>评审结论分布</h2>
+        <div class="hint">门禁规则：存在阻断项或严重项 ≥5 即退回修改</div>
+        <div class="donut-row">
+          <div class="donut" id="donut"><div class="mid" id="donutMid"></div></div>
+          <div class="legend" id="legend"></div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>问题级别构成</h2>
+        <div class="hint">按阻断／严重／一般／建议四级统计全部问题</div>
+        <div id="sevStack"></div>
+        <div class="legend" id="sevLegend"></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>各模块评分</h2>
+      <div class="hint">总分 100，低于 80 为退回修改；条形颜色表示区间（绿≥85，黄 80–85，红&lt;80）</div>
+      <div id="scoreBars"></div>
+    </div>
+    <div class="card">
+      <h2>六维度平均分</h2>
+      <div class="hint">16 份文档在六个质量维度上的平均得分，用于定位系统性短板</div>
+      <div id="dimBars"></div>
+    </div>
+    <div class="card">
+      <h2>整改前后对比</h2>
+      <div class="hint">按本轮评审报告逐条整改后的结论与分数变化，整改前为 2026-12-28 首轮机械扫描结果</div>
+      <table id="cmpTable"></table>
+    </div>
+  </section>
+
+  <section class="view" id="rules">
+    <div class="card">
+      <h2>共性问题清单</h2>
+      <div class="hint">同一规则命中多份文档时合并展示，按级别与命中次数排序；优先整改命中次数高的严重项</div>
+      <table id="ruleTable"></table>
+    </div>
+    <div class="card">
+      <h2>按优先级整改建议</h2>
+      <div class="hint">依据规则命中频次给出的整改顺序，逐项落到文档相应章节</div>
+      <div id="advice"></div>
+    </div>
+  </section>
+
+  <section class="view" id="docs">
+    <div class="card">
+      <h2>逐份文档评审结果</h2>
+      <div class="hint">点击标题展开问题清单，含规则编号、行号、证据原文与整改建议</div>
+      <div id="docList"></div>
+    </div>
+  </section>
+
+  <section class="view" id="method">
+    <div class="card">
+      <h2>评审方法与判定口径</h2>
+      <div class="hint">依据课程仓库 req-review-suite 的需求评审规则引擎执行</div>
+      <div id="methodBody"></div>
+    </div>
+  </section>
+
+  <footer id="footer"></footer>
+</div>
+
+<script>
+const DATA = {"docs": [{"module": "人工咨询服务", "file": "人工咨询服务需求细化文档.md", "path": "..\\..\\20261224\\人工咨询服务需求细化文档.md", "verdict": "通过", "total": 100.0, "counts": {"阻断": 0, "严重": 0, "一般": 0, "建议": 0}, "dims": {"结构与完整性": 100, "无歧义与一致性": 100, "可验证与可测试": 100, "数据与约束": 100, "非功能与安全": 100, "可追溯与变更受控": 100}, "findings": [], "date": "2026-12-28", "before": ["退回修改", 85.2, 8], "dir": "20261224"}, {"module": "公益活动信息发布", "file": "公益活动信息发布需求细化文档.md", "path": "..\\..\\20261224\\公益活动信息发布需求细化文档.md", "verdict": "通过", "total": 100.0, "counts": {"阻断": 0, "严重": 0, "一般": 0, "建议": 0}, "dims": {"结构与完整性": 100, "无歧义与一致性": 100, "可验证与可测试": 100, "数据与约束": 100, "非功能与安全": 100, "可追溯与变更受控": 100}, "findings": [], "date": "2026-12-28", "before": ["退回修改", 86.8, 8], "dir": "20261224"}, {"module": "医护基本信息", "file": "医护基本信息需求细化文档-249970944-杨学文.md", "path": "..\\..\\20261222\\医护基本信息需求细化文档-249970944-杨学文.md", "verdict": "通过", "total": 100.0, "counts": {"阻断": 0, "严重": 0, "一般": 0, "建议": 0}, "dims": {"结构与完整性": 100, "无歧义与一致性": 100, "可验证与可测试": 100, "数据与约束": 100, "非功能与安全": 100, "可追溯与变更受控": 100}, "findings": [], "date": "2026-12-28", "before": ["有条件通过", 89.4, 8], "dir": "20261222"}, {"module": "医院管理", "file": "医院管理需求细化文档-249970944-杨学文.md", "path": "..\\..\\20261222\\医院管理需求细化文档-249970944-杨学文.md", "verdict": "通过", "total": 100.0, "counts": {"阻断": 0, "严重": 0, "一般": 0, "建议": 0}, "dims": {"结构与完整性": 100, "无歧义与一致性": 100, "可验证与可测试": 100, "数据与约束": 100, "非功能与安全": 100, "可追溯与变更受控": 100}, "findings": [], "date": "2026-12-28", "before": ["退回修改", 83.2, 10], "dir": "20261222"}, {"module": "参数配置", "file": "参数配置需求细化文档-249970944-杨学文.md", "path": "..\\..\\20261222\\参数配置需求细化文档-249970944-杨学文.md", "verdict": "通过", "total": 100.0, "counts": {"阻断": 0, "严重": 0, "一般": 0, "建议": 0}, "dims": {"结构与完整性": 100, "无歧义与一致性": 100, "可验证与可测试": 100, "数据与约束": 100, "非功能与安全": 100, "可追溯与变更受控": 100}, "findings": [], "date": "2026-12-28", "before": ["退回修改", 86.5, 10], "dir": "20261222"}, {"module": "宣教知识管理", "file": "宣教知识管理需求细化文档.md", "path": "..\\..\\20261224\\宣教知识管理需求细化文档.md", "verdict": "通过", "total": 100.0, "counts": {"阻断": 0, "严重": 0, "一般": 0, "建议": 0}, "dims": {"结构与完整性": 100, "无歧义与一致性": 100, "可验证与可测试": 100, "数据与约束": 100, "非功能与安全": 100, "可追溯与变更受控": 100}, "findings": [], "date": "2026-12-28", "before": ["有条件通过", 87.7, 7], "dir": "20261224"}, {"module": "家属管理", "file": "家属管理需求细化文档.md", "path": "..\\..\\20261223\\家属管理需求细化文档.md", "verdict": "通过", "total": 100.0, "counts": {"阻断": 0, "严重": 0, "一般": 0, "建议": 0}, "dims": {"结构与完整性": 100, "无歧义与一致性": 100, "可验证与可测试": 100, "数据与约束": 100, "非功能与安全": 100, "可追溯与变更受控": 100}, "findings": [], "date": "2026-12-28", "before": ["退回修改", 83.8, 9], "dir": "20261223"}, {"module": "录入手术信息", "file": "录入手术信息需求细化文档.md", "path": "..\\..\\20261223\\录入手术信息需求细化文档.md", "verdict": "通过", "total": 100.0, "counts": {"阻断": 0, "严重": 0, "一般": 0, "建议": 0}, "dims": {"结构与完整性": 100, "无歧义与一致性": 100, "可验证与可测试": 100, "数据与约束": 100, "非功能与安全": 100, "可追溯与变更受控": 100}, "findings": [], "date": "2026-12-28", "before": ["退回修改", 86.5, 8], "dir": "20261223"}, {"module": "患者列表", "file": "患者列表需求细化文档-249970944-杨学文.md", "path": "..\\..\\20261222\\患者列表需求细化文档-249970944-杨学文.md", "verdict": "通过", "total": 100.0, "counts": {"阻断": 0, "严重": 0, "一般": 0, "建议": 0}, "dims": {"结构与完整性": 100, "无歧义与一致性": 100, "可验证与可测试": 100, "数据与约束": 100, "非功能与安全": 100, "可追溯与变更受控": 100}, "findings": [], "date": "2026-12-28", "before": ["退回修改", 85.6, 9], "dir": "20261222"}, {"module": "患者基本信息", "file": "患者基本信息需求细化文档.md", "path": "..\\..\\20261223\\患者基本信息需求细化文档.md", "verdict": "通过", "total": 100.0, "counts": {"阻断": 0, "严重": 0, "一般": 0, "建议": 0}, "dims": {"结构与完整性": 100, "无歧义与一致性": 100, "可验证与可测试": 100, "数据与约束": 100, "非功能与安全": 100, "可追溯与变更受控": 100}, "findings": [], "date": "2026-12-28", "before": ["退回修改", 84.7, 8], "dir": "20261223"}, {"module": "手术信息管理", "file": "手术信息管理需求细化文档.md", "path": "..\\..\\20261223\\手术信息管理需求细化文档.md", "verdict": "通过", "total": 100.0, "counts": {"阻断": 0, "严重": 0, "一般": 0, "建议": 0}, "dims": {"结构与完整性": 100, "无歧义与一致性": 100, "可验证与可测试": 100, "数据与约束": 100, "非功能与安全": 100, "可追溯与变更受控": 100}, "findings": [], "date": "2026-12-28", "before": ["退回修改", 83.7, 8], "dir": "20261223"}, {"module": "用户模块", "file": "用户模块需求细化文档-249970944-杨学文.md", "path": "..\\..\\20261222\\用户模块需求细化文档-249970944-杨学文.md", "verdict": "通过", "total": 100.0, "counts": {"阻断": 0, "严重": 0, "一般": 0, "建议": 0}, "dims": {"结构与完整性": 100, "无歧义与一致性": 100, "可验证与可测试": 100, "数据与约束": 100, "非功能与安全": 100, "可追溯与变更受控": 100}, "findings": [], "date": "2026-12-28", "before": ["退回修改", 85.6, 9], "dir": "20261222"}, {"module": "科室管理", "file": "科室管理需求细化文档-249970944-杨学文.md", "path": "..\\..\\20261222\\科室管理需求细化文档-249970944-杨学文.md", "verdict": "通过", "total": 100.0, "counts": {"阻断": 0, "严重": 0, "一般": 0, "建议": 0}, "dims": {"结构与完整性": 100, "无歧义与一致性": 100, "可验证与可测试": 100, "数据与约束": 100, "非功能与安全": 100, "可追溯与变更受控": 100}, "findings": [], "date": "2026-12-28", "before": ["退回修改", 88.2, 7], "dir": "20261222"}, {"module": "调查问卷管理", "file": "调查问卷管理需求细化文档.md", "path": "..\\..\\20261223\\调查问卷管理需求细化文档.md", "verdict": "通过", "total": 100.0, "counts": {"阻断": 0, "严重": 0, "一般": 0, "建议": 0}, "dims": {"结构与完整性": 100, "无歧义与一致性": 100, "可验证与可测试": 100, "数据与约束": 100, "非功能与安全": 100, "可追溯与变更受控": 100}, "findings": [], "date": "2026-12-28", "before": ["退回修改", 86.8, 8], "dir": "20261223"}, {"module": "问卷题目管理", "file": "问卷题目管理需求细化文档.md", "path": "..\\..\\20261223\\问卷题目管理需求细化文档.md", "verdict": "通过", "total": 100.0, "counts": {"阻断": 0, "严重": 0, "一般": 0, "建议": 0}, "dims": {"结构与完整性": 100, "无歧义与一致性": 100, "可验证与可测试": 100, "数据与约束": 100, "非功能与安全": 100, "可追溯与变更受控": 100}, "findings": [], "date": "2026-12-28", "before": ["有条件通过", 87.1, 8], "dir": "20261223"}, {"module": "随访记录", "file": "随访记录需求细化文档.md", "path": "..\\..\\20261224\\随访记录需求细化文档.md", "verdict": "通过", "total": 100.0, "counts": {"阻断": 0, "严重": 0, "一般": 0, "建议": 0}, "dims": {"结构与完整性": 100, "无歧义与一致性": 100, "可验证与可测试": 100, "数据与约束": 100, "非功能与安全": 100, "可追溯与变更受控": 100}, "findings": [], "date": "2026-12-28", "before": ["有条件通过", 87.1, 8], "dir": "20261224"}], "rules": [], "dims": ["结构与完整性", "无歧义与一致性", "可验证与可测试", "数据与约束", "非功能与安全", "可追溯与变更受控"], "summary": {"total_docs": 16, "avg": 100.0, "pass": 16, "cond": 0, "back": 0, "findings": 0, "sev": {"阻断": 0, "严重": 0, "一般": 0, "建议": 0}}, "meta": {"student": "杨学文", "sid": "249970944", "cls": "24级软工14班", "teach": "24级软测3班", "project": "患者术后随访管理系统", "date": "2026-12-28"}};
+
+const sevColor = {'阻断':'#991b1b','严重':'#ea580c','一般':'#eab308','建议':'#0284c7'};
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+// 日期与标题
+$('dateChip').textContent = '评审日期 ' + DATA.meta.date;
+
+// KPI
+const s = DATA.summary;
+$('kpis').innerHTML = [
+  ['评审文档', s.total_docs, '份'],
+  ['平均总分', s.avg, '分'],
+  ['通过 / 有条件通过', s.cond + s.pass, '份'],
+  ['退回修改', s.back, '份'],
+  ['问题总数', s.findings, '条']
+].map(([l,v,u]) => `<div class="kpi"><div class="lbl">${l}</div><div class="val">${v}<small>${u}</small></div></div>`).join('');
+
+// 结论环形图
+const total = s.total_docs;
+let acc = 0;
+const segs = [['通过','#16a34a',s.pass],['有条件通过','#d97706',s.cond],['退回修改','#dc2626',s.back]];
+const stops = segs.map(([n,c,v]) => {
+  const from = acc / total * 360; acc += v;
+  const to = acc / total * 360;
+  return `${c} ${from}deg ${to}deg`;
+}).join(',');
+$('donut').style.background = `conic-gradient(${stops})`;
+$('donutMid').innerHTML = `<b>${s.total_docs}</b><span>份文档</span>`;
+$('legend').innerHTML = segs.map(([n,c,v]) =>
+  `<div><i style="background:${c}"></i>${n} <b>${v}</b> 份</div>`).join('');
+
+// 级别堆叠
+const sev = s.sev;
+const sevTotal = Object.values(sev).reduce((a,b)=>a+b,0) || 1;
+$('sevStack').innerHTML = '<div class="stack">' + Object.entries(sev).map(([k,v]) =>
+  v ? `<div style="width:${v/sevTotal*100}%;background:${sevColor[k]}">${v}</div>` : '').join('') + '</div>';
+$('sevLegend').innerHTML = Object.entries(sev).map(([k,v]) =>
+  `<div><i style="background:${sevColor[k]}"></i>${k}级 <b>${v}</b> 条</div>`).join('');
+
+// 模块评分
+const sorted = [...DATA.docs].sort((a,b)=>b.total-a.total);
+$('scoreBars').innerHTML = sorted.map(d => {
+  const cls = d.total >= 85 ? '' : (d.total >= 80 ? 'warn' : 'bad');
+  return `<div class="bar"><div class="nm" title="${esc(d.module)}">${esc(d.module)}</div>
+    <div class="track"><div class="fill ${cls}" style="width:${d.total}%"></div></div>
+    <div class="num">${d.total}</div></div>`;
+}).join('');
+
+// 维度平均
+const dimAvg = DATA.dims.map(k => {
+  const v = DATA.docs.reduce((a,d)=>a+d.dims[k],0)/DATA.docs.length;
+  return [k, Math.round(v*10)/10];
+});
+$('dimBars').innerHTML = dimAvg.map(([k,v]) => {
+  const cls = v >= 85 ? '' : (v >= 80 ? 'warn' : 'bad');
+  return `<div class="bar" style="grid-template-columns:150px 1fr 52px"><div class="nm">${k}</div>
+    <div class="track"><div class="fill ${cls}" style="width:${v}%"></div></div>
+    <div class="num">${v}</div></div>`;
+}).join('');
+
+// 共性问题表
+$('ruleTable').innerHTML = '<thead><tr><th>规则编号</th><th>级别</th><th>命中</th><th>问题</th><th>整改建议</th><th>涉及文档</th></tr></thead><tbody>' +
+  DATA.rules.map(r => `<tr>
+    <td><code style="font-family:ui-monospace,monospace;font-size:12px;color:#0f172a">${r.rule}</code></td>
+    <td><span class="badge b-${r.severity}">${r.severity}</span></td>
+    <td style="white-space:nowrap">${r.n} 份</td>
+    <td>${esc(r.message)}</td>
+    <td>${esc(r.suggestion)}</td>
+    <td style="font-size:12px;color:#64748b">${r.docs.length > 6 ? r.docs.slice(0,6).join('、') + ' 等' : r.docs.join('、')}</td>
+  </tr>`).join('') + '</tbody>';
+
+// 整改建议：取前 6 条严重规则
+const topRules = DATA.rules.filter(r => r.severity === '严重').slice(0, 6);
+$('advice').innerHTML = '<table><thead><tr><th style="width:44px">顺序</th><th>整改事项</th><th style="width:110px">影响文档</th><th style="width:230px">落地位置</th></tr></thead><tbody>' +
+  topRules.map((r,i) => `<tr><td>${i+1}</td><td><b>${esc(r.message)}</b><div class="ev">规则 ${r.rule} · ${r.severity}级</div></td>
+    <td>${r.n} 份</td><td style="font-size:12.5px;color:#475569">${esc(placeOf(r.rule))}</td></tr>`).join('') + '</tbody></table>';
+
+function placeOf(rule){
+  const map = {
+    'RQ-STRUCT-12':'第 1 章概述后新增“依赖与影响”小节',
+    'RQ-FUNC-01':'异常与边界章节按六类分组补全',
+    'RQ-DATA-01':'字段表补齐必填、类型长度、唯一判重、敏感级别',
+    'RQ-TEST-01':'每功能点补验收标准（可量化、可判定）',
+    'RQ-SEC-01':'权限矩阵补数据范围（本人／本科室／全院）与越权拦截',
+    'RQ-UNV-01':'量化指标替换“快速、友好”等模糊表述',
+    'RQ-DATA-03':'敏感字段补脱敏、加密与查看留痕要求',
+    'RQ-FUNC-03':'状态流转补停用、删除后的引用与历史数据处理',
+    'RQ-AMB-04':'术语统一，首次出现处加定义',
+    'RQ-STRUCT-10':'补需求编号与来源追溯（对应需求规格说明书章节）'
+  };
+  return map[rule] || '按建议在对应功能点章节补充';
+}
+
+// 整改前后对比
+$('cmpTable').innerHTML = '<thead><tr><th>模块</th><th>整改前结论</th><th>整改前分数</th><th>整改后结论</th><th>整改后分数</th><th>消除问题</th></tr></thead><tbody>' +
+  DATA.docs.map(d => `<tr>
+    <td>${esc(d.module)}</td>
+    <td><span class="badge v-${d.before[0]}">${d.before[0]}</span></td>
+    <td>${d.before[1]}</td>
+    <td><span class="badge v-${d.verdict}">${d.verdict}</span></td>
+    <td><b>${d.total}</b></td>
+    <td>${d.before[2]} → ${d.findings.length}</td>
+  </tr>`).join('') + '</tbody>';
+
+// 文档明细
+$('docList').innerHTML = DATA.docs.map((d,i) => {
+  const dims = DATA.dims.map(k => {
+    const v = d.dims[k];
+    return `<div class="mini"><div class="t"><span>${k}</span><b>${v}</b></div>
+      <div class="tr"><div class="fi" style="width:${v}%;background:${v>=85?'#3b82f6':(v>=80?'#f59e0b':'#ef4444')}"></div></div></div>`;
+  }).join('');
+  const rows = d.findings.map(f => `<tr>
+      <td><code style="font-family:ui-monospace,monospace;font-size:11.5px">${f.rule}</code></td>
+      <td><span class="badge b-${f.severity}">${f.severity}</span></td>
+      <td style="white-space:nowrap">L${f.line}</td>
+      <td>${esc(f.message)}<div class="ev">证据：${esc(f.evidence)}</div></td>
+      <td>${esc(f.suggestion)}</td></tr>`).join('');
+  return `<details class="doc"><summary>
+      <span class="idx">${String(i+1).padStart(2,'0')}</span>
+      <span class="nm">${esc(d.module)}<em>${esc(d.file)}</em></span>
+      <span class="badge v-${d.verdict}">${d.verdict}</span>
+      <span class="sc">${d.total}</span>
+      <span class="bef">原 ${d.before[1]} 分</span>
+    </summary>
+    <div class="body">
+      <div class="dimrow">${dims}</div>
+      <table><thead><tr><th style="width:96px">规则</th><th style="width:56px">级别</th><th style="width:48px">行号</th><th>问题与证据</th><th style="width:38%">整改建议</th></tr></thead>
+      <tbody>${rows}</tbody></table>
+    </div></details>`;
+}).join('');
+
+// 评审说明
+$('methodBody').innerHTML = `
+  <table><tbody>
+    <tr><th style="width:150px">评审对象</th><td>患者术后随访管理系统需求细化文档 16 份（20261222 6 份、20261223 6 份、20261224 4 份）</td></tr>
+    <tr><th>评审工具</th><td>课程仓库 req-review-suite 的 requirement-review 规则引擎（Python 3.13，仅标准库，离线执行）</td></tr>
+    <tr><th>知识底座</th><td>ISO/IEC/IEEE 29148:2018 需求质量特征、INCOSE 需求质量规则、GB/T 9385、ISO/IEC 25010、ISO 29119</td></tr>
+    <tr><th>检查维度</th><td>结构与完整性、无歧义与一致性、可验证与可测试、数据与约束、非功能与安全、可追溯与变更受控</td></tr>
+    <tr><th>结论门禁</th><td>存在阻断项 → 退回修改；严重项 ≥5 或总分 &lt;60 → 退回修改；严重项 ≥1 或总分 &lt;80 → 有条件通过；其余 → 通过</td></tr>
+    <tr><th>自校验</th><td>每份报告执行 12 项自校验（问题要素完整、级别合法、统计一致、章节完整、标签闭合、无占位残留、报告文件有效等），全部通过</td></tr>
+    <tr><th>执行方式</th><td>逐份文档机械扫描，参数 <code>--with-data --no-revise</code>，未改动原文档；本页数据直接取自各次评审输出的 JSON</td></tr>
+  </tbody></table>
+  <div class="note" style="margin-top:16px">说明：本页汇总的是规则引擎的机械扫描结论，用于定位可机检的缺失与歧义。语义级判断（业务规则是否合理、确认方是否恰当、模块间口径是否冲突）需作者按各条建议人工复核后确认，规则引擎给出的整改建议中涉及业务口径的内容均应视为待确认项。</div>`;
+
+$('footer').innerHTML = `需求评审结果汇总 · 249970944 杨学文 · ${DATA.meta.date} · 数据来源：req-review-suite 规则引擎评审数据`;
+
+// 标签切换
+document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => {
+  document.querySelectorAll('.tab').forEach(x => x.classList.remove('on'));
+  document.querySelectorAll('.view').forEach(x => x.classList.remove('on'));
+  t.classList.add('on');
+  $(t.dataset.v).classList.add('on');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}));
+</script>
+</body>
+</html>
