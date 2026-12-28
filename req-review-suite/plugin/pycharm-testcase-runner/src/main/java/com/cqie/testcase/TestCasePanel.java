@@ -701,9 +701,11 @@ public class TestCasePanel extends JPanel {
     }
 
     private void openFile() {
-        FileChooserDescriptor d = FileChooserDescriptorFactory.createSingleFileDescriptor("json");
+        // 只让选 *.testcases.json / *.testcases.md，避免误选评审数据、package.json 这类普通 json
+        FileChooserDescriptor d = new FileChooserDescriptor(true, false, false, false, false, false);
         d.setTitle("选择 .testcases.json 用例文件");
-        d.setDescription("由 testcase-generation 技能生成的用例文件");
+        d.setDescription("只显示 *.testcases.json 与 *.testcases.md（由 testcase-generation 生成，须含 meta 与 cases）");
+        d.withFileFilter(file -> file.getName().endsWith(".testcases.json") || file.getName().endsWith(".testcases.md"));
         VirtualFile[] files = FileChooser.chooseFiles(d, project, null);
         if (files.length == 0) {
             return;
@@ -716,8 +718,22 @@ public class TestCasePanel extends JPanel {
             service.load(file);
             info("已加载用例文件：" + file.getName());
         } catch (IOException ex) {
-            error("加载失败：" + ex.getMessage());
+            error("加载失败：" + ex.getMessage() + "。" + diagnose(file, ex));
         }
+    }
+
+    /** 把常见的"选错文件"翻成一句人话，省得学生去猜 cases 数组是什么。 */
+    private static String diagnose(File file, IOException ex) {
+        String msg = String.valueOf(ex.getMessage());
+        String name = file == null ? "" : file.getName();
+        if (msg.contains("cases")) {
+            return "该文件不是用例文件：请选择由 testcase-generation 生成、含 meta 与 cases 数组的 *.testcases.json，"
+                    + "例如 作业文档/患者术后随访管理系统.testcases.json；评审数据 *.json 不能被本插件加载";
+        }
+        if (!name.endsWith(".testcases.json") && !name.endsWith(".testcases.md")) {
+            return "该文件名后缀不对：请把用例文件命名为 xxx.testcases.json，双击它才会自动加载";
+        }
+        return "请检查文件是否为合法 JSON（可用浏览器或在线 JSON 校验）";
     }
 
     /** 打开蓝白配色的禅道连接配置弹窗（可修改 IP/地址并测试连接）。 */
