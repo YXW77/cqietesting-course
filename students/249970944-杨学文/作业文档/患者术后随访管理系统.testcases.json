@@ -1,0 +1,2848 @@
+{
+  "meta": {
+    "project": "患者术后随访管理系统",
+    "module": "全部模块（含新增患者管理 1 条）",
+    "source": "患者术后随访管理系统测试用例-249970944-杨学文.xlsx",
+    "generatedAt": "2026-12-28",
+    "generator": "xlsx-convert",
+    "owner": "249970944-杨学文",
+    "count": 101
+  },
+  "cases": [
+    {
+      "id": "TC-SYS-01-01",
+      "title": "新增用户成功并初始化默认密码",
+      "module": "系统管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已使用系统管理员登录系统",
+        "测试账号与基础数据已就绪",
+        "测试数据：账号：nurse_test02；姓名：测试护士；手机号：13800000002；所属科室：胃肠外科；角色：医护人员"
+      ],
+      "steps": [
+        "以系统管理员登录，进入“系统管理-用户管理”页面",
+        "点击“新增”，填写账号、姓名、手机号、所属科室、角色",
+        "点击提交，在列表中查看新增账号并核对默认密码。"
+      ],
+      "expected": [
+        "必填项与账号唯一性校验通过，提示新增成功，列表刷新出现 nurse_test02 且状态为启用，系统初始化默认密码，可用初始密码登录，操作记入日志。"
+      ],
+      "trace": "",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "studentId": "",
+      "executedAt": "",
+      "deviceId": "",
+      "signature": "",
+      "bugId": "",
+      "testData": "账号：nurse_test02\n姓名：测试护士\n手机号：13800000002\n所属科室：胃肠外科\n角色：医护人员"
+    },
+    {
+      "id": "TC-SYS-01-02",
+      "title": "账号重复或必填项为空提交",
+      "module": "系统管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "系统可正常访问，测试账号与基础数据已就绪",
+        "测试数据：账号：nurse_test01（已存在）；姓名：空"
+      ],
+      "steps": [
+        "进入用户管理页，点击“新增”",
+        "账号填写已存在的 nurse_test01 并留空姓名",
+        "点击提交。"
+      ],
+      "expected": [
+        "提示“账号已存在”或“必填项不能为空”，阻止提交，原有用户数据不变。"
+      ],
+      "trace": "",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "studentId": "",
+      "executedAt": "",
+      "deviceId": "",
+      "signature": "",
+      "bugId": "",
+      "testData": "账号：nurse_test01（已存在）\n姓名：空"
+    },
+    {
+      "id": "TC-SYS-01-03",
+      "title": "编辑并停用用户后无法登录",
+      "module": "系统管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "系统可正常访问，测试账号与基础数据已就绪",
+        "测试数据：账号：nurse_test02；修改后姓名：测试护士02；角色：科室负责人"
+      ],
+      "steps": [
+        "在列表中对 nurse_test02 执行“编辑”，修改姓名与角色并保存",
+        "执行“停用”",
+        "使用 nurse_test02 尝试登录。"
+      ],
+      "expected": [
+        "编辑保存成功并展示修改后信息",
+        "停用后状态变为“停用”，该账号无法登录。"
+      ],
+      "trace": "",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "studentId": "",
+      "executedAt": "",
+      "deviceId": "",
+      "signature": "",
+      "bugId": "",
+      "testData": "账号：nurse_test02\n修改后姓名：测试护士02\n角色：科室负责人"
+    },
+    {
+      "id": "TC-SYS-01-04",
+      "title": "按姓名、角色、状态筛选查询用户",
+      "module": "系统管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "系统可正常访问，测试账号与基础数据已就绪",
+        "测试数据：筛选条件：角色=医护人员、状态=启用"
+      ],
+      "steps": [
+        "进入用户管理页",
+        "依次选择姓名、角色、状态筛选条件",
+        "核对列表展示字段与筛选结果。"
+      ],
+      "expected": [
+        "列表展示账号、姓名、角色、状态等字段",
+        "筛选结果与所选条件一致。"
+      ],
+      "trace": "",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "studentId": "",
+      "executedAt": "",
+      "deviceId": "",
+      "signature": "",
+      "bugId": "",
+      "testData": "筛选条件：角色=医护人员、状态=启用"
+    },
+    {
+      "id": "TC-SYS-01-05",
+      "title": "删除已关联业务数据的用户被阻止",
+      "module": "系统管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "系统可正常访问，测试账号与基础数据已就绪",
+        "测试数据：目标用户：admin（已关联业务数据）"
+      ],
+      "steps": [
+        "在用户列表中对已关联业务数据的用户（如 admin）点击“删除”",
+        "查看系统提示与用户状态。"
+      ],
+      "expected": [
+        "提示“该用户存在关联数据，建议停用而非删除”，删除被阻止，账号仍保留。"
+      ],
+      "trace": "",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "studentId": "",
+      "executedAt": "",
+      "deviceId": "",
+      "signature": "",
+      "bugId": "",
+      "testData": "目标用户：admin（已关联业务数据）"
+    },
+    {
+      "id": "TC-SYS-02-01",
+      "title": "新建角色并勾选权限后即时生效",
+      "module": "系统管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "系统可正常访问，测试账号与基础数据已就绪",
+        "测试数据：角色名称：随访协调员；编码：role_test；勾选权限：患者列表查看、随访计划"
+      ],
+      "steps": [
+        "进入“角色管理”页，点击“新建角色”，填写名称、编码、说明并勾选菜单与操作权限，提交",
+        "将该角色分配给测试用户后登录，验证可见菜单与可操作功能。"
+      ],
+      "expected": [
+        "角色与权限映射保存成功",
+        "该用户仅拥有所勾选权限，权限即时生效。"
+      ],
+      "trace": "",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "studentId": "",
+      "executedAt": "",
+      "deviceId": "",
+      "signature": "",
+      "bugId": "",
+      "testData": "角色名称：随访协调员\n编码：role_test\n勾选权限：患者列表查看、随访计划"
+    },
+    {
+      "id": "TC-SYS-02-02",
+      "title": "修改现有角色权限即时生效",
+      "module": "系统管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "系统可正常访问，测试账号与基础数据已就绪",
+        "测试数据：角色：role_used；变更：新增/取消某项菜单权限"
+      ],
+      "steps": [
+        "编辑已有角色 role_used 的权限配置并保存",
+        "让该角色用户重新登录并访问相关功能。"
+      ],
+      "expected": [
+        "权限修改保存后立即生效，用户再次访问按新权限控制。"
+      ],
+      "trace": "",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "studentId": "",
+      "executedAt": "",
+      "deviceId": "",
+      "signature": "",
+      "bugId": "",
+      "testData": "角色：role_used\n变更：新增/取消某项菜单权限"
+    },
+    {
+      "id": "TC-SYS-02-03",
+      "title": "删除未被用户引用的角色",
+      "module": "系统管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "系统可正常访问，测试账号与基础数据已就绪",
+        "测试数据：目标角色：role_tmp（未被用户引用）"
+      ],
+      "steps": [
+        "在角色列表中对未被引用的角色 role_tmp 点击“删除”。"
+      ],
+      "expected": [
+        "删除成功，列表中不再显示该角色。"
+      ],
+      "trace": "",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "studentId": "",
+      "executedAt": "",
+      "deviceId": "",
+      "signature": "",
+      "bugId": "",
+      "testData": "目标角色：role_tmp（未被用户引用）"
+    },
+    {
+      "id": "TC-SYS-02-04",
+      "title": "角色编码重复或删除已引用角色被阻止",
+      "module": "系统管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "系统可正常访问，测试账号与基础数据已就绪",
+        "测试数据：重复编码：role_used；删除目标：role_used（已被引用）"
+      ],
+      "steps": [
+        "新建角色，编码填写已存在的 role_used 并提交",
+        "对已被用户引用的角色 role_used 点击“删除”。"
+      ],
+      "expected": [
+        "编码重复时提示错误并阻止提交",
+        "删除已引用角色时提示禁止删除。"
+      ],
+      "trace": "",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "studentId": "",
+      "executedAt": "",
+      "deviceId": "",
+      "signature": "",
+      "bugId": "",
+      "testData": "重复编码：role_used\n删除目标：role_used（已被引用）"
+    },
+    {
+      "id": "TC-SYS-03-01",
+      "title": "新增菜单更新树形结构",
+      "module": "系统管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "系统可正常访问，测试账号与基础数据已就绪",
+        "测试数据：名称：随访测试；路由：/follow/test；排序：5；上级菜单：随访管理"
+      ],
+      "steps": [
+        "进入“菜单管理”页，观察树形菜单",
+        "点击“新增菜单”，填写名称、图标、路由、排序、上级菜单后提交。"
+      ],
+      "expected": [
+        "新增成功，菜单树即时更新，新节点出现在指定上级菜单下，父子关系清晰。"
+      ],
+      "trace": "",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "studentId": "",
+      "executedAt": "",
+      "deviceId": "",
+      "signature": "",
+      "bugId": "",
+      "testData": "名称：随访测试\n路由：/follow/test\n排序：5\n上级菜单：随访管理"
+    },
+    {
+      "id": "TC-SYS-03-02",
+      "title": "拖拽调整菜单排序",
+      "module": "系统管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "系统可正常访问，测试账号与基础数据已就绪",
+        "测试数据：操作：将“随访测试”拖拽至同层级第 2 位"
+      ],
+      "steps": [
+        "在菜单树中拖拽某菜单调整顺序",
+        "刷新页面核对排序是否持久化。"
+      ],
+      "expected": [
+        "编辑与拖拽排序生效，菜单树刷新后顺序正确。"
+      ],
+      "trace": "",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "studentId": "",
+      "executedAt": "",
+      "deviceId": "",
+      "signature": "",
+      "bugId": "",
+      "testData": "操作：将“随访测试”拖拽至同层级第 2 位"
+    },
+    {
+      "id": "TC-SYS-03-03",
+      "title": "设置菜单显示与按钮级权限",
+      "module": "系统管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "系统可正常访问，测试账号与基础数据已就绪",
+        "测试数据：不显示菜单：随访测试；按钮级权限：导出数据"
+      ],
+      "steps": [
+        "将某菜单设为“不显示”",
+        "另设一个为“按钮级权限”，到角色授权与前端导航核对。"
+      ],
+      "expected": [
+        "设为“不显示”的菜单在前端导航栏隐藏",
+        "按钮级权限项可用于角色授权。"
+      ],
+      "trace": "",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "studentId": "",
+      "executedAt": "",
+      "deviceId": "",
+      "signature": "",
+      "bugId": "",
+      "testData": "不显示菜单：随访测试\n按钮级权限：导出数据"
+    },
+    {
+      "id": "TC-SYS-03-04",
+      "title": "路由冲突与循环引用被阻止",
+      "module": "系统管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "系统可正常访问，测试账号与基础数据已就绪",
+        "测试数据：冲突路由：/bussiness/paper；循环引用：菜单A的上级设为菜单A的下级"
+      ],
+      "steps": [
+        "新增菜单，路由填写已占用的 /bussiness/paper 并提交",
+        "将某菜单的上级设置为其自身或其下级菜单后提交。"
+      ],
+      "expected": [
+        "路由冲突时提示错误并阻止提交",
+        "形成循环引用时提示错误并阻止保存，菜单树不出现死循环。"
+      ],
+      "trace": "",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "studentId": "",
+      "executedAt": "",
+      "deviceId": "",
+      "signature": "",
+      "bugId": "",
+      "testData": "冲突路由：/bussiness/paper\n循环引用：菜单A的上级设为菜单A的下级"
+    },
+    {
+      "id": "TC-SYS-04-01",
+      "title": "新增字典项成功",
+      "module": "系统管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "系统可正常访问，测试账号与基础数据已就绪",
+        "测试数据：类型：病种；标签：造口并发症；键值：ostomy_comp；排序：10"
+      ],
+      "steps": [
+        "进入“字典管理”页，选择“病种”类型",
+        "点击“新增字典项”，填写标签、键值、排序、状态后提交。"
+      ],
+      "expected": [
+        "字典项保存成功并出现在列表中，键值在该类型下唯一。"
+      ],
+      "trace": "",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "studentId": "",
+      "executedAt": "",
+      "deviceId": "",
+      "signature": "",
+      "bugId": "",
+      "testData": "类型：病种\n标签：造口并发症\n键值：ostomy_comp\n排序：10"
+    },
+    {
+      "id": "TC-SYS-04-02",
+      "title": "字典项启停同步业务下拉选项",
+      "module": "系统管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "系统可正常访问，测试账号与基础数据已就绪",
+        "测试数据：字典项：造口并发症（ostomy_comp）"
+      ],
+      "steps": [
+        "对某字典项执行“停用”，到引用该字典的下拉页面核对选项",
+        "再执行“启用”并核对。"
+      ],
+      "expected": [
+        "停用后该字典项在业务下拉选项中不再展示，启用后恢复，状态变更即时生效。"
+      ],
+      "trace": "",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "studentId": "",
+      "executedAt": "",
+      "deviceId": "",
+      "signature": "",
+      "bugId": "",
+      "testData": "字典项：造口并发症（ostomy_comp）"
+    },
+    {
+      "id": "TC-SYS-04-03",
+      "title": "同类型字典键值重复被阻止",
+      "module": "系统管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "系统可正常访问，测试账号与基础数据已就绪",
+        "测试数据：类型：病种；重复键值：ostomy_comp"
+      ],
+      "steps": [
+        "在“病种”类型下新增一个键值同为 ostomy_comp 的字典项并提交。"
+      ],
+      "expected": [
+        "提示键值重复错误并阻止提交，原有字典项不变。"
+      ],
+      "trace": "",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "studentId": "",
+      "executedAt": "",
+      "deviceId": "",
+      "signature": "",
+      "bugId": "",
+      "testData": "类型：病种\n重复键值：ostomy_comp"
+    },
+    {
+      "id": "TC-SYS-05-01",
+      "title": "按条件筛选日志并查看详情",
+      "module": "系统管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "系统可正常访问，测试账号与基础数据已就绪",
+        "测试数据：筛选条件：操作人=admin、模块=用户管理、时间=当日"
+      ],
+      "steps": [
+        "进入“日志管理”页，观察是否按时间倒序展示",
+        "按操作人、模块、操作类型、时间范围筛选",
+        "点击某条日志查看详情。"
+      ],
+      "expected": [
+        "日志按时间倒序展示且字段完整",
+        "筛选结果准确命中",
+        "详情完整展示该条日志全部字段。"
+      ],
+      "trace": "",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "studentId": "",
+      "executedAt": "",
+      "deviceId": "",
+      "signature": "",
+      "bugId": "",
+      "testData": "筛选条件：操作人=admin、模块=用户管理、时间=当日"
+    },
+    {
+      "id": "TC-SYS-05-02",
+      "title": "导出日志文件",
+      "module": "系统管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "系统可正常访问，测试账号与基础数据已就绪",
+        "测试数据：筛选条件：当日全部操作日志"
+      ],
+      "steps": [
+        "按条件筛选日志后点击“导出日志”",
+        "下载并核对导出文件内容。"
+      ],
+      "expected": [
+        "日志文件成功导出，内容与页面筛选结果一致、字段齐全、无乱码。"
+      ],
+      "trace": "",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "studentId": "",
+      "executedAt": "",
+      "deviceId": "",
+      "signature": "",
+      "bugId": "",
+      "testData": "筛选条件：当日全部操作日志"
+    },
+    {
+      "id": "TC-SYS-05-03",
+      "title": "无匹配结果提示与清理过期日志",
+      "module": "系统管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "系统可正常访问，测试账号与基础数据已就绪",
+        "测试数据：查询：不存在的操作人；清理范围：超过保留期的历史日志"
+      ],
+      "steps": [
+        "输入无匹配结果的查询条件",
+        "对超过保留期的历史日志执行清理。"
+      ],
+      "expected": [
+        "无匹配时提示“暂无数据”不报错",
+        "超过保留期日志被清理，保留期内日志不受影响。"
+      ],
+      "trace": "",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "studentId": "",
+      "executedAt": "",
+      "deviceId": "",
+      "signature": "",
+      "bugId": "",
+      "testData": "查询：不存在的操作人\n清理范围：超过保留期的历史日志"
+    },
+    {
+      "id": "TC-ORG-01-01",
+      "title": "编辑医院基础信息并保存",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "系统可正常访问，测试账号与基础数据已就绪",
+        "测试数据：医院名称：XX市第一医院；等级：三级甲等"
+      ],
+      "steps": [
+        "进入“组织管理-医院管理”页查看本院信息",
+        "编辑医院名称、等级、地址、联系方式并保存。"
+      ],
+      "expected": [
+        "页面正确展示本院信息，保存成功，刷新后信息更新，操作记入日志。"
+      ],
+      "trace": "",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "studentId": "",
+      "executedAt": "",
+      "deviceId": "",
+      "signature": "",
+      "bugId": "",
+      "testData": "医院名称：XX市第一医院\n等级：三级甲等"
+    },
+    {
+      "id": "TC-ORG-01-02",
+      "title": "上传医院logo与资质图片",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "系统可正常访问，测试账号与基础数据已就绪",
+        "测试数据：合法图片：logo.png；非法图片：超大文件"
+      ],
+      "steps": [
+        "在医院管理页上传医院 logo 与资质图片",
+        "尝试上传超限格式/大小的图片。"
+      ],
+      "expected": [
+        "合法图片上传成功并正确显示",
+        "格式/大小超限时给出明确提示。"
+      ],
+      "trace": "",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "studentId": "",
+      "executedAt": "",
+      "deviceId": "",
+      "signature": "",
+      "bugId": "",
+      "testData": "合法图片：logo.png\n非法图片：超大文件"
+    },
+    {
+      "id": "TC-ORG-01-03",
+      "title": "必填项缺失阻止保存",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "系统可正常访问，测试账号与基础数据已就绪",
+        "测试数据：医院名称：空"
+      ],
+      "steps": [
+        "清空必填项“医院名称”",
+        "点击保存。"
+      ],
+      "expected": [
+        "提示必填信息缺失，要求补充，阻止保存。"
+      ],
+      "trace": "",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "studentId": "",
+      "executedAt": "",
+      "deviceId": "",
+      "signature": "",
+      "bugId": "",
+      "testData": "医院名称：空"
+    },
+    {
+      "id": "TC-ORG-02-01",
+      "title": "新增科室成功",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "系统可正常访问，测试账号与基础数据已就绪",
+        "测试数据：名称：造口护理专科；编码：dept_ostomy；负责人：李护士长"
+      ],
+      "steps": [
+        "进入“科室管理”页查看列表",
+        "点击“新增”，填写科室名称、编码、简介、负责人后提交。"
+      ],
+      "expected": [
+        "保存成功，列表中出现新科室，编码唯一性校验通过。"
+      ],
+      "trace": "",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "studentId": "",
+      "executedAt": "",
+      "deviceId": "",
+      "signature": "",
+      "bugId": "",
+      "testData": "名称：造口护理专科\n编码：dept_ostomy\n负责人：李护士长"
+    },
+    {
+      "id": "TC-ORG-02-02",
+      "title": "按科室名称查询",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "系统可正常访问，测试账号与基础数据已就绪",
+        "测试数据：查询关键字：造口护理专科"
+      ],
+      "steps": [
+        "在科室管理页按名称查询刚新增的科室。"
+      ],
+      "expected": [
+        "查询结果准确命中“造口护理专科”。"
+      ],
+      "trace": "",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "studentId": "",
+      "executedAt": "",
+      "deviceId": "",
+      "signature": "",
+      "bugId": "",
+      "testData": "查询关键字：造口护理专科"
+    },
+    {
+      "id": "TC-ORG-02-03",
+      "title": "科室停用与启用",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "系统可正常访问，测试账号与基础数据已就绪",
+        "测试数据：目标科室：造口护理专科"
+      ],
+      "steps": [
+        "对新增科室执行“停用”，到选择科室处核对",
+        "再执行“启用”。"
+      ],
+      "expected": [
+        "停用/启用状态同步更新，停用后在选择科室处不可选，启用后恢复。"
+      ],
+      "trace": "",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "studentId": "",
+      "executedAt": "",
+      "deviceId": "",
+      "signature": "",
+      "bugId": "",
+      "testData": "目标科室：造口护理专科"
+    },
+    {
+      "id": "TC-ORG-02-04",
+      "title": "科室编码重复被阻止",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "系统可正常访问，测试账号与基础数据已就绪",
+        "测试数据：编码：dept_gastro（已存在）"
+      ],
+      "steps": [
+        "新增科室，编码填写已存在的 dept_gastro 后提交。"
+      ],
+      "expected": [
+        "提示“科室编码重复/已存在”，阻止提交。"
+      ],
+      "trace": "",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "studentId": "",
+      "executedAt": "",
+      "deviceId": "",
+      "signature": "",
+      "bugId": "",
+      "testData": "编码：dept_gastro（已存在）"
+    },
+    {
+      "id": "TC-ORG-03-01",
+      "title": "新增医护人员并生成登录账号",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "系统可正常访问，测试账号与基础数据已就绪",
+        "测试数据：工号：N002；姓名：王医生；职称：主治医师；科室：胃肠外科"
+      ],
+      "steps": [
+        "进入“医护人员”页查看列表",
+        "点击“新增”，填写工号、姓名、职称、专业方向、所属科室、联系方式后提交",
+        "核对是否生成登录账号并尝试登录。"
+      ],
+      "expected": [
+        "保存成功，新增人员出现在列表",
+        "系统生成对应登录账号，可用初始密码登录。"
+      ],
+      "trace": "",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "studentId": "",
+      "executedAt": "",
+      "deviceId": "",
+      "signature": "",
+      "bugId": "",
+      "testData": "工号：N002\n姓名：王医生\n职称：主治医师\n科室：胃肠外科"
+    },
+    {
+      "id": "TC-ORG-03-02",
+      "title": "按科室与职称筛选医护人员",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "系统可正常访问，测试账号与基础数据已就绪",
+        "测试数据：筛选条件：科室=胃肠外科、职称=主治医师"
+      ],
+      "steps": [
+        "在医护人员页按科室、职称筛选。"
+      ],
+      "expected": [
+        "筛选结果与条件一致。"
+      ],
+      "trace": "",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "studentId": "",
+      "executedAt": "",
+      "deviceId": "",
+      "signature": "",
+      "bugId": "",
+      "testData": "筛选条件：科室=胃肠外科、职称=主治医师"
+    },
+    {
+      "id": "TC-ORG-03-03",
+      "title": "批量导入医护人员",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "系统可正常访问，测试账号与基础数据已就绪",
+        "测试数据：导入记录：5 条（含 1 条重复工号 N001、1 条格式错误）"
+      ],
+      "steps": [
+        "使用批量导入功能导入若干医护人员记录（含重复工号与格式错误记录）。"
+      ],
+      "expected": [
+        "导入成功并返回成功/失败条数，重复或格式错误记录有明确提示。"
+      ],
+      "trace": "",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "studentId": "",
+      "executedAt": "",
+      "deviceId": "",
+      "signature": "",
+      "bugId": "",
+      "testData": "导入记录：5 条（含 1 条重复工号 N001、1 条格式错误）"
+    },
+    {
+      "id": "TC-ORG-03-04",
+      "title": "工号重复被阻止",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "系统可正常访问，测试账号与基础数据已就绪",
+        "测试数据：工号：N001（已存在）"
+      ],
+      "steps": [
+        "新增人员，工号填写已存在的 N001 后提交。"
+      ],
+      "expected": [
+        "提示“工号重复”，阻止提交。"
+      ],
+      "trace": "",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "studentId": "",
+      "executedAt": "",
+      "deviceId": "",
+      "signature": "",
+      "bugId": "",
+      "testData": "工号：N001（已存在）"
+    },
+    {
+      "id": "TC-ORG-04-01",
+      "title": "生成并下载打印专属二维码",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已使用信息完整的医护人员登录系统",
+        "测试账号与基础数据已就绪",
+        "测试数据：医护人员：信息完整账号"
+      ],
+      "steps": [
+        "以信息完整的医护人员登录，进入“个人二维码”页",
+        "查看二维码并执行“下载”“打印”。"
+      ],
+      "expected": [
+        "页面展示专属二维码（含人员标识与有效期），清晰可识别",
+        "下载/打印成功，文件可正常打开。"
+      ],
+      "trace": "",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "studentId": "",
+      "executedAt": "",
+      "deviceId": "",
+      "signature": "",
+      "bugId": "",
+      "testData": "医护人员：信息完整账号"
+    },
+    {
+      "id": "TC-ORG-04-02",
+      "title": "重置二维码后旧码立即失效",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "系统可正常访问，测试账号与基础数据已就绪",
+        "测试数据：操作：重置当前医护二维码"
+      ],
+      "steps": [
+        "点击“刷新/重置二维码”",
+        "使用旧码扫码验证。"
+      ],
+      "expected": [
+        "新二维码生成成功，旧码立即失效，扫码提示失效。"
+      ],
+      "trace": "",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "studentId": "",
+      "executedAt": "",
+      "deviceId": "",
+      "signature": "",
+      "bugId": "",
+      "testData": "操作：重置当前医护二维码"
+    },
+    {
+      "id": "TC-ORG-04-03",
+      "title": "个人信息不完整拦截生成",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已使用个人信息不完整的医护人员登录系统",
+        "测试账号与基础数据已就绪",
+        "测试数据：医护人员：缺少职称/科室信息"
+      ],
+      "steps": [
+        "以个人信息不完整的医护人员登录，尝试生成二维码。"
+      ],
+      "expected": [
+        "提示先完善个人信息再生成二维码，不生成无效码。"
+      ],
+      "trace": "",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "studentId": "",
+      "executedAt": "",
+      "deviceId": "",
+      "signature": "",
+      "bugId": "",
+      "testData": "医护人员：缺少职称/科室信息"
+    },
+    {
+      "id": "TC-ORG-04-04",
+      "title": "二维码防篡改签名校验",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "安全",
+      "precondition": [
+        "系统可正常访问，测试账号与基础数据已就绪",
+        "测试数据：数据：篡改人员标识参数的二维码"
+      ],
+      "steps": [
+        "对二维码参数做篡改后扫码，验证是否被系统识别。"
+      ],
+      "expected": [
+        "签名校验失败，提示二维码无效，无法用于伪造绑定。"
+      ],
+      "trace": "",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "studentId": "",
+      "executedAt": "",
+      "deviceId": "",
+      "signature": "",
+      "bugId": "",
+      "testData": "数据：篡改人员标识参数的二维码"
+    },
+    {
+      "id": "TC-ORG-05-01",
+      "title": "查看名下患者并筛选查看详情",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "系统可正常访问，测试账号与基础数据已就绪",
+        "测试数据：筛选条件：病种=造口、状态=随访中"
+      ],
+      "steps": [
+        "进入“患者列表”页查看名下患者",
+        "按姓名、病种、状态筛选，点击某患者查看详情。"
+      ],
+      "expected": [
+        "仅显示本人名下患者及各字段（姓名、病种、手术日期、当前随访节点、随访状态）",
+        "筛选结果准确，详情完整。"
+      ],
+      "trace": "",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "studentId": "",
+      "executedAt": "",
+      "deviceId": "",
+      "signature": "",
+      "bugId": "",
+      "testData": "筛选条件：病种=造口、状态=随访中"
+    },
+    {
+      "id": "TC-ORG-05-02",
+      "title": "逾期未随访患者醒目标记",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "系统可正常访问，测试账号与基础数据已就绪",
+        "测试数据：数据：存在逾期未随访患者"
+      ],
+      "steps": [
+        "在患者列表中核对逾期未随访患者的展示。"
+      ],
+      "expected": [
+        "逾期未随访患者被醒目标记（如高亮/标签）。"
+      ],
+      "trace": "",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "studentId": "",
+      "executedAt": "",
+      "deviceId": "",
+      "signature": "",
+      "bugId": "",
+      "testData": "数据：存在逾期未随访患者"
+    },
+    {
+      "id": "TC-ORG-05-03",
+      "title": "无绑定患者显示空状态",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已使用无绑定患者的医护人员登录系统",
+        "测试账号与基础数据已就绪",
+        "测试数据：账号：无绑定患者的医护账号"
+      ],
+      "steps": [
+        "以无绑定患者的医护人员登录，查看患者列表。"
+      ],
+      "expected": [
+        "显示空状态提示，不报错，不显示他人患者。"
+      ],
+      "trace": "",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "studentId": "",
+      "executedAt": "",
+      "deviceId": "",
+      "signature": "",
+      "bugId": "",
+      "testData": "账号：无绑定患者的医护账号"
+    },
+    {
+      "id": "TC-ORG-06-01",
+      "title": "编辑患者基本信息并验证脱敏加密",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "系统可正常访问，测试账号与基础数据已就绪",
+        "测试数据：联系方式：13812345678；住址：XX路XX号"
+      ],
+      "steps": [
+        "进入“患者详情-基本信息”页查看各字段",
+        "编辑联系方式与住址并保存",
+        "核对联系方式的展示与存储形式。"
+      ],
+      "expected": [
+        "保存成功信息更新",
+        "联系方式脱敏展示、加密存储，明文不直接暴露。"
+      ],
+      "trace": "",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "studentId": "",
+      "executedAt": "",
+      "deviceId": "",
+      "signature": "",
+      "bugId": "",
+      "testData": "联系方式：13812345678\n住址：XX路XX号"
+    },
+    {
+      "id": "TC-ORG-06-02",
+      "title": "患者移动端维护可编辑字段",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "系统可正常访问，测试账号与基础数据已就绪",
+        "测试数据：可编辑字段：联系方式；不可编辑字段：姓名、病种"
+      ],
+      "steps": [
+        "患者本人在移动端进入基本信息页维护联系方式",
+        "尝试修改不可编辑字段。"
+      ],
+      "expected": [
+        "患者仅可修改允许编辑的字段，修改后同步生效，不可编辑字段不可修改。"
+      ],
+      "trace": "",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "studentId": "",
+      "executedAt": "",
+      "deviceId": "",
+      "signature": "",
+      "bugId": "",
+      "testData": "可编辑字段：联系方式\n不可编辑字段：姓名、病种"
+    },
+    {
+      "id": "TC-ORG-06-03",
+      "title": "联系方式格式非法被阻止",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "系统可正常访问，测试账号与基础数据已就绪",
+        "测试数据：联系电话：12345（非法格式）"
+      ],
+      "steps": [
+        "输入非法格式的联系电话后保存。"
+      ],
+      "expected": [
+        "提示联系方式格式校验错误，阻止保存。"
+      ],
+      "trace": "",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "studentId": "",
+      "executedAt": "",
+      "deviceId": "",
+      "signature": "",
+      "bugId": "",
+      "testData": "联系电话：12345（非法格式）"
+    },
+    {
+      "id": "TC-ORG-07-01",
+      "title": "新增编辑删除家属信息",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "系统可正常访问，测试账号与基础数据已就绪",
+        "测试数据：新增家属：张某某，关系=配偶，电话=13900001111"
+      ],
+      "steps": [
+        "进入“患者-家属管理”页查看家属列表",
+        "新增家属并编辑、删除一条家属记录。"
+      ],
+      "expected": [
+        "新增、编辑、删除均成功，列表同步更新",
+        "删除如有确认提示则先提示后删除。"
+      ],
+      "trace": "",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "studentId": "",
+      "executedAt": "",
+      "deviceId": "",
+      "signature": "",
+      "bugId": "",
+      "testData": "新增家属：张某某，关系=配偶，电话=13900001111"
+    },
+    {
+      "id": "TC-ORG-07-02",
+      "title": "设置主要照护人",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "系统可正常访问，测试账号与基础数据已就绪",
+        "测试数据：目标家属：张某某"
+      ],
+      "steps": [
+        "将其中一名家属设为“主要照护人”。"
+      ],
+      "expected": [
+        "主要照护人标识唯一，用于随访联系与宣教触达。"
+      ],
+      "trace": "",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "studentId": "",
+      "executedAt": "",
+      "deviceId": "",
+      "signature": "",
+      "bugId": "",
+      "testData": "目标家属：张某某"
+    },
+    {
+      "id": "TC-ORG-07-03",
+      "title": "重复添加同一家属被阻止",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "系统可正常访问，测试账号与基础数据已就绪",
+        "测试数据：家属：张某某，电话=13900001111（已存在）"
+      ],
+      "steps": [
+        "重复添加相同姓名与联系方式的家属。"
+      ],
+      "expected": [
+        "系统提示该家属已存在，阻止重复添加。"
+      ],
+      "trace": "",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "studentId": "",
+      "executedAt": "",
+      "deviceId": "",
+      "signature": "",
+      "bugId": "",
+      "testData": "家属：张某某，电话=13900001111（已存在）"
+    },
+    {
+      "id": "TC-ORG-08-01",
+      "title": "录入手术信息并保存",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "系统可正常访问，测试账号与基础数据已就绪",
+        "测试数据：手术名称：造口回纳术；手术日期：2026-12-01；出院日期：2026-12-10"
+      ],
+      "steps": [
+        "进入“患者-手术信息”页",
+        "填写手术名称、日期、病种分期、主刀医生、治疗方案、出院日期、病理结果等并提交。"
+      ],
+      "expected": [
+        "保存成功，信息可查询追溯，字段完整。"
+      ],
+      "trace": "",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "studentId": "",
+      "executedAt": "",
+      "deviceId": "",
+      "signature": "",
+      "bugId": "",
+      "testData": "手术名称：造口回纳术\n手术日期：2026-12-01\n出院日期：2026-12-10"
+    },
+    {
+      "id": "TC-ORG-08-02",
+      "title": "从HIS/EMR接口同步手术信息",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "系统可正常访问，测试账号与基础数据已就绪",
+        "测试数据：数据源：HIS/EMR 患者手术记录"
+      ],
+      "steps": [
+        "尝试通过 HIS/EMR 接口同步手术信息并核对回填结果。"
+      ],
+      "expected": [
+        "接口同步成功，数据准确回填且可人工复核修正。"
+      ],
+      "trace": "",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "studentId": "",
+      "executedAt": "",
+      "deviceId": "",
+      "signature": "",
+      "bugId": "",
+      "testData": "数据源：HIS/EMR 患者手术记录"
+    },
+    {
+      "id": "TC-ORG-08-03",
+      "title": "手术日期晚于出院日期被阻止",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "系统可正常访问，测试账号与基础数据已就绪",
+        "测试数据：手术日期：2026-12-15；出院日期：2026-12-10"
+      ],
+      "steps": [
+        "将手术日期填写为晚于出院日期后提交。"
+      ],
+      "expected": [
+        "提示“手术日期不能晚于出院日期”等逻辑错误，阻止提交。"
+      ],
+      "trace": "",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "studentId": "",
+      "executedAt": "",
+      "deviceId": "",
+      "signature": "",
+      "bugId": "",
+      "testData": "手术日期：2026-12-15\n出院日期：2026-12-10"
+    },
+    {
+      "id": "TC-ORG-09-01",
+      "title": "扫码正确绑定医护人员并建档",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "系统可正常访问，测试账号与基础数据已就绪",
+        "测试数据：二维码：有效个人二维码"
+      ],
+      "steps": [
+        "患者使用移动端扫描医护人员有效二维码",
+        "核对解析出的医护人员信息并点击“确认绑定”",
+        "医护人员进入患者列表查看绑定结果。"
+      ],
+      "expected": [
+        "显示医护人员姓名、科室、职称且与二维码归属一致",
+        "提示绑定成功并进入随访建档流程",
+        "该患者出现在对应医护名下，后续随访任务归属该医护。"
+      ],
+      "trace": "",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "studentId": "",
+      "executedAt": "",
+      "deviceId": "",
+      "signature": "",
+      "bugId": "",
+      "testData": "二维码：有效个人二维码"
+    },
+    {
+      "id": "TC-ORG-09-02",
+      "title": "一名患者绑定多名医护并解除绑定",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "系统可正常访问，测试账号与基础数据已就绪",
+        "测试数据：医护A：责任护士；医护B：主管医生"
+      ],
+      "steps": [
+        "患者扫描另一名医护人员的二维码并确认",
+        "申请解除与其中一名医护人员的绑定，由该医护确认。"
+      ],
+      "expected": [
+        "第二名医护绑定成功（允许一名患者绑定多名）",
+        "医护确认后解除绑定生效，确认前关系保留。"
+      ],
+      "trace": "",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "studentId": "",
+      "executedAt": "",
+      "deviceId": "",
+      "signature": "",
+      "bugId": "",
+      "testData": "医护A：责任护士\n医护B：主管医生"
+    },
+    {
+      "id": "TC-ORG-09-03",
+      "title": "重复绑定同一医护人员被阻止",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "系统可正常访问，测试账号与基础数据已就绪",
+        "测试数据：二维码：已绑定医护的二维码"
+      ],
+      "steps": [
+        "患者再次扫描同一医护人员的二维码并确认。"
+      ],
+      "expected": [
+        "提示“已绑定该医护人员”，不生成重复绑定关系。"
+      ],
+      "trace": "",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "studentId": "",
+      "executedAt": "",
+      "deviceId": "",
+      "signature": "",
+      "bugId": "",
+      "testData": "二维码：已绑定医护的二维码"
+    },
+    {
+      "id": "TC-ORG-09-04",
+      "title": "过期重置或伪造二维码拦截",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "安全",
+      "precondition": [
+        "系统可正常访问，测试账号与基础数据已就绪",
+        "测试数据：数据：过期码、重置后旧码、篡改签名的伪造码"
+      ],
+      "steps": [
+        "扫描已过期或已重置的二维码",
+        "扫描篡改签名的伪造二维码。"
+      ],
+      "expected": [
+        "过期/重置码提示“二维码失效，请联系医护人员”",
+        "伪造码签名校验失败提示无效，均不建立绑定。"
+      ],
+      "trace": "",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "studentId": "",
+      "executedAt": "",
+      "deviceId": "",
+      "signature": "",
+      "bugId": "",
+      "testData": "数据：过期码、重置后旧码、篡改签名的伪造码"
+    },
+    {
+      "id": "TC-FOL-01-01",
+      "title": "新建量表成功",
+      "module": "随访管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "系统可正常访问，测试账号与基础数据已就绪",
+        "测试数据：名称：造口康复评估量表；适用病种：造口；说明：术后康复评估"
+      ],
+      "steps": [
+        "进入“随访管理-量表管理”页查看列表",
+        "点击“新建量表”，填写名称、适用病种、说明后提交。"
+      ],
+      "expected": [
+        "保存成功，量表出现在列表中，状态为启用。"
+      ],
+      "trace": "",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "studentId": "",
+      "executedAt": "",
+      "deviceId": "",
+      "signature": "",
+      "bugId": "",
+      "testData": "名称：造口康复评估量表\n适用病种：造口\n说明：术后康复评估"
+    },
+    {
+      "id": "TC-FOL-01-02",
+      "title": "量表复制与启停",
+      "module": "随访管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "系统可正常访问，测试账号与基础数据已就绪",
+        "测试数据：目标量表：造口康复评估量表"
+      ],
+      "steps": [
+        "对该量表执行“复制”",
+        "执行“停用”，核对随访任务能否选用；再“启用”。"
+      ],
+      "expected": [
+        "复制生成新量表（含题目结构）",
+        "停用后不可被随访任务选用，启用后恢复。"
+      ],
+      "trace": "",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "studentId": "",
+      "executedAt": "",
+      "deviceId": "",
+      "signature": "",
+      "bugId": "",
+      "testData": "目标量表：造口康复评估量表"
+    },
+    {
+      "id": "TC-FOL-01-03",
+      "title": "量表名称重复被阻止",
+      "module": "随访管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "系统可正常访问，测试账号与基础数据已就绪",
+        "测试数据：名称：造口康复评估量表（已存在）"
+      ],
+      "steps": [
+        "新建一个名称已存在的量表并提交。"
+      ],
+      "expected": [
+        "提示“量表名称重复/已存在”，阻止提交。"
+      ],
+      "trace": "",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "studentId": "",
+      "executedAt": "",
+      "deviceId": "",
+      "signature": "",
+      "bugId": "",
+      "testData": "名称：造口康复评估量表（已存在）"
+    },
+    {
+      "id": "TC-FOL-02-01",
+      "title": "新增量表题目含题型选项分值",
+      "module": "随访管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "系统可正常访问，测试账号与基础数据已就绪",
+        "测试数据：题干：伤口疼痛程度；题型：单选；选项：无/轻/中/重；分值：0/1/2/3"
+      ],
+      "steps": [
+        "进入目标量表的题目管理页",
+        "点击“新增题目”，填写题干、题型、选项与分值，设置顺序后提交。"
+      ],
+      "expected": [
+        "题目与选项保存成功，按设定顺序展示。"
+      ],
+      "trace": "",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "studentId": "",
+      "executedAt": "",
+      "deviceId": "",
+      "signature": "",
+      "bugId": "",
+      "testData": "题干：伤口疼痛程度\n题型：单选\n选项：无/轻/中/重\n分值：0/1/2/3"
+    },
+    {
+      "id": "TC-FOL-02-02",
+      "title": "题目编辑删除与排序",
+      "module": "随访管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "系统可正常访问，测试账号与基础数据已就绪",
+        "测试数据：操作：修改题干、删除1题、调整顺序"
+      ],
+      "steps": [
+        "对题目执行编辑、删除、排序操作。"
+      ],
+      "expected": [
+        "编辑、删除、排序均生效，题目顺序与分值同步更新。"
+      ],
+      "trace": "",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "studentId": "",
+      "executedAt": "",
+      "deviceId": "",
+      "signature": "",
+      "bugId": "",
+      "testData": "操作：修改题干、删除1题、调整顺序"
+    },
+    {
+      "id": "TC-FOL-02-03",
+      "title": "选择题未配置选项被阻止",
+      "module": "随访管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "系统可正常访问，测试账号与基础数据已就绪",
+        "测试数据：题型：单选；选项：空"
+      ],
+      "steps": [
+        "新增一道“单选”题但未配置任何选项即提交。"
+      ],
+      "expected": [
+        "提示“选择题须配置选项”，阻止提交。"
+      ],
+      "trace": "",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "studentId": "",
+      "executedAt": "",
+      "deviceId": "",
+      "signature": "",
+      "bugId": "",
+      "testData": "题型：单选\n选项：空"
+    },
+    {
+      "id": "TC-FOL-03-01",
+      "title": "新建调查问卷成功",
+      "module": "随访管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "系统可正常访问，测试账号与基础数据已就绪",
+        "测试数据：名称：术后满意度调查问卷"
+      ],
+      "steps": [
+        "进入“调查问卷”页（/bussiness/paper）查看列表",
+        "点击“新建问卷”，填写名称与说明后提交。"
+      ],
+      "expected": [
+        "保存成功，问卷出现在列表中，字段与录入一致。"
+      ],
+      "trace": "",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "studentId": "",
+      "executedAt": "",
+      "deviceId": "",
+      "signature": "",
+      "bugId": "",
+      "testData": "名称：术后满意度调查问卷"
+    },
+    {
+      "id": "TC-FOL-03-02",
+      "title": "问卷复制与发布状态管理",
+      "module": "随访管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "系统可正常访问，测试账号与基础数据已就绪",
+        "测试数据：目标问卷：术后满意度调查问卷"
+      ],
+      "steps": [
+        "对问卷执行“复制”",
+        "切换发布状态并核对是否可推送填写。"
+      ],
+      "expected": [
+        "复制生成新问卷",
+        "发布状态切换生效，仅已发布问卷可推送填写。"
+      ],
+      "trace": "",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "studentId": "",
+      "executedAt": "",
+      "deviceId": "",
+      "signature": "",
+      "bugId": "",
+      "testData": "目标问卷：术后满意度调查问卷"
+    },
+    {
+      "id": "TC-FOL-03-03",
+      "title": "问卷名称重复被阻止",
+      "module": "随访管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "系统可正常访问，测试账号与基础数据已就绪",
+        "测试数据：名称：术后满意度调查问卷（已存在）"
+      ],
+      "steps": [
+        "新建名称已存在的问卷并提交。"
+      ],
+      "expected": [
+        "提示“问卷名称重复/已存在”，阻止提交。"
+      ],
+      "trace": "",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "studentId": "",
+      "executedAt": "",
+      "deviceId": "",
+      "signature": "",
+      "bugId": "",
+      "testData": "名称：术后满意度调查问卷（已存在）"
+    },
+    {
+      "id": "TC-FOL-04-01",
+      "title": "新增问卷题目成功",
+      "module": "随访管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "系统可正常访问，测试账号与基础数据已就绪",
+        "测试数据：题干：对随访服务是否满意；题型：单选；选项：非常满意/满意/一般/不满意"
+      ],
+      "steps": [
+        "进入目标问卷的题目管理页",
+        "点击“新增题目”，填写题干、题型、选项后提交。"
+      ],
+      "expected": [
+        "题目与选项保存成功并展示。"
+      ],
+      "trace": "",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "studentId": "",
+      "executedAt": "",
+      "deviceId": "",
+      "signature": "",
+      "bugId": "",
+      "testData": "题干：对随访服务是否满意\n题型：单选\n选项：非常满意/满意/一般/不满意"
+    },
+    {
+      "id": "TC-FOL-04-02",
+      "title": "问卷题目编辑删除与排序",
+      "module": "随访管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "系统可正常访问，测试账号与基础数据已就绪",
+        "测试数据：操作：修改题干、删除1题、调整顺序"
+      ],
+      "steps": [
+        "对题目执行编辑、删除、排序操作。"
+      ],
+      "expected": [
+        "编辑、删除、排序生效。"
+      ],
+      "trace": "",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "studentId": "",
+      "executedAt": "",
+      "deviceId": "",
+      "signature": "",
+      "bugId": "",
+      "testData": "操作：修改题干、删除1题、调整顺序"
+    },
+    {
+      "id": "TC-FOL-04-03",
+      "title": "必填题干为空被阻止",
+      "module": "随访管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "系统可正常访问，测试账号与基础数据已就绪",
+        "测试数据：题干：空"
+      ],
+      "steps": [
+        "留空必填题干后提交。"
+      ],
+      "expected": [
+        "提示“题干不能为空”，阻止提交。"
+      ],
+      "trace": "",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "studentId": "",
+      "executedAt": "",
+      "deviceId": "",
+      "signature": "",
+      "bugId": "",
+      "testData": "题干：空"
+    },
+    {
+      "id": "TC-FOL-05-01",
+      "title": "按病种匹配策略生成随访计划与待办",
+      "module": "随访管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "系统可正常访问，测试账号与基础数据已就绪",
+        "测试数据：病种：已配置策略；随访策略：第1周/第1个月/第3个月/第6个月；方式：电话"
+      ],
+      "steps": [
+        "进入“随访计划”页，选择已配置策略的病种患者",
+        "查看系统匹配的随访策略",
+        "确认或调整随访节点、方式与责任人，点击生成计划。"
+      ],
+      "expected": [
+        "随访节点与预设策略一致",
+        "计划生成成功并写入待办任务。"
+      ],
+      "trace": "",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "studentId": "",
+      "executedAt": "",
+      "deviceId": "",
+      "signature": "",
+      "bugId": "",
+      "testData": "病种：已配置策略\n随访策略：第1周/第1个月/第3个月/第6个月\n方式：电话"
+    },
+    {
+      "id": "TC-FOL-05-02",
+      "title": "节点到期自动提醒",
+      "module": "随访管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "系统可正常访问，测试账号与基础数据已就绪",
+        "测试数据：数据：临近节点待办任务"
+      ],
+      "steps": [
+        "核对系统在随访节点交易日对医护人员的提醒。"
+      ],
+      "expected": [
+        "系统按节点交易日自动提醒医护人员执行，不遗漏不重复。"
+      ],
+      "trace": "",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "studentId": "",
+      "executedAt": "",
+      "deviceId": "",
+      "signature": "",
+      "bugId": "",
+      "testData": "数据：临近节点待办任务"
+    },
+    {
+      "id": "TC-FOL-05-03",
+      "title": "手动增删改随访节点与筛选计划",
+      "module": "随访管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "系统可正常访问，测试账号与基础数据已就绪",
+        "测试数据：操作：新增第2周节点、修改责任人；筛选：状态=待执行"
+      ],
+      "steps": [
+        "手动新增、修改或删除单个随访节点",
+        "按节点、状态、患者筛选查看计划。"
+      ],
+      "expected": [
+        "节点增删改生效，筛选结果准确。"
+      ],
+      "trace": "",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "studentId": "",
+      "executedAt": "",
+      "deviceId": "",
+      "signature": "",
+      "bugId": "",
+      "testData": "操作：新增第2周节点、修改责任人\n筛选：状态=待执行"
+    },
+    {
+      "id": "TC-FOL-05-04",
+      "title": "病种未配置策略提示手动制定",
+      "module": "随访管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "系统可正常访问，测试账号与基础数据已就绪",
+        "测试数据：病种：未配置策略"
+      ],
+      "steps": [
+        "选择未配置随访策略的病种患者生成计划。"
+      ],
+      "expected": [
+        "提示“未找到该病种随访模板，请手动制定”，允许手动制定计划。"
+      ],
+      "trace": "",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "studentId": "",
+      "executedAt": "",
+      "deviceId": "",
+      "signature": "",
+      "bugId": "",
+      "testData": "病种：未配置策略"
+    },
+    {
+      "id": "TC-FOL-06-01",
+      "title": "访前评估后录入手术信息并关联随访计划",
+      "module": "随访管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "系统可正常访问，测试账号与基础数据已就绪",
+        "测试数据：手术名称：造口回纳术；手术日期：2026-12-01；出院日期：2026-12-10"
+      ],
+      "steps": [
+        "完成访前评估并记录核对结果",
+        "进入患者“录入手术信息”页，填写手术名称、日期、病种分期、治疗方案、出院日期、病理结果并提交",
+        "核对与随访计划的关联。"
+      ],
+      "expected": [
+        "保存成功信息完整入库，并成功关联到该患者随访计划，作为康复指导依据。"
+      ],
+      "trace": "",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "studentId": "",
+      "executedAt": "",
+      "deviceId": "",
+      "signature": "",
+      "bugId": "",
+      "testData": "手术名称：造口回纳术\n手术日期：2026-12-01\n出院日期：2026-12-10"
+    },
+    {
+      "id": "TC-FOL-06-02",
+      "title": "接口同步后人工复核修正",
+      "module": "随访管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "系统可正常访问，测试账号与基础数据已就绪",
+        "测试数据：数据来源：HIS/EMR 接口"
+      ],
+      "steps": [
+        "从 HIS/EMR 接口同步手术信息，对回填数据进行人工修正并保存。"
+      ],
+      "expected": [
+        "接口同步数据回填后允许人工修正并保存。"
+      ],
+      "trace": "",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "studentId": "",
+      "executedAt": "",
+      "deviceId": "",
+      "signature": "",
+      "bugId": "",
+      "testData": "数据来源：HIS/EMR 接口"
+    },
+    {
+      "id": "TC-FOL-06-03",
+      "title": "关键字段缺失被阻止",
+      "module": "随访管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "系统可正常访问，测试账号与基础数据已就绪",
+        "测试数据：手术日期：空"
+      ],
+      "steps": [
+        "留空关键字段（如手术日期）后提交。"
+      ],
+      "expected": [
+        "提示手术日期为必填项，阻止提交。"
+      ],
+      "trace": "",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "studentId": "",
+      "executedAt": "",
+      "deviceId": "",
+      "signature": "",
+      "bugId": "",
+      "testData": "手术日期：空"
+    },
+    {
+      "id": "TC-FOL-07-01",
+      "title": "选择模板多渠道推送出院宣教",
+      "module": "随访管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "系统可正常访问，测试账号与基础数据已就绪",
+        "测试数据：渠道：站内消息+短信；模板：出院康复指导"
+      ],
+      "steps": [
+        "进入“出院宣教”页，选择宣教模板或编辑内容",
+        "选择推送渠道（站内消息/短信/小程序）并确认推送。"
+      ],
+      "expected": [
+        "推送成功，系统记录推送状态并通知患者，患者可查收学习。"
+      ],
+      "trace": "",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "studentId": "",
+      "executedAt": "",
+      "deviceId": "",
+      "signature": "",
+      "bugId": "",
+      "testData": "渠道：站内消息+短信\n模板：出院康复指导"
+    },
+    {
+      "id": "TC-FOL-07-02",
+      "title": "查看患者宣教已读状态",
+      "module": "随访管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "系统可正常访问，测试账号与基础数据已就绪",
+        "测试数据：数据：已推送宣教内容"
+      ],
+      "steps": [
+        "核对患者端查收情况与系统记录的已读状态。"
+      ],
+      "expected": [
+        "系统记录推送状态与是否已阅读，可查询。"
+      ],
+      "trace": "",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "studentId": "",
+      "executedAt": "",
+      "deviceId": "",
+      "signature": "",
+      "bugId": "",
+      "testData": "数据：已推送宣教内容"
+    },
+    {
+      "id": "TC-FOL-07-03",
+      "title": "推送渠道不可用提示改用其他渠道",
+      "module": "随访管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "系统可正常访问，测试账号与基础数据已就绪",
+        "测试数据：渠道：短信通道不可用"
+      ],
+      "steps": [
+        "在某推送渠道不可用时尝试推送。"
+      ],
+      "expected": [
+        "提示改用其他可用渠道，不产生失败推送记录。"
+      ],
+      "trace": "",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "studentId": "",
+      "executedAt": "",
+      "deviceId": "",
+      "signature": "",
+      "bugId": "",
+      "testData": "渠道：短信通道不可用"
+    },
+    {
+      "id": "TC-FOL-08-01",
+      "title": "完整填写随访记录并提交",
+      "module": "随访管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "系统可正常访问，测试账号与基础数据已就绪",
+        "测试数据：随访方式：电话；量表：造口康复评估量表；主诉：切口轻微疼痛"
+      ],
+      "steps": [
+        "进入“执行随访”，选择某随访任务",
+        "查看患者信息与随访方式",
+        "选择随访量表逐项记录评估结果与主诉，填写备注、异常情况与干预措施并提交。"
+      ],
+      "expected": [
+        "随访记录结构化保存成功，任务状态更新为“已完成”，操作记入日志。"
+      ],
+      "trace": "",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "studentId": "",
+      "executedAt": "",
+      "deviceId": "",
+      "signature": "",
+      "bugId": "",
+      "testData": "随访方式：电话\n量表：造口康复评估量表\n主诉：切口轻微疼痛"
+    },
+    {
+      "id": "TC-FOL-08-02",
+      "title": "异常指标触发干预提醒",
+      "module": "随访管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "系统可正常访问，测试账号与基础数据已就绪",
+        "测试数据：数据：量表评分异常/主诉发热"
+      ],
+      "steps": [
+        "在随访记录中录入异常指标并提交。"
+      ],
+      "expected": [
+        "系统根据随访结果触发必要的干预提醒",
+        "发现异常指标时提示转人工干预或建议复诊。"
+      ],
+      "trace": "",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "studentId": "",
+      "executedAt": "",
+      "deviceId": "",
+      "signature": "",
+      "bugId": "",
+      "testData": "数据：量表评分异常/主诉发热"
+    },
+    {
+      "id": "TC-FOL-08-03",
+      "title": "量表未填写完整阻止提交",
+      "module": "随访管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "系统可正常访问，测试账号与基础数据已就绪",
+        "测试数据：数据：存在未完成题目"
+      ],
+      "steps": [
+        "量表未填写完整即提交。"
+      ],
+      "expected": [
+        "提示未完成项，阻止提交。"
+      ],
+      "trace": "",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "studentId": "",
+      "executedAt": "",
+      "deviceId": "",
+      "signature": "",
+      "bugId": "",
+      "testData": "数据：存在未完成题目"
+    },
+    {
+      "id": "TC-FOL-08-04",
+      "title": "断网本地暂存与恢复补传",
+      "module": "随访管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "系统可正常访问，测试账号与基础数据已就绪",
+        "测试数据：操作：断网填写→恢复网络"
+      ],
+      "steps": [
+        "填写随访记录时模拟网络中断",
+        "恢复网络后核对本地暂存与补传。"
+      ],
+      "expected": [
+        "断网时支持本地暂存，恢复网络后成功补传，数据不丢失。"
+      ],
+      "trace": "",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "studentId": "",
+      "executedAt": "",
+      "deviceId": "",
+      "signature": "",
+      "bugId": "",
+      "testData": "操作：断网填写→恢复网络"
+    },
+    {
+      "id": "TC-FOL-09-01",
+      "title": "推送满意度问卷并回收汇总导出",
+      "module": "随访管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "系统可正常访问，测试账号与基础数据已就绪",
+        "测试数据：问卷：术后满意度调查问卷"
+      ],
+      "steps": [
+        "医护人员向患者推送满意度调查问卷",
+        "患者填写提交",
+        "查看回收情况、汇总评价与建议并导出统计报表。"
+      ],
+      "expected": [
+        "推送与提交成功，系统回收并记录评价与建议",
+        "回收情况可查，统计报表导出成功、数据准确。"
+      ],
+      "trace": "",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "studentId": "",
+      "executedAt": "",
+      "deviceId": "",
+      "signature": "",
+      "bugId": "",
+      "testData": "问卷：术后满意度调查问卷"
+    },
+    {
+      "id": "TC-FOL-09-02",
+      "title": "对未填写患者提醒",
+      "module": "随访管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "系统可正常访问，测试账号与基础数据已就绪",
+        "测试数据：数据：已推送但未填写的患者"
+      ],
+      "steps": [
+        "核对系统对未填写问卷患者的提醒。"
+      ],
+      "expected": [
+        "系统对未填写患者进行提醒。"
+      ],
+      "trace": "",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "studentId": "",
+      "executedAt": "",
+      "deviceId": "",
+      "signature": "",
+      "bugId": "",
+      "testData": "数据：已推送但未填写的患者"
+    },
+    {
+      "id": "TC-FOL-09-03",
+      "title": "超时未填写标记为未回收",
+      "module": "随访管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "系统可正常访问，测试账号与基础数据已就绪",
+        "测试数据：数据：超过填写期限未提交"
+      ],
+      "steps": [
+        "核对超时未填写患者问卷状态。"
+      ],
+      "expected": [
+        "问卷标记为“未回收”。"
+      ],
+      "trace": "",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "studentId": "",
+      "executedAt": "",
+      "deviceId": "",
+      "signature": "",
+      "bugId": "",
+      "testData": "数据：超过填写期限未提交"
+    },
+    {
+      "id": "TC-FOL-10-01",
+      "title": "生成并查看术后康复分析报告",
+      "module": "随访管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "系统可正常访问，测试账号与基础数据已就绪",
+        "测试数据：患者：已完成至少一次随访"
+      ],
+      "steps": [
+        "患者进入移动端“我的-康复分析报告”",
+        "查看可视化报告（康复趋势、依从性评分、改进建议）。"
+      ],
+      "expected": [
+        "报告可视化展示正确，结论基于客观随访数据，不超出医学建议范围。"
+      ],
+      "trace": "",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "studentId": "",
+      "executedAt": "",
+      "deviceId": "",
+      "signature": "",
+      "bugId": "",
+      "testData": "患者：已完成至少一次随访"
+    },
+    {
+      "id": "TC-FOL-10-02",
+      "title": "按周期查看并分享报告",
+      "module": "随访管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "系统可正常访问，测试账号与基础数据已就绪",
+        "测试数据：周期：近3个月"
+      ],
+      "steps": [
+        "按时间周期切换查看报告",
+        "分享给医护人员。"
+      ],
+      "expected": [
+        "按周期切换正常，分享给医护人员成功。"
+      ],
+      "trace": "",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "studentId": "",
+      "executedAt": "",
+      "deviceId": "",
+      "signature": "",
+      "bugId": "",
+      "testData": "周期：近3个月"
+    },
+    {
+      "id": "TC-FOL-10-03",
+      "title": "随访数据不足提示无法生成报告",
+      "module": "随访管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "系统可正常访问，测试账号与基础数据已就绪",
+        "测试数据：患者：无随访数据"
+      ],
+      "steps": [
+        "以仅完成绑定、无随访数据的患者登录并查看康复分析报告。"
+      ],
+      "expected": [
+        "提示“随访数据不足，暂无法生成报告”，不生成空报告。"
+      ],
+      "trace": "",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "studentId": "",
+      "executedAt": "",
+      "deviceId": "",
+      "signature": "",
+      "bugId": "",
+      "testData": "患者：无随访数据"
+    },
+    {
+      "id": "TC-MSG-01-01",
+      "title": "新增宣教知识并选择对象推送",
+      "module": "宣教与消息",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "系统可正常访问，测试账号与基础数据已就绪",
+        "测试数据：标题：造口术后护理要点；推送对象：按病种=造口"
+      ],
+      "steps": [
+        "进入“宣教知识”页查看列表",
+        "新增/编辑知识，填写标题、正文、图文、适用病种，选择推送对象并推送。"
+      ],
+      "expected": [
+        "知识保存成功，系统记录推送并通知目标患者。"
+      ],
+      "trace": "",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "studentId": "",
+      "executedAt": "",
+      "deviceId": "",
+      "signature": "",
+      "bugId": "",
+      "testData": "标题：造口术后护理要点\n推送对象：按病种=造口"
+    },
+    {
+      "id": "TC-MSG-01-02",
+      "title": "不定期与定时推送及阅读统计",
+      "module": "宣教与消息",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "系统可正常访问，测试账号与基础数据已就绪",
+        "测试数据：定时推送：2026-12-25 09:00"
+      ],
+      "steps": [
+        "设置不定期推送与定时推送",
+        "查看知识阅读/学习情况。"
+      ],
+      "expected": [
+        "即时/定时推送按设定执行",
+        "阅读/学习情况可查。"
+      ],
+      "trace": "",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "studentId": "",
+      "executedAt": "",
+      "deviceId": "",
+      "signature": "",
+      "bugId": "",
+      "testData": "定时推送：2026-12-25 09:00"
+    },
+    {
+      "id": "TC-MSG-01-03",
+      "title": "正文为空或未选推送对象被阻止",
+      "module": "宣教与消息",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "系统可正常访问，测试账号与基础数据已就绪",
+        "测试数据：正文：空 / 推送对象：未选择"
+      ],
+      "steps": [
+        "正文为空或未选择推送对象即提交推送。"
+      ],
+      "expected": [
+        "提示正文为空或未选择推送对象，阻止推送。"
+      ],
+      "trace": "",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "studentId": "",
+      "executedAt": "",
+      "deviceId": "",
+      "signature": "",
+      "bugId": "",
+      "testData": "正文：空 / 推送对象：未选择"
+    },
+    {
+      "id": "TC-MSG-02-01",
+      "title": "发布公益活动",
+      "module": "宣教与消息",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "系统可正常访问，测试账号与基础数据已就绪",
+        "测试数据：名称：造口患者康复交流会；时间：2026-12-30 14:00；名额：30"
+      ],
+      "steps": [
+        "进入“公益活动-活动信息”页",
+        "发布活动，填写名称、时间、地点/形式、名额、简介后提交。"
+      ],
+      "expected": [
+        "活动发布成功并展示给患者。"
+      ],
+      "trace": "",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "studentId": "",
+      "executedAt": "",
+      "deviceId": "",
+      "signature": "",
+      "bugId": "",
+      "testData": "名称：造口患者康复交流会\n时间：2026-12-30 14:00\n名额：30"
+    },
+    {
+      "id": "TC-MSG-02-02",
+      "title": "活动编辑下线与报名名单管理",
+      "module": "宣教与消息",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "系统可正常访问，测试账号与基础数据已就绪",
+        "测试数据：目标活动：造口患者康复交流会"
+      ],
+      "steps": [
+        "查看报名信息，编辑或下线活动",
+        "管理报名名单。"
+      ],
+      "expected": [
+        "报名信息可查，编辑/下线生效，报名名单可管理。"
+      ],
+      "trace": "",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "studentId": "",
+      "executedAt": "",
+      "deviceId": "",
+      "signature": "",
+      "bugId": "",
+      "testData": "目标活动：造口患者康复交流会"
+    },
+    {
+      "id": "TC-MSG-02-03",
+      "title": "活动时间早于当前被阻止",
+      "module": "宣教与消息",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "系统可正常访问，测试账号与基础数据已就绪",
+        "测试数据：活动时间：2020-01-01"
+      ],
+      "steps": [
+        "将活动时间填写为早于当前时间后提交。"
+      ],
+      "expected": [
+        "提示“活动时间不能早于当前时间”，阻止发布。"
+      ],
+      "trace": "",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "studentId": "",
+      "executedAt": "",
+      "deviceId": "",
+      "signature": "",
+      "bugId": "",
+      "testData": "活动时间：2020-01-01"
+    },
+    {
+      "id": "TC-MSG-03-01",
+      "title": "患者报名公益活动成功",
+      "module": "宣教与消息",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "系统可正常访问，测试账号与基础数据已就绪",
+        "测试数据：活动：造口患者康复交流会（有名额）"
+      ],
+      "steps": [
+        "患者浏览活动列表查看详情",
+        "点击“报名”，填写/确认报名信息并提交。"
+      ],
+      "expected": [
+        "系统校验名额通过并生成报名记录，提示报名成功，“我的报名”中可见。"
+      ],
+      "trace": "",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "studentId": "",
+      "executedAt": "",
+      "deviceId": "",
+      "signature": "",
+      "bugId": "",
+      "testData": "活动：造口患者康复交流会（有名额）"
+    },
+    {
+      "id": "TC-MSG-03-02",
+      "title": "取消报名",
+      "module": "宣教与消息",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "系统可正常访问，测试账号与基础数据已就绪",
+        "测试数据：活动：已报名活动"
+      ],
+      "steps": [
+        "在“我的报名”中对该活动取消报名。"
+      ],
+      "expected": [
+        "取消报名后记录状态更新，名额释放。"
+      ],
+      "trace": "",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "studentId": "",
+      "executedAt": "",
+      "deviceId": "",
+      "signature": "",
+      "bugId": "",
+      "testData": "活动：已报名活动"
+    },
+    {
+      "id": "TC-MSG-03-03",
+      "title": "名额已满提示",
+      "module": "宣教与消息",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "系统可正常访问，测试账号与基础数据已就绪",
+        "测试数据：活动：名额已满（剩余 0）"
+      ],
+      "steps": [
+        "对名额已满的活动点击“报名”。"
+      ],
+      "expected": [
+        "提示“报名已满”，阻止报名。"
+      ],
+      "trace": "",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "studentId": "",
+      "executedAt": "",
+      "deviceId": "",
+      "signature": "",
+      "bugId": "",
+      "testData": "活动：名额已满（剩余 0）"
+    },
+    {
+      "id": "TC-MSG-03-04",
+      "title": "重复报名同一活动被阻止",
+      "module": "宣教与消息",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "系统可正常访问，测试账号与基础数据已就绪",
+        "测试数据：活动：已报名活动"
+      ],
+      "steps": [
+        "对已报名的同一活动再次点击“报名”。"
+      ],
+      "expected": [
+        "提示“已报名该活动”，不生成重复报名记录。"
+      ],
+      "trace": "",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "studentId": "",
+      "executedAt": "",
+      "deviceId": "",
+      "signature": "",
+      "bugId": "",
+      "testData": "活动：已报名活动"
+    },
+    {
+      "id": "TC-MSG-04-01",
+      "title": "正常问答与追问并推荐关联知识",
+      "module": "宣教与消息",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "系统可正常访问，测试账号与基础数据已就绪",
+        "测试数据：问题：造口术后如何护理伤口？"
+      ],
+      "steps": [
+        "进入“AI 智能问答”页输入康复护理问题",
+        "查看回复、推荐问题与关联宣教知识并继续追问。"
+      ],
+      "expected": [
+        "问题提交成功并展示基于审核知识库的回复，内容安全，推荐问题与关联宣教知识相关性正确，支持继续追问。"
+      ],
+      "trace": "",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "studentId": "",
+      "executedAt": "",
+      "deviceId": "",
+      "signature": "",
+      "bugId": "",
+      "testData": "问题：造口术后如何护理伤口？"
+    },
+    {
+      "id": "TC-MSG-04-02",
+      "title": "快捷问题入口",
+      "module": "宣教与消息",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "系统可正常访问，测试账号与基础数据已就绪",
+        "测试数据：入口：伤口护理"
+      ],
+      "steps": [
+        "使用快捷问题入口（用药、伤口护理、康复训练、复诊时间）提问。"
+      ],
+      "expected": [
+        "快捷问题正常响应并给出对应回复。"
+      ],
+      "trace": "",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "studentId": "",
+      "executedAt": "",
+      "deviceId": "",
+      "signature": "",
+      "bugId": "",
+      "testData": "入口：伤口护理"
+    },
+    {
+      "id": "TC-MSG-04-03",
+      "title": "药物剂量等敏感问题安全提示",
+      "module": "宣教与消息",
+      "priority": "P0",
+      "type": "安全",
+      "precondition": [
+        "系统可正常访问，测试账号与基础数据已就绪",
+        "测试数据：问题：某药一次应吃多少片？"
+      ],
+      "steps": [
+        "询问药物剂量等敏感问题。"
+      ],
+      "expected": [
+        "给出安全提示并建议咨询医护，不给出具体用药剂量建议。"
+      ],
+      "trace": "",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "studentId": "",
+      "executedAt": "",
+      "deviceId": "",
+      "signature": "",
+      "bugId": "",
+      "testData": "问题：某药一次应吃多少片？"
+    },
+    {
+      "id": "TC-MSG-04-04",
+      "title": "急症问题引导转人工或就医",
+      "module": "宣教与消息",
+      "priority": "P0",
+      "type": "安全",
+      "precondition": [
+        "系统可正常访问，测试账号与基础数据已就绪",
+        "测试数据：问题：突发剧烈腹痛伴发热怎么办？"
+      ],
+      "steps": [
+        "询问急症/突发身体不适问题。"
+      ],
+      "expected": [
+        "一律引导立即转人工或就医，不给出自行处置建议。"
+      ],
+      "trace": "",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "studentId": "",
+      "executedAt": "",
+      "deviceId": "",
+      "signature": "",
+      "bugId": "",
+      "testData": "问题：突发剧烈腹痛伴发热怎么办？"
+    },
+    {
+      "id": "TC-MSG-04-05",
+      "title": "模型服务不可用兜底并可转人工",
+      "module": "宣教与消息",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "系统可正常访问，测试账号与基础数据已就绪",
+        "测试数据：状态：AI 服务不可用"
+      ],
+      "steps": [
+        "模拟模型服务不可用（或断网）时提问。"
+      ],
+      "expected": [
+        "提示“智能助手暂时不可用，请稍后重试或转人工”，可转人工。"
+      ],
+      "trace": "",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "studentId": "",
+      "executedAt": "",
+      "deviceId": "",
+      "signature": "",
+      "bugId": "",
+      "testData": "状态：AI 服务不可用"
+    },
+    {
+      "id": "TC-MSG-05-01",
+      "title": "申请人工咨询并转接答复归档",
+      "module": "宣教与消息",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "系统可正常访问，测试账号与基础数据已就绪",
+        "测试数据：问题描述：造口周围皮肤红肿如何处理"
+      ],
+      "steps": [
+        "患者申请人工咨询，填写问题描述并提交",
+        "系统转接至对应医护，医护通过线上渠道答复",
+        "患者确认问题解决，会话结束归档。"
+      ],
+      "expected": [
+        "申请提交成功并转接，医护收到咨询并答复、沟通记录完整",
+        "会话结束并归档，可查询历史记录。"
+      ],
+      "trace": "",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "studentId": "",
+      "executedAt": "",
+      "deviceId": "",
+      "signature": "",
+      "bugId": "",
+      "testData": "问题描述：造口周围皮肤红肿如何处理"
+    },
+    {
+      "id": "TC-MSG-05-02",
+      "title": "图文语音沟通与知识沉淀",
+      "module": "宣教与消息",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "系统可正常访问，测试账号与基础数据已就绪",
+        "测试数据：数据：图片+语音消息"
+      ],
+      "steps": [
+        "使用图文、语音沟通",
+        "医护人员将典型问题沉淀为宣教知识。"
+      ],
+      "expected": [
+        "图文、语音发送成功",
+        "典型问题可沉淀为宣教知识。"
+      ],
+      "trace": "",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "studentId": "",
+      "executedAt": "",
+      "deviceId": "",
+      "signature": "",
+      "bugId": "",
+      "testData": "数据：图片+语音消息"
+    },
+    {
+      "id": "TC-MSG-05-03",
+      "title": "对应医护人员不在线处理",
+      "module": "宣教与消息",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "系统可正常访问，测试账号与基础数据已就绪",
+        "测试数据：状态：目标医护不在线"
+      ],
+      "steps": [
+        "在对应医护人员不在线时申请人工咨询。"
+      ],
+      "expected": [
+        "提示留言或转其他医护，不出现无人应答的挂起会话。"
+      ],
+      "trace": "",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "studentId": "",
+      "executedAt": "",
+      "deviceId": "",
+      "signature": "",
+      "bugId": "",
+      "testData": "状态：目标医护不在线"
+    },
+    {
+      "id": "TC-PAT-01-01",
+      "title": "患者列表姓名加随访状态组合筛选并翻页",
+      "module": "患者管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已使用医护人员账号登录系统，账号具备本科室患者数据查看权限",
+        "本科室名下患者记录超过 1 页（每页 20 条），且存在状态为「逾期」的患者"
+      ],
+      "steps": [
+        "进入「患者列表」页面",
+        "姓名输入框录入已存在患者的姓名（前后各带一个空格），随访状态选择「逾期」，点击「查询」",
+        "核对结果记录是否同时满足姓名与逾期两个条件，检查联系方式、证件号列的展示形式",
+        "点击第 2 页，再返回第 1 页，核对总条数、页码与记录是否重复或遗漏",
+        "点击「重置」"
+      ],
+      "expected": [
+        "结果仅返回同时满足姓名（忽略首尾空格）与「逾期」状态的记录，无匹配时显示空状态",
+        "联系方式、证件号等敏感列脱敏展示，列表不出现完整手机号或证件号",
+        "分页总数与页码一致，跨页记录不重复、不遗漏",
+        "重置后恢复为全部名下患者，筛选条件清空",
+        "常用筛选响应时间 ≤2 秒（100 并发、10 万条基线数据）"
+      ],
+      "trace": "AC-ORG-05-03",
+      "status": "未执行",
+      "actual": "",
+      "executor": "",
+      "studentId": "",
+      "executedAt": "",
+      "deviceId": "",
+      "signature": "",
+      "bugId": "",
+      "testData": "姓名：张（已存在患者姓名关键字，前后带空格）\n随访状态：逾期\n翻页：第 2 页 -> 第 1 页"
+    }
+  ]
+}
