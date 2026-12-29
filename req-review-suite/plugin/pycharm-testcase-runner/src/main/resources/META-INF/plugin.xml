@@ -10,8 +10,10 @@
         跳过（灰），并把未通过用例一键提交到禅道（标题、严重程度、优先级、步骤、预期、实际）。
     ]]></description>
 
-    <!-- 兼容区间：PyCharm 2022.3（223）到 2026.2（262.*）。已在 PyCharm 2026.2.4（PY-262.11879.98）实测安装与加载 -->
-    <idea-version since-build="223" until-build="262.*"/>
+    <!-- 兼容区间：since-build 223（PyCharm 2022.3，ActionUpdateThread/ContentFactory.getInstance 的最低要求）；
+         until-build 用 999.* 占位，覆盖 263 及以后版本（不能写 "*"，2021.2 平台会解析成 88.SNAPSHOT）。
+         已在 PyCharm 2026.2.4（PY-262.11879.98）实测安装与加载。 -->
+    <idea-version since-build="223" until-build="999.*"/>
 
     <depends>com.intellij.modules.platform</depends>
 
