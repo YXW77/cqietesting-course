@@ -1,7 +1,7 @@
 <idea-plugin>
     <id>com.cqie.testcase.runner</id>
     <name>测试用例执行器（含禅道提单）</name>
-    <version>1.2.0</version>
+    <version>1.2.1</version>
     <vendor>CQIE 软件测试课程</vendor>
 
     <description><![CDATA[

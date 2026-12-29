@@ -759,14 +759,42 @@ public class TestCasePanel extends JPanel {
         }
         try {
             File out = SummaryReport.write(doc, dir);
-            VirtualFile vf = LocalFileSystem.getInstance().refreshAndFindFileByIoFile(out);
-            if (vf != null) {
-                FileEditorManager.getInstance(project).openFile(vf, true);
-            }
+            openReport(out);
             info("已生成执行汇总报告：" + out.getAbsolutePath());
         } catch (IOException ex) {
             error("生成汇总报告失败：" + ex.getMessage());
         }
+    }
+
+    /**
+     * 报告写完磁盘后再在编辑器里打开。
+     * VFS 刷新必须在写动作里做：在 EDT 上直接调 refreshAndFindFileByIoFile 会抛
+     * "Access is allowed from write thread only"，IDE 还会弹「IDE 找不到以下文件…请重试」的对话框，
+     * 并把锅算在插件头上。刷新失败也不影响报告本身（文件已经在磁盘上）。
+     */
+    private void openReport(final File out) {
+        if (out == null) {
+            return;
+        }
+        ApplicationManager.getApplication().invokeLater(new Runnable() {
+            @Override
+            public void run() {
+                final VirtualFile[] holder = new VirtualFile[1];
+                try {
+                    ApplicationManager.getApplication().runWriteAction(new Runnable() {
+                        @Override
+                        public void run() {
+                            holder[0] = LocalFileSystem.getInstance().refreshAndFindFileByIoFile(out);
+                        }
+                    });
+                } catch (Throwable ex) {
+                    holder[0] = null;
+                }
+                if (holder[0] != null) {
+                    FileEditorManager.getInstance(project).openFile(holder[0], true);
+                }
+            }
+        });
     }
 
     /** 扫描项目内所有 *.testcases.json，让用户勾选要汇总的文件，再生成「全部用例执行汇总.html」。 */
@@ -914,10 +942,7 @@ public class TestCasePanel extends JPanel {
         }
         try {
             File out = SummaryReport.writeAll(docs, outDir);
-            VirtualFile vf = LocalFileSystem.getInstance().refreshAndFindFileByIoFile(out);
-            if (vf != null) {
-                FileEditorManager.getInstance(project).openFile(vf, true);
-            }
+            openReport(out);
             info("已汇总 " + docs.size() + " 个用例文件，生成：" + out.getAbsolutePath());
         } catch (IOException ex) {
             error("生成全部汇总失败：" + ex.getMessage());
