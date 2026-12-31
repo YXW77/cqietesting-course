@@ -1,0 +1,128 @@
+{
+  "project": "造口访问系统",
+  "baseUrl": "http://127.0.0.1:8090",
+  "users": 20,
+  "perfDuration": 15,
+  "executedAt": "2026-12-31 09:56:28",
+  "summary": {
+    "total": 10,
+    "passed": 10,
+    "failed": 0
+  },
+  "results": [
+    {
+      "id": "TC-PT-001",
+      "title": "医院下拉列表-正常调用",
+      "status": "通过",
+      "actual": "HTTP 200, code=SUCCESS, 医院数量=3, 含重医附一院=True, 每项含id/name=True",
+      "metrics": {},
+      "note": "",
+      "time": "2026-12-31 09:55:58"
+    },
+    {
+      "id": "TC-PT-002",
+      "title": "手机号登录-正常调用",
+      "status": "通过",
+      "actual": "HTTP 200, code=SUCCESS, message=成功, userId=1, role=005888, token非空=True",
+      "metrics": {},
+      "note": "",
+      "time": "2026-12-31 09:55:58"
+    },
+    {
+      "id": "TC-PT-003",
+      "title": "用户信息查询-正常调用",
+      "status": "通过",
+      "actual": "HTTP 200, code=SUCCESS, name=admin, userId=1, headUrl='upload/header1.jpg'",
+      "metrics": {},
+      "note": "",
+      "time": "2026-12-31 09:55:58"
+    },
+    {
+      "id": "TC-PT-004",
+      "title": "用户信息查询-未携带 token",
+      "status": "通过",
+      "actual": "HTTP 200, code=LOGIN_ERROR, message=token为空, data=None",
+      "metrics": {},
+      "note": "",
+      "time": "2026-12-31 09:55:58"
+    },
+    {
+      "id": "TC-PT-005",
+      "title": "用户信息查询-无效 token",
+      "status": "通过",
+      "actual": "HTTP 200, code=LOGIN_ERROR, message=token失效，请重新登录, data=None",
+      "metrics": {},
+      "note": "",
+      "time": "2026-12-31 09:55:58"
+    },
+    {
+      "id": "TC-PT-006",
+      "title": "手机号登录-缺少密码",
+      "status": "通过",
+      "actual": "HTTP 200, code=BUSINESS_ERROR, message=密码不能为空",
+      "metrics": {},
+      "note": "",
+      "time": "2026-12-31 09:55:58"
+    },
+    {
+      "id": "TC-PT-007",
+      "title": "手机号登录-密码错误",
+      "status": "通过",
+      "actual": "HTTP 200, code=BUSINESS_ERROR, message=密码错误",
+      "metrics": {},
+      "note": "",
+      "time": "2026-12-31 09:55:58"
+    },
+    {
+      "id": "TC-PT-008",
+      "title": "手机号登录-非法手机号",
+      "status": "通过",
+      "actual": "HTTP 200, code=BUSINESS_ERROR, message=用户未注册",
+      "metrics": {},
+      "note": "",
+      "time": "2026-12-31 09:55:58"
+    },
+    {
+      "id": "TC-PT-009",
+      "title": "手机号登录-性能基准",
+      "status": "通过",
+      "actual": "总请求=894, TPS=58.91, P95=761.6ms, 错误率=0.00%, 5xx=0",
+      "metrics": {
+        "并发用户": 20,
+        "实际时长s": 15.2,
+        "总请求数": 894,
+        "TPS": 58.91,
+        "平均响应ms": 338.2,
+        "P95ms": 761.6,
+        "失败数": 0,
+        "错误率": "0.00%",
+        "5xx数": 0,
+        "P95阈值ms": 1000,
+        "TPS阈值": 20
+      },
+      "note": "实际仅 15s（用例要求 300s），为冒烟数据，不能替代 5 分钟稳定性结论",
+      "time": "2026-12-31 09:56:13"
+    },
+    {
+      "id": "TC-PT-010",
+      "title": "医院下拉列表-性能基准",
+      "status": "通过",
+      "actual": "总请求=2514, TPS=166.53, P95=173.6ms, 错误率=0.00%, 5xx=0",
+      "metrics": {
+        "并发用户": 20,
+        "实际时长s": 15.1,
+        "总请求数": 2514,
+        "TPS": 166.53,
+        "平均响应ms": 119.7,
+        "P95ms": 173.6,
+        "失败数": 0,
+        "错误率": "0.00%",
+        "5xx数": 0,
+        "P95阈值ms": 500,
+        "TPS阈值": 50
+      },
+      "note": "实际仅 15s（用例要求 300s），为冒烟数据，不能替代 5 分钟稳定性结论",
+      "time": "2026-12-31 09:56:28"
+    }
+  ]
+}
