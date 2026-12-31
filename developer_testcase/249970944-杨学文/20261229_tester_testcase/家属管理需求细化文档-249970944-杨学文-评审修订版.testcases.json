@@ -1,0 +1,2075 @@
+{
+ "meta": {
+  "project": "患者术后随访管理系统（造口患者术后回访应用系统）",
+  "module": "家属管理",
+  "source": "家属管理需求细化文档-249970944-杨学文.md（V1.1，评审通过）",
+  "derivedFrom": "家属管理测试需求细化表-249970944-杨学文.md",
+  "studentId": "249970944",
+  "author": "杨学文",
+  "generatedAt": "2026-12-31",
+  "count": 67,
+  "note": "用例按「字段校验（必填/长度/格式/枚举/唯一）＋列表交互＋权限鉴权＋数据一致性＋异常健壮性」展开，trace 对应测试需求细化表编号，可直接照步骤执行。",
+  "generator": "field-level-expansion",
+  "purpose": "供开发执行（开发者测试）：原执行稿重置为未执行，并按字段级展开补充用例",
+  "statusSummary": "未执行 67 条（原有 17 + 补充 50）"
+ },
+ "cases": [
+  {
+   "id": "TC-FAM-01",
+   "title": "家属管理｜权限与数据范围：查询列表",
+   "module": "家属管理",
+   "priority": "P0",
+   "type": "安全",
+   "precondition": [
+    "已使用 管理员/护士 账号登录系统（演示环境 http://localhost:8091）",
+    "具备「家属管理」菜单访问权限，相关基础数据（医院/科室/字典）已存在",
+    "另准备一个无该菜单权限的账号（如护士账号）用于越权验证"
+   ],
+   "steps": [
+    "进入「系统管理 → 家属管理（/#/mamagement/dependents）」",
+    "针对「权限与数据范围」执行验证：查询列表：全部/本科室范围=系统管理员、科室负责人；仅本人范围=普通医护、患者；不可操作=无",
+    "按需求构造输入并提交，观察页面提示与列表变化",
+    "必要时登录数据库（stoma 库）核对数据是否落库/是否越权可见"
+   ],
+   "expected": [
+    "各角色仅能按矩阵操作本人/本科室数据，越权请求被拒绝并记审计",
+    "无权限账号访问时请求被拒绝（403/跳转登录/菜单不可见），数据不泄露、不落库"
+   ],
+   "trace": "TR-ORG-07-24",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-FAM-02",
+   "title": "家属管理｜权限与数据范围：新增/编辑",
+   "module": "家属管理",
+   "priority": "P0",
+   "type": "安全",
+   "precondition": [
+    "已使用 管理员/护士 账号登录系统（演示环境 http://localhost:8091）",
+    "具备「家属管理」菜单访问权限，相关基础数据（医院/科室/字典）已存在",
+    "另准备一个无该菜单权限的账号（如护士账号）用于越权验证"
+   ],
+   "steps": [
+    "进入「系统管理 → 家属管理（/#/mamagement/dependents）」",
+    "针对「权限与数据范围」执行验证：新增/编辑：全部/本科室范围=系统管理员、科室负责人；仅本人范围=普通医护；不可操作=患者",
+    "按需求构造输入并提交，观察页面提示与列表变化",
+    "必要时登录数据库（stoma 库）核对数据是否落库/是否越权可见"
+   ],
+   "expected": [
+    "各角色仅能按矩阵操作本人/本科室数据，越权请求被拒绝并记审计",
+    "无权限账号访问时请求被拒绝（403/跳转登录/菜单不可见），数据不泄露、不落库"
+   ],
+   "trace": "TR-ORG-07-25",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-FAM-03",
+   "title": "家属管理｜权限与数据范围：状态变更与删除",
+   "module": "家属管理",
+   "priority": "P0",
+   "type": "安全",
+   "precondition": [
+    "已使用 管理员/护士 账号登录系统（演示环境 http://localhost:8091）",
+    "具备「家属管理」菜单访问权限，相关基础数据（医院/科室/字典）已存在",
+    "另准备一个无该菜单权限的账号（如护士账号）用于越权验证"
+   ],
+   "steps": [
+    "进入「系统管理 → 家属管理（/#/mamagement/dependents）」",
+    "针对「权限与数据范围」执行验证：状态变更与删除：全部/本科室范围=系统管理员、科室负责人；仅本人范围=无；不可操作=普通医护、患者",
+    "按需求构造输入并提交，观察页面提示与列表变化",
+    "必要时登录数据库（stoma 库）核对数据是否落库/是否越权可见"
+   ],
+   "expected": [
+    "各角色仅能按矩阵操作本人/本科室数据，越权请求被拒绝并记审计",
+    "无权限账号访问时请求被拒绝（403/跳转登录/菜单不可见），数据不泄露、不落库"
+   ],
+   "trace": "TR-ORG-07-26",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-FAM-04",
+   "title": "家属管理｜联系方式：必填",
+   "module": "家属管理",
+   "priority": "P0",
+   "type": "安全",
+   "precondition": [
+    "已使用 管理员/护士 账号登录系统（演示环境 http://localhost:8091）",
+    "具备「家属管理」菜单访问权限，相关基础数据（医院/科室/字典）已存在",
+    "另准备一个无该菜单权限的账号（如护士账号）用于越权验证"
+   ],
+   "steps": [
+    "进入「系统管理 → 家属管理（/#/mamagement/dependents）」",
+    "针对「联系方式」执行验证：必填；按中国大陆手机号 11 位规则校验；列表脱敏展示，完整号码按权限查看",
+    "按需求构造输入并提交，观察页面提示与列表变化",
+    "必要时登录数据库（stoma 库）核对数据是否落库/是否越权可见"
+   ],
+   "expected": [
+    "列表展示，新增/编辑填写",
+    "无权限账号访问时请求被拒绝（403/跳转登录/菜单不可见），数据不泄露、不落库"
+   ],
+   "trace": "TR-ORG-07-04",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-FAM-05",
+   "title": "家属管理｜家属姓名：必填",
+   "module": "家属管理",
+   "priority": "P0",
+   "type": "功能",
+   "precondition": [
+    "已使用 管理员/护士 账号登录系统（演示环境 http://localhost:8091）",
+    "具备「家属管理」菜单访问权限，相关基础数据（医院/科室/字典）已存在"
+   ],
+   "steps": [
+    "进入「系统管理 → 家属管理（/#/mamagement/dependents）」",
+    "针对「家属姓名」执行验证：必填；去除首尾空格后 2～50 个字符；纯空格视为空",
+    "按需求构造输入并提交，观察页面提示与列表变化",
+    "必要时登录数据库（stoma 库）核对数据是否落库/是否越权可见"
+   ],
+   "expected": [
+    "列表展示，新增/编辑填写",
+    "提示文案与需求一致，校验不通过时不产生脏数据"
+   ],
+   "trace": "TR-ORG-07-01",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-FAM-06",
+   "title": "家属管理｜家属姓名（边界/异常）：边界值：必填",
+   "module": "家属管理",
+   "priority": "P0",
+   "type": "功能",
+   "precondition": [
+    "已使用 管理员/护士 账号登录系统（演示环境 http://localhost:8091）",
+    "具备「家属管理」菜单访问权限，相关基础数据（医院/科室/字典）已存在"
+   ],
+   "steps": [
+    "进入「系统管理 → 家属管理（/#/mamagement/dependents）」",
+    "针对「家属姓名（边界/异常）」执行验证：空值、纯空格、超长、非法格式等边界输入",
+    "按需求构造输入并提交，观察页面提示与列表变化",
+    "必要时登录数据库（stoma 库）核对数据是否落库/是否越权可见"
+   ],
+   "expected": [
+    "必填；去除首尾空格后 2～50 个字符；纯空格视为空",
+    "提示文案与需求一致，校验不通过时不产生脏数据"
+   ],
+   "trace": "TR-ORG-07-02",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-FAM-07",
+   "title": "家属管理｜联系方式（边界/异常）：边界值：必填",
+   "module": "家属管理",
+   "priority": "P0",
+   "type": "功能",
+   "precondition": [
+    "已使用 管理员/护士 账号登录系统（演示环境 http://localhost:8091）",
+    "具备「家属管理」菜单访问权限，相关基础数据（医院/科室/字典）已存在"
+   ],
+   "steps": [
+    "进入「系统管理 → 家属管理（/#/mamagement/dependents）」",
+    "针对「联系方式（边界/异常）」执行验证：空值、纯空格、超长、非法格式等边界输入",
+    "按需求构造输入并提交，观察页面提示与列表变化",
+    "必要时登录数据库（stoma 库）核对数据是否落库/是否越权可见"
+   ],
+   "expected": [
+    "必填；按中国大陆手机号 11 位规则校验；列表脱敏展示，完整号码按权限查看",
+    "提示文案与需求一致，校验不通过时不产生脏数据"
+   ],
+   "trace": "TR-ORG-07-05",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-FAM-08",
+   "title": "家属管理｜异常与边界：必填字段为空或纯空格",
+   "module": "家属管理",
+   "priority": "P0",
+   "type": "功能",
+   "precondition": [
+    "已使用 管理员/护士 账号登录系统（演示环境 http://localhost:8091）",
+    "具备「家属管理」菜单访问权限，相关基础数据（医院/科室/字典）已存在"
+   ],
+   "steps": [
+    "进入「系统管理 → 家属管理（/#/mamagement/dependents）」",
+    "针对「异常与边界」执行验证：必填字段为空或纯空格（系统行为：阻止提交并逐字段高亮）",
+    "按需求构造输入并提交，观察页面提示与列表变化",
+    "必要时登录数据库（stoma 库）核对数据是否落库/是否越权可见"
+   ],
+   "expected": [
+    "「XX 不能为空」",
+    "提示文案与需求一致，校验不通过时不产生脏数据"
+   ],
+   "trace": "TR-ORG-07-15",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-FAM-09",
+   "title": "家属管理｜异常与边界：重复值提交",
+   "module": "家属管理",
+   "priority": "P0",
+   "type": "功能",
+   "precondition": [
+    "已使用 管理员/护士 账号登录系统（演示环境 http://localhost:8091）",
+    "具备「家属管理」菜单访问权限，相关基础数据（医院/科室/字典）已存在"
+   ],
+   "steps": [
+    "进入「系统管理 → 家属管理（/#/mamagement/dependents）」",
+    "针对「异常与边界」执行验证：重复值提交（同一患者下家属手机号唯一）（系统行为：阻止保存并提示冲突值）",
+    "按需求构造输入并提交，观察页面提示与列表变化",
+    "必要时登录数据库（stoma 库）核对数据是否落库/是否越权可见"
+   ],
+   "expected": [
+    "「该值已存在」",
+    "提示文案与需求一致，校验不通过时不产生脏数据"
+   ],
+   "trace": "TR-ORG-07-16",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-FAM-10",
+   "title": "家属管理｜异常与边界：内容不符合格式或超出长度",
+   "module": "家属管理",
+   "priority": "P0",
+   "type": "功能",
+   "precondition": [
+    "已使用 管理员/护士 账号登录系统（演示环境 http://localhost:8091）",
+    "具备「家属管理」菜单访问权限，相关基础数据（医院/科室/字典）已存在"
+   ],
+   "steps": [
+    "进入「系统管理 → 家属管理（/#/mamagement/dependents）」",
+    "针对「异常与边界」执行验证：内容不符合格式或超出长度（家属姓名为 2～50 个字符）（系统行为：阻止提交并提示合法格式与长度）",
+    "按需求构造输入并提交，观察页面提示与列表变化",
+    "必要时登录数据库（stoma 库）核对数据是否落库/是否越权可见"
+   ],
+   "expected": [
+    "「请输入符合要求的格式」",
+    "提示文案与需求一致，校验不通过时不产生脏数据"
+   ],
+   "trace": "TR-ORG-07-17",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-FAM-11",
+   "title": "家属管理｜与患者关系：必填",
+   "module": "家属管理",
+   "priority": "P0",
+   "type": "功能",
+   "precondition": [
+    "已使用 管理员/护士 账号登录系统（演示环境 http://localhost:8091）",
+    "具备「家属管理」菜单访问权限，相关基础数据（医院/科室/字典）已存在"
+   ],
+   "steps": [
+    "进入「系统管理 → 家属管理（/#/mamagement/dependents）」",
+    "针对「与患者关系」执行验证：必填；建议取值为配偶、子女、父母、兄弟姐妹、其他；是否允许自定义待确认",
+    "按需求构造输入并提交，观察页面提示与列表变化",
+    "必要时登录数据库（stoma 库）核对数据是否落库/是否越权可见"
+   ],
+   "expected": [
+    "列表展示，新增/编辑填写",
+    "提示文案与需求一致，校验不通过时不产生脏数据"
+   ],
+   "trace": "TR-ORG-07-03",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-FAM-12",
+   "title": "家属管理｜备注：建议非必填",
+   "module": "家属管理",
+   "priority": "P0",
+   "type": "功能",
+   "precondition": [
+    "已使用 管理员/护士 账号登录系统（演示环境 http://localhost:8091）",
+    "具备「家属管理」菜单访问权限，相关基础数据（医院/科室/字典）已存在"
+   ],
+   "steps": [
+    "进入「系统管理 → 家属管理（/#/mamagement/dependents）」",
+    "针对「备注」执行验证：建议非必填，最长 200 个字符，用于记录可联系时段等信息",
+    "按需求构造输入并提交，观察页面提示与列表变化",
+    "必要时登录数据库（stoma 库）核对数据是否落库/是否越权可见"
+   ],
+   "expected": [
+    "原文未要求",
+    "提示文案与需求一致，校验不通过时不产生脏数据"
+   ],
+   "trace": "TR-ORG-07-07",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-FAM-13",
+   "title": "家属管理｜验收场景：重复添加姓名与联系方式均相同的家属",
+   "module": "家属管理",
+   "priority": "P0",
+   "type": "功能",
+   "precondition": [
+    "已使用 管理员/护士 账号登录系统（演示环境 http://localhost:8091）",
+    "具备「家属管理」菜单访问权限，相关基础数据（医院/科室/字典）已存在"
+   ],
+   "steps": [
+    "进入「系统管理 → 家属管理（/#/mamagement/dependents）」",
+    "针对「验收场景」执行验证：重复添加姓名与联系方式均相同的家属",
+    "按需求构造输入并提交，观察页面提示与列表变化",
+    "必要时登录数据库（stoma 库）核对数据是否落库/是否越权可见"
+   ],
+   "expected": [
+    "提示家属重复，阻止保存，原列表不变",
+    "提示文案与需求一致，校验不通过时不产生脏数据"
+   ],
+   "trace": "TR-ORG-07-11",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-FAM-14",
+   "title": "家属管理｜验收场景：进入患者-家属管理页",
+   "module": "家属管理",
+   "priority": "P0",
+   "type": "功能",
+   "precondition": [
+    "已使用 管理员/护士 账号登录系统（演示环境 http://localhost:8091）",
+    "具备「家属管理」菜单访问权限，相关基础数据（医院/科室/字典）已存在"
+   ],
+   "steps": [
+    "进入「系统管理 → 家属管理（/#/mamagement/dependents）」",
+    "针对「验收场景」执行验证：进入患者-家属管理页",
+    "按需求构造输入并提交，观察页面提示与列表变化",
+    "必要时登录数据库（stoma 库）核对数据是否落库/是否越权可见"
+   ],
+   "expected": [
+    "展示该患者家属列表，字段完整；无家属时显示空状态",
+    "提示文案与需求一致，校验不通过时不产生脏数据"
+   ],
+   "trace": "TR-ORG-07-09",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-FAM-15",
+   "title": "家属管理｜是否主要照护人：同一患者同一时刻只允许一名主要照护人",
+   "module": "家属管理",
+   "priority": "P1",
+   "type": "功能",
+   "precondition": [
+    "已使用 管理员/护士 账号登录系统（演示环境 http://localhost:8091）",
+    "具备「家属管理」菜单访问权限，相关基础数据（医院/科室/字典）已存在"
+   ],
+   "steps": [
+    "进入「系统管理 → 家属管理（/#/mamagement/dependents）」",
+    "针对「是否主要照护人」执行验证：同一患者同一时刻只允许一名主要照护人，切换时需二次确认并记录变更",
+    "按需求构造输入并提交，观察页面提示与列表变化",
+    "必要时登录数据库（stoma 库）核对数据是否落库/是否越权可见"
+   ],
+   "expected": [
+    "列表展示，可设置",
+    "提示文案与需求一致，校验不通过时不产生脏数据"
+   ],
+   "trace": "TR-ORG-07-06",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-FAM-16",
+   "title": "家属管理｜家属数量上限：是否设置上限",
+   "module": "家属管理",
+   "priority": "P1",
+   "type": "功能",
+   "precondition": [
+    "已使用 管理员/护士 账号登录系统（演示环境 http://localhost:8091）",
+    "具备「家属管理」菜单访问权限，相关基础数据（医院/科室/字典）已存在"
+   ],
+   "steps": [
+    "进入「系统管理 → 家属管理（/#/mamagement/dependents）」",
+    "针对「家属数量上限」执行验证：是否设置上限（如 10 人）需产品确认，避免列表不可用",
+    "按需求构造输入并提交，观察页面提示与列表变化",
+    "必要时登录数据库（stoma 库）核对数据是否落库/是否越权可见"
+   ],
+   "expected": [
+    "原文未限制",
+    "提示文案与需求一致，校验不通过时不产生脏数据"
+   ],
+   "trace": "TR-ORG-07-08",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-FAM-17",
+   "title": "家属管理｜验收场景：新增合法家属信息",
+   "module": "家属管理",
+   "priority": "P1",
+   "type": "功能",
+   "precondition": [
+    "已使用 管理员/护士 账号登录系统（演示环境 http://localhost:8091）",
+    "具备「家属管理」菜单访问权限，相关基础数据（医院/科室/字典）已存在"
+   ],
+   "steps": [
+    "进入「系统管理 → 家属管理（/#/mamagement/dependents）」",
+    "针对「验收场景」执行验证：新增合法家属信息",
+    "按需求构造输入并提交，观察页面提示与列表变化",
+    "必要时登录数据库（stoma 库）核对数据是否落库/是否越权可见"
+   ],
+   "expected": [
+    "保存成功，列表出现该家属，数据属于当前患者",
+    "提示文案与需求一致，校验不通过时不产生脏数据"
+   ],
+   "trace": "TR-ORG-07-10",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-FAM-18",
+   "title": "家属管理｜备注-超长（201 字符）",
+   "module": "家属管理",
+   "priority": "P1",
+   "type": "功能",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「系统管理 → 家属管理（/#/mamagement/dependents）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「系统管理 → 家属管理（/#/mamagement/dependents）」",
+    "点击「新增」（或编辑已有记录），定位「备注」字段：该字段输入 201 个字符后提交",
+    "其余必填项按正常值填写后点击「保存」",
+    "记录页面提示文案，核对列表是否新增/变更该记录",
+    "后端复核：POST /save，请求体中 备注 使用同一非法值，观察 HTTP 状态码与 success/msg",
+    "必要时在 MySQL 3308 的 stoma 库核对是否落库、是否被截断"
+   ],
+   "expected": [
+    "页面阻止提交并逐字段提示，提示口径与需求「原文未要求」一致",
+    "后端二次校验生效：直连接口返回校验失败（success=false 或 HTTP 400），不产生脏数据",
+    "列表与数据库均无该非法值记录"
+   ],
+   "trace": "TR-ORG-07-07",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-FAM-19",
+   "title": "家属管理｜备注-最大长度边界（200 字符）",
+   "module": "家属管理",
+   "priority": "P2",
+   "type": "功能",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「系统管理 → 家属管理（/#/mamagement/dependents）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「系统管理 → 家属管理（/#/mamagement/dependents）」",
+    "点击「新增」（或编辑已有记录），定位「备注」字段：该字段输入恰好 200 个字符后保存",
+    "其余必填项按正常值填写后点击「保存」",
+    "记录页面提示文案，核对列表是否新增/变更该记录",
+    "后端复核：POST /save，请求体中 备注 使用同一非法值，观察 HTTP 状态码与 success/msg",
+    "必要时在 MySQL 3308 的 stoma 库核对是否落库、是否被截断"
+   ],
+   "expected": [
+    "恰好 200 字符时保存成功，列表展示与录入一致",
+    "数据库对应字段长度与输入一致，无截断、无乱码"
+   ],
+   "trace": "TR-ORG-07-07",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-FAM-20",
+   "title": "家属管理｜家属姓名-展示与空值占位",
+   "module": "家属管理",
+   "priority": "P2",
+   "type": "功能",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「系统管理 → 家属管理（/#/mamagement/dependents）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「系统管理 → 家属管理（/#/mamagement/dependents）」",
+    "找到该字段为空/未录入的记录，观察占位文案",
+    "再找该字段内容较长的记录，观察是否截断、能否查看全文",
+    "对照需求「列表展示，新增/编辑填写」核对展示口径"
+   ],
+   "expected": [
+    "空值显示约定占位（如「未填写」「未录入」「未制定」），不显示 null/undefined",
+    "长文本按需求省略/截断，悬浮或详情可见全文",
+    "字段取值与来源数据（手术信息/档案/随访计划）一致"
+   ],
+   "trace": "TR-ORG-07-01",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-FAM-21",
+   "title": "家属管理｜与患者关系-展示与空值占位",
+   "module": "家属管理",
+   "priority": "P2",
+   "type": "功能",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「系统管理 → 家属管理（/#/mamagement/dependents）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「系统管理 → 家属管理（/#/mamagement/dependents）」",
+    "找到该字段为空/未录入的记录，观察占位文案",
+    "再找该字段内容较长的记录，观察是否截断、能否查看全文",
+    "对照需求「列表展示，新增/编辑填写」核对展示口径"
+   ],
+   "expected": [
+    "空值显示约定占位（如「未填写」「未录入」「未制定」），不显示 null/undefined",
+    "长文本按需求省略/截断，悬浮或详情可见全文",
+    "字段取值与来源数据（手术信息/档案/随访计划）一致"
+   ],
+   "trace": "TR-ORG-07-03",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-FAM-22",
+   "title": "家属管理｜联系方式-展示与空值占位",
+   "module": "家属管理",
+   "priority": "P2",
+   "type": "功能",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「系统管理 → 家属管理（/#/mamagement/dependents）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「系统管理 → 家属管理（/#/mamagement/dependents）」",
+    "找到该字段为空/未录入的记录，观察占位文案",
+    "再找该字段内容较长的记录，观察是否截断、能否查看全文",
+    "对照需求「列表展示，新增/编辑填写」核对展示口径"
+   ],
+   "expected": [
+    "空值显示约定占位（如「未填写」「未录入」「未制定」），不显示 null/undefined",
+    "长文本按需求省略/截断，悬浮或详情可见全文",
+    "字段取值与来源数据（手术信息/档案/随访计划）一致"
+   ],
+   "trace": "TR-ORG-07-04",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-FAM-23",
+   "title": "家属管理｜是否主要照护人-展示与空值占位",
+   "module": "家属管理",
+   "priority": "P2",
+   "type": "功能",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「系统管理 → 家属管理（/#/mamagement/dependents）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「系统管理 → 家属管理（/#/mamagement/dependents）」",
+    "找到该字段为空/未录入的记录，观察占位文案",
+    "再找该字段内容较长的记录，观察是否截断、能否查看全文",
+    "对照需求「列表展示，可设置」核对展示口径"
+   ],
+   "expected": [
+    "空值显示约定占位（如「未填写」「未录入」「未制定」），不显示 null/undefined",
+    "长文本按需求省略/截断，悬浮或详情可见全文",
+    "字段取值与来源数据（手术信息/档案/随访计划）一致"
+   ],
+   "trace": "TR-ORG-07-06",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-FAM-24",
+   "title": "家属管理｜家属数量上限-展示与空值占位",
+   "module": "家属管理",
+   "priority": "P2",
+   "type": "功能",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「系统管理 → 家属管理（/#/mamagement/dependents）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「系统管理 → 家属管理（/#/mamagement/dependents）」",
+    "找到该字段为空/未录入的记录，观察占位文案",
+    "再找该字段内容较长的记录，观察是否截断、能否查看全文",
+    "对照需求「原文未限制」核对展示口径"
+   ],
+   "expected": [
+    "空值显示约定占位（如「未填写」「未录入」「未制定」），不显示 null/undefined",
+    "长文本按需求省略/截断，悬浮或详情可见全文",
+    "字段取值与来源数据（手术信息/档案/随访计划）一致"
+   ],
+   "trace": "TR-ORG-07-08",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-FAM-25",
+   "title": "家属管理｜列表默认加载与字段展示",
+   "module": "家属管理",
+   "priority": "P1",
+   "type": "功能",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「系统管理 → 家属管理（/#/mamagement/dependents）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「系统管理 → 家属管理（/#/mamagement/dependents）」",
+    "不输入任何条件进入页面，核对首屏字段、排序与分页信息",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/baseDependentsInfo/page）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "页面表现与需求一致，异常输入被拦截或给出友好提示",
+    "接口返回结构稳定（success/code + msg），无 500 与堆栈信息",
+    "数据变化与页面展示一致，可重复复现"
+   ],
+   "trace": "TR-ORG-07-24",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-FAM-26",
+   "title": "家属管理｜组合筛选（两个条件叠加）",
+   "module": "家属管理",
+   "priority": "P1",
+   "type": "功能",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「系统管理 → 家属管理（/#/mamagement/dependents）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「系统管理 → 家属管理（/#/mamagement/dependents）」",
+    "依次选择两个筛选条件查询，再清空其中一个复查结果集",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/baseDependentsInfo/page）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "页面表现与需求一致，异常输入被拦截或给出友好提示",
+    "接口返回结构稳定（success/code + msg），无 500 与堆栈信息",
+    "数据变化与页面展示一致，可重复复现"
+   ],
+   "trace": "TR-ORG-07-24",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-FAM-27",
+   "title": "家属管理｜查询关键字超长（256 字符）",
+   "module": "家属管理",
+   "priority": "P2",
+   "type": "功能",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「系统管理 → 家属管理（/#/mamagement/dependents）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「系统管理 → 家属管理（/#/mamagement/dependents）」",
+    "在名称/关键字搜索框输入 256 个字符后回车",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/baseDependentsInfo/page）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "页面表现与需求一致，异常输入被拦截或给出友好提示",
+    "接口返回结构稳定（success/code + msg），无 500 与堆栈信息",
+    "数据变化与页面展示一致，可重复复现"
+   ],
+   "trace": "TR-ORG-07-24",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-FAM-28",
+   "title": "家属管理｜查询无匹配关键字",
+   "module": "家属管理",
+   "priority": "P2",
+   "type": "功能",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「系统管理 → 家属管理（/#/mamagement/dependents）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「系统管理 → 家属管理（/#/mamagement/dependents）」",
+    "输入系统内不存在的关键字查询，观察空状态提示",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/baseDependentsInfo/page）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "页面表现与需求一致，异常输入被拦截或给出友好提示",
+    "接口返回结构稳定（success/code + msg），无 500 与堆栈信息",
+    "数据变化与页面展示一致，可重复复现"
+   ],
+   "trace": "TR-ORG-07-24",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-FAM-29",
+   "title": "家属管理｜分页越界（请求第 9999 页）",
+   "module": "家属管理",
+   "priority": "P2",
+   "type": "功能",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「系统管理 → 家属管理（/#/mamagement/dependents）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「系统管理 → 家属管理（/#/mamagement/dependents）」",
+    "直接请求列表第 9999 页，观察是否空列表与提示",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/baseDependentsInfo/page）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "页面表现与需求一致，异常输入被拦截或给出友好提示",
+    "接口返回结构稳定（success/code + msg），无 500 与堆栈信息",
+    "数据变化与页面展示一致，可重复复现"
+   ],
+   "trace": "TR-ORG-07-24",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-FAM-30",
+   "title": "家属管理｜每页条数超限（pageSize=1000）",
+   "module": "家属管理",
+   "priority": "P2",
+   "type": "功能",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「系统管理 → 家属管理（/#/mamagement/dependents）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「系统管理 → 家属管理（/#/mamagement/dependents）」",
+    "请求列表时把 pageSize 改为 1000",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/baseDependentsInfo/page）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "页面表现与需求一致，异常输入被拦截或给出友好提示",
+    "接口返回结构稳定（success/code + msg），无 500 与堆栈信息",
+    "数据变化与页面展示一致，可重复复现"
+   ],
+   "trace": "TR-ORG-07-24",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-FAM-31",
+   "title": "家属管理｜查询关键字含 SQL 注入串（' or 1=1 --）",
+   "module": "家属管理",
+   "priority": "P1",
+   "type": "安全",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「系统管理 → 家属管理（/#/mamagement/dependents）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「系统管理 → 家属管理（/#/mamagement/dependents）」",
+    "搜索框输入 SQL 注入串后查询",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/baseDependentsInfo/page）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "越权/未鉴权请求被拒绝（401/403），不返回业务数据、不落库",
+    "有权限时按需求返回正常结果，无 500 与堆栈外泄"
+   ],
+   "trace": "TR-ORG-07-24",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-FAM-32",
+   "title": "家属管理｜未登录直接请求列表接口",
+   "module": "家属管理",
+   "priority": "P0",
+   "type": "安全",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「系统管理 → 家属管理（/#/mamagement/dependents）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「系统管理 → 家属管理（/#/mamagement/dependents）」",
+    "不带 Authorization 头请求列表接口",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/baseDependentsInfo/page）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "越权/未鉴权请求被拒绝（401/403），不返回业务数据、不落库",
+    "有权限时按需求返回正常结果，无 500 与堆栈外泄"
+   ],
+   "trace": "TR-ORG-07-18",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-FAM-33",
+   "title": "家属管理｜伪造/失效 token 请求保存接口",
+   "module": "家属管理",
+   "priority": "P0",
+   "type": "安全",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「系统管理 → 家属管理（/#/mamagement/dependents）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「系统管理 → 家属管理（/#/mamagement/dependents）」",
+    "使用伪造 token 请求保存接口",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/save）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "越权/未鉴权请求被拒绝（401/403），不返回业务数据、不落库",
+    "有权限时按需求返回正常结果，无 500 与堆栈外泄"
+   ],
+   "trace": "TR-ORG-07-18",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-FAM-34",
+   "title": "家属管理｜无权限账号（护士）调用保存接口",
+   "module": "家属管理",
+   "priority": "P0",
+   "type": "安全",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「系统管理 → 家属管理（/#/mamagement/dependents）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「系统管理 → 家属管理（/#/mamagement/dependents）」",
+    "用护士账号 13800000002 的 token 请求保存接口",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/save）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "越权/未鉴权请求被拒绝（401/403），不返回业务数据、不落库",
+    "有权限时按需求返回正常结果，无 500 与堆栈外泄"
+   ],
+   "trace": "TR-ORG-07-18",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-FAM-35",
+   "title": "家属管理｜护士账号调用删除接口",
+   "module": "家属管理",
+   "priority": "P0",
+   "type": "安全",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「系统管理 → 家属管理（/#/mamagement/dependents）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「系统管理 → 家属管理（/#/mamagement/dependents）」",
+    "用护士账号 token 请求删除接口，删除临时记录",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/remove）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "越权/未鉴权请求被拒绝（401/403），不返回业务数据、不落库",
+    "有权限时按需求返回正常结果，无 500 与堆栈外泄"
+   ],
+   "trace": "TR-ORG-07-18",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-FAM-36",
+   "title": "家属管理｜新增成功后刷新列表并核对落库",
+   "module": "家属管理",
+   "priority": "P1",
+   "type": "功能",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「系统管理 → 家属管理（/#/mamagement/dependents）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「系统管理 → 家属管理（/#/mamagement/dependents）」",
+    "正常新增一条记录，刷新页面并在 stoma 库核对新增行",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/save）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "页面表现与需求一致，异常输入被拦截或给出友好提示",
+    "接口返回结构稳定（success/code + msg），无 500 与堆栈信息",
+    "数据变化与页面展示一致，可重复复现"
+   ],
+   "trace": "TR-ORG-07-09",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-FAM-37",
+   "title": "家属管理｜编辑保存后重新进入核对",
+   "module": "家属管理",
+   "priority": "P1",
+   "type": "功能",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「系统管理 → 家属管理（/#/mamagement/dependents）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「系统管理 → 家属管理（/#/mamagement/dependents）」",
+    "编辑一条记录保存后退出重进，核对字段值",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/save）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "页面表现与需求一致，异常输入被拦截或给出友好提示",
+    "接口返回结构稳定（success/code + msg），无 500 与堆栈信息",
+    "数据变化与页面展示一致，可重复复现"
+   ],
+   "trace": "TR-ORG-07-09",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-FAM-38",
+   "title": "家属管理｜编辑不保存直接返回列表",
+   "module": "家属管理",
+   "priority": "P2",
+   "type": "功能",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「系统管理 → 家属管理（/#/mamagement/dependents）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「系统管理 → 家属管理（/#/mamagement/dependents）」",
+    "编辑任一记录，修改后不点保存直接返回列表",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/save）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "页面表现与需求一致，异常输入被拦截或给出友好提示",
+    "接口返回结构稳定（success/code + msg），无 500 与堆栈信息",
+    "数据变化与页面展示一致，可重复复现"
+   ],
+   "trace": "TR-ORG-07-09",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-FAM-39",
+   "title": "家属管理｜删除不存在/非法 id（99999999）",
+   "module": "家属管理",
+   "priority": "P2",
+   "type": "功能",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「系统管理 → 家属管理（/#/mamagement/dependents）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「系统管理 → 家属管理（/#/mamagement/dependents）」",
+    "请求删除接口时传入不存在的 id",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/save）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "页面表现与需求一致，异常输入被拦截或给出友好提示",
+    "接口返回结构稳定（success/code + msg），无 500 与堆栈信息",
+    "数据变化与页面展示一致，可重复复现"
+   ],
+   "trace": "TR-ORG-07-15",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-FAM-40",
+   "title": "家属管理｜连续点击保存 3 次（防重）",
+   "module": "家属管理",
+   "priority": "P1",
+   "type": "功能",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「系统管理 → 家属管理（/#/mamagement/dependents）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「系统管理 → 家属管理（/#/mamagement/dependents）」",
+    "保存按钮连续点击 3 次，核对是否只落一条数据",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/save）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "页面表现与需求一致，异常输入被拦截或给出友好提示",
+    "接口返回结构稳定（success/code + msg），无 500 与堆栈信息",
+    "数据变化与页面展示一致，可重复复现"
+   ],
+   "trace": "TR-ORG-07-15",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-FAM-41",
+   "title": "家属管理｜详情接口 id 传非数字（abc）",
+   "module": "家属管理",
+   "priority": "P3",
+   "type": "功能",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「系统管理 → 家属管理（/#/mamagement/dependents）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「系统管理 → 家属管理（/#/mamagement/dependents）」",
+    "详情接口 id 参数传 abc",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/save）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "页面表现与需求一致，异常输入被拦截或给出友好提示",
+    "接口返回结构稳定（success/code + msg），无 500 与堆栈信息",
+    "数据变化与页面展示一致，可重复复现"
+   ],
+   "trace": "TR-ORG-07-15",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-FAM-42",
+   "title": "家属管理｜详情接口 id 拼 1000 字符串",
+   "module": "家属管理",
+   "priority": "P3",
+   "type": "安全",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「系统管理 → 家属管理（/#/mamagement/dependents）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「系统管理 → 家属管理（/#/mamagement/dependents）」",
+    "id 参数拼接 1000 个字符",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/save）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "越权/未鉴权请求被拒绝（401/403），不返回业务数据、不落库",
+    "有权限时按需求返回正常结果，无 500 与堆栈外泄"
+   ],
+   "trace": "TR-ORG-07-15",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-FAM-43",
+   "title": "家属管理｜保存接口只传 id 缺业务字段",
+   "module": "家属管理",
+   "priority": "P2",
+   "type": "功能",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「系统管理 → 家属管理（/#/mamagement/dependents）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「系统管理 → 家属管理（/#/mamagement/dependents）」",
+    "直连保存接口时只传 id，不传业务字段",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/save）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "页面表现与需求一致，异常输入被拦截或给出友好提示",
+    "接口返回结构稳定（success/code + msg），无 500 与堆栈信息",
+    "数据变化与页面展示一致，可重复复现"
+   ],
+   "trace": "TR-ORG-07-15",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-FAM-44",
+   "title": "家属管理｜编辑时并发保存同一条记录",
+   "module": "家属管理",
+   "priority": "P2",
+   "type": "功能",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「系统管理 → 家属管理（/#/mamagement/dependents）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「系统管理 → 家属管理（/#/mamagement/dependents）」",
+    "两个窗口同时打开同一条记录并先后保存",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/save）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "页面表现与需求一致，异常输入被拦截或给出友好提示",
+    "接口返回结构稳定（success/code + msg），无 500 与堆栈信息",
+    "数据变化与页面展示一致，可重复复现"
+   ],
+   "trace": "TR-ORG-07-09",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-FAM-45",
+   "title": "家属管理｜筛选后刷新页面条件保持",
+   "module": "家属管理",
+   "priority": "P3",
+   "type": "功能",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「系统管理 → 家属管理（/#/mamagement/dependents）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「系统管理 → 家属管理（/#/mamagement/dependents）」",
+    "设置筛选条件后刷新页面，观察条件是否保留",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/baseDependentsInfo/page）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "页面表现与需求一致，异常输入被拦截或给出友好提示",
+    "接口返回结构稳定（success/code + msg），无 500 与堆栈信息",
+    "数据变化与页面展示一致，可重复复现"
+   ],
+   "trace": "TR-ORG-07-24",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-FAM-46",
+   "title": "家属管理｜列表排序切换后翻页",
+   "module": "家属管理",
+   "priority": "P3",
+   "type": "功能",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「系统管理 → 家属管理（/#/mamagement/dependents）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「系统管理 → 家属管理（/#/mamagement/dependents）」",
+    "切换排序字段后翻到第 2 页，核对排序是否延续",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/baseDependentsInfo/page）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "页面表现与需求一致，异常输入被拦截或给出友好提示",
+    "接口返回结构稳定（success/code + msg），无 500 与堆栈信息",
+    "数据变化与页面展示一致，可重复复现"
+   ],
+   "trace": "TR-ORG-07-24",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-FAM-47",
+   "title": "家属管理｜列表响应敏感字段脱敏检查（手机号/身份证）",
+   "module": "家属管理",
+   "priority": "P1",
+   "type": "安全",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「系统管理 → 家属管理（/#/mamagement/dependents）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「系统管理 → 家属管理（/#/mamagement/dependents）」",
+    "请求列表接口，检查手机号、身份证号是否脱敏",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/baseDependentsInfo/page）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "越权/未鉴权请求被拒绝（401/403），不返回业务数据、不落库",
+    "有权限时按需求返回正常结果，无 500 与堆栈外泄"
+   ],
+   "trace": "TR-ORG-07-18",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-FAM-48",
+   "title": "家属管理｜分页参数边界（page=0 / pageSize=-1）",
+   "module": "家属管理",
+   "priority": "P3",
+   "type": "功能",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「系统管理 → 家属管理（/#/mamagement/dependents）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「系统管理 → 家属管理（/#/mamagement/dependents）」",
+    "请求列表时把 page 设为 0、pageSize 设为 -1",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/baseDependentsInfo/page）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "页面表现与需求一致，异常输入被拦截或给出友好提示",
+    "接口返回结构稳定（success/code + msg），无 500 与堆栈信息",
+    "数据变化与页面展示一致，可重复复现"
+   ],
+   "trace": "TR-ORG-07-24",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-FAM-49",
+   "title": "家属管理｜排序参数注入（orderBy=id;drop table）",
+   "module": "家属管理",
+   "priority": "P2",
+   "type": "安全",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「系统管理 → 家属管理（/#/mamagement/dependents）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「系统管理 → 家属管理（/#/mamagement/dependents）」",
+    "orderBy 参数传入 SQL 片段后请求列表",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/baseDependentsInfo/page）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "越权/未鉴权请求被拒绝（401/403），不返回业务数据、不落库",
+    "有权限时按需求返回正常结果，无 500 与堆栈外泄"
+   ],
+   "trace": "TR-ORG-07-24",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-FAM-50",
+   "title": "家属管理｜筛选日期格式非法（2026-13-45）",
+   "module": "家属管理",
+   "priority": "P2",
+   "type": "功能",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「系统管理 → 家属管理（/#/mamagement/dependents）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「系统管理 → 家属管理（/#/mamagement/dependents）」",
+    "筛选日期填入 2026-13-45 后查询",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/baseDependentsInfo/page）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "页面表现与需求一致，异常输入被拦截或给出友好提示",
+    "接口返回结构稳定（success/code + msg），无 500 与堆栈信息",
+    "数据变化与页面展示一致，可重复复现"
+   ],
+   "trace": "TR-ORG-07-24",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-FAM-51",
+   "title": "家属管理｜详情接口不传 id 直接请求",
+   "module": "家属管理",
+   "priority": "P3",
+   "type": "功能",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「系统管理 → 家属管理（/#/mamagement/dependents）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「系统管理 → 家属管理（/#/mamagement/dependents）」",
+    "详情接口不带 id 参数请求",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/save）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "页面表现与需求一致，异常输入被拦截或给出友好提示",
+    "接口返回结构稳定（success/code + msg），无 500 与堆栈信息",
+    "数据变化与页面展示一致，可重复复现"
+   ],
+   "trace": "TR-ORG-07-15",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-FAM-52",
+   "title": "家属管理｜连续刷新列表 5 次（重复请求）",
+   "module": "家属管理",
+   "priority": "P3",
+   "type": "功能",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「系统管理 → 家属管理（/#/mamagement/dependents）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「系统管理 → 家属管理（/#/mamagement/dependents）」",
+    "连续刷新列表页面 5 次，观察是否报错或重复渲染",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/baseDependentsInfo/page）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "页面表现与需求一致，异常输入被拦截或给出友好提示",
+    "接口返回结构稳定（success/code + msg），无 500 与堆栈信息",
+    "数据变化与页面展示一致，可重复复现"
+   ],
+   "trace": "TR-ORG-07-24",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-FAM-53",
+   "title": "家属管理｜列表接口返回结构完整性（success/code/msg/total/list）",
+   "module": "家属管理",
+   "priority": "P2",
+   "type": "功能",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「系统管理 → 家属管理（/#/mamagement/dependents）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「系统管理 → 家属管理（/#/mamagement/dependents）」",
+    "请求列表接口，检查返回字段是否齐全、是否有 null 值",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/baseDependentsInfo/page）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "页面表现与需求一致，异常输入被拦截或给出友好提示",
+    "接口返回结构稳定（success/code + msg），无 500 与堆栈信息",
+    "数据变化与页面展示一致，可重复复现"
+   ],
+   "trace": "TR-ORG-07-24",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-FAM-54",
+   "title": "家属管理｜护士账号查询列表的数据范围（越权读取）",
+   "module": "家属管理",
+   "priority": "P0",
+   "type": "安全",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「系统管理 → 家属管理（/#/mamagement/dependents）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「系统管理 → 家属管理（/#/mamagement/dependents）」",
+    "用护士账号 token 请求列表接口，核对是否只返回本人/本科室数据",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/baseDependentsInfo/page）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "越权/未鉴权请求被拒绝（401/403），不返回业务数据、不落库",
+    "有权限时按需求返回正常结果，无 500 与堆栈外泄"
+   ],
+   "trace": "TR-ORG-07-18",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-FAM-55",
+   "title": "家属管理｜请求体字段类型错误（id 传字符串 abc）",
+   "module": "家属管理",
+   "priority": "P2",
+   "type": "功能",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「系统管理 → 家属管理（/#/mamagement/dependents）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「系统管理 → 家属管理（/#/mamagement/dependents）」",
+    "把请求中的 id 改为字符串 abc 后提交",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/save）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "页面表现与需求一致，异常输入被拦截或给出友好提示",
+    "接口返回结构稳定（success/code + msg），无 500 与堆栈信息",
+    "数据变化与页面展示一致，可重复复现"
+   ],
+   "trace": "TR-ORG-07-15",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-FAM-56",
+   "title": "家属管理｜缺少 Content-Type 头直连接口",
+   "module": "家属管理",
+   "priority": "P3",
+   "type": "功能",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「系统管理 → 家属管理（/#/mamagement/dependents）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「系统管理 → 家属管理（/#/mamagement/dependents）」",
+    "直连接口时不带 Content-Type 请求",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/save）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "页面表现与需求一致，异常输入被拦截或给出友好提示",
+    "接口返回结构稳定（success/code + msg），无 500 与堆栈信息",
+    "数据变化与页面展示一致，可重复复现"
+   ],
+   "trace": "TR-ORG-07-15",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-FAM-57",
+   "title": "家属管理｜大页码 + 大 pageSize 组合（9999 页 1000 条）",
+   "module": "家属管理",
+   "priority": "P3",
+   "type": "功能",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「系统管理 → 家属管理（/#/mamagement/dependents）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「系统管理 → 家属管理（/#/mamagement/dependents）」",
+    "请求 page=9999&pageSize=1000 的列表",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/baseDependentsInfo/page）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "页面表现与需求一致，异常输入被拦截或给出友好提示",
+    "接口返回结构稳定（success/code + msg），无 500 与堆栈信息",
+    "数据变化与页面展示一致，可重复复现"
+   ],
+   "trace": "TR-ORG-07-24",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-FAM-58",
+   "title": "家属管理｜后端不可用时页面提示（停 8090 后查询）",
+   "module": "家属管理",
+   "priority": "P2",
+   "type": "功能",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「系统管理 → 家属管理（/#/mamagement/dependents）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「系统管理 → 家属管理（/#/mamagement/dependents）」",
+    "临时停止 8090 后端后点击查询，观察错误提示",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/save）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "页面表现与需求一致，异常输入被拦截或给出友好提示",
+    "接口返回结构稳定（success/code + msg），无 500 与堆栈信息",
+    "数据变化与页面展示一致，可重复复现"
+   ],
+   "trace": "TR-ORG-07-15",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-FAM-59",
+   "title": "家属管理｜翻页数据去重（第 1 页与第 2 页不重复）",
+   "module": "家属管理",
+   "priority": "P2",
+   "type": "功能",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「系统管理 → 家属管理（/#/mamagement/dependents）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「系统管理 → 家属管理（/#/mamagement/dependents）」",
+    "翻到第 2 页，核对与第 1 页记录无重复",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/baseDependentsInfo/page）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "页面表现与需求一致，异常输入被拦截或给出友好提示",
+    "接口返回结构稳定（success/code + msg），无 500 与堆栈信息",
+    "数据变化与页面展示一致，可重复复现"
+   ],
+   "trace": "TR-ORG-07-24",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-FAM-60",
+   "title": "家属管理｜删除操作二次确认弹窗（取消后数据不变）",
+   "module": "家属管理",
+   "priority": "P2",
+   "type": "功能",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「系统管理 → 家属管理（/#/mamagement/dependents）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「系统管理 → 家属管理（/#/mamagement/dependents）」",
+    "点击删除后取消确认，核对数据未被删除",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/save）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "页面表现与需求一致，异常输入被拦截或给出友好提示",
+    "接口返回结构稳定（success/code + msg），无 500 与堆栈信息",
+    "数据变化与页面展示一致，可重复复现"
+   ],
+   "trace": "TR-ORG-07-15",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-FAM-61",
+   "title": "家属管理｜越权请求后审计日志检查",
+   "module": "家属管理",
+   "priority": "P2",
+   "type": "安全",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「系统管理 → 家属管理（/#/mamagement/dependents）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「系统管理 → 家属管理（/#/mamagement/dependents）」",
+    "护士越权请求后检查后台是否记录审计/操作日志",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/baseDependentsInfo/page）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "越权/未鉴权请求被拒绝（401/403），不返回业务数据、不落库",
+    "有权限时按需求返回正常结果，无 500 与堆栈外泄"
+   ],
+   "trace": "TR-ORG-07-18",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-FAM-62",
+   "title": "家属管理｜两个标签页同时查询列表",
+   "module": "家属管理",
+   "priority": "P3",
+   "type": "功能",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「系统管理 → 家属管理（/#/mamagement/dependents）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「系统管理 → 家属管理（/#/mamagement/dependents）」",
+    "同时打开两个标签页查询同一列表，核对结果一致",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/baseDependentsInfo/page）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "页面表现与需求一致，异常输入被拦截或给出友好提示",
+    "接口返回结构稳定（success/code + msg），无 500 与堆栈信息",
+    "数据变化与页面展示一致，可重复复现"
+   ],
+   "trace": "TR-ORG-07-24",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-FAM-63",
+   "title": "家属管理｜表头字段名称与顺序核对",
+   "module": "家属管理",
+   "priority": "P3",
+   "type": "功能",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「系统管理 → 家属管理（/#/mamagement/dependents）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「系统管理 → 家属管理（/#/mamagement/dependents）」",
+    "逐列核对表头名称、顺序与需求文档是否一致",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/baseDependentsInfo/page）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "页面表现与需求一致，异常输入被拦截或给出友好提示",
+    "接口返回结构稳定（success/code + msg），无 500 与堆栈信息",
+    "数据变化与页面展示一致，可重复复现"
+   ],
+   "trace": "TR-ORG-07-24",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-FAM-64",
+   "title": "家属管理｜筛选条件逐个单独验证（结果准确性）",
+   "module": "家属管理",
+   "priority": "P1",
+   "type": "功能",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「系统管理 → 家属管理（/#/mamagement/dependents）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「系统管理 → 家属管理（/#/mamagement/dependents）」",
+    "对每个筛选条件单独查询，核对结果与条件匹配",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/baseDependentsInfo/page）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "页面表现与需求一致，异常输入被拦截或给出友好提示",
+    "接口返回结构稳定（success/code + msg），无 500 与堆栈信息",
+    "数据变化与页面展示一致，可重复复现"
+   ],
+   "trace": "TR-ORG-07-24",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-FAM-65",
+   "title": "家属管理｜点击记录进入详情并核对字段一致性",
+   "module": "家属管理",
+   "priority": "P2",
+   "type": "功能",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「系统管理 → 家属管理（/#/mamagement/dependents）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「系统管理 → 家属管理（/#/mamagement/dependents）」",
+    "点击列表中任一记录进入详情，核对字段与列表一致",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/baseDependentsInfo/page）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "页面表现与需求一致，异常输入被拦截或给出友好提示",
+    "接口返回结构稳定（success/code + msg），无 500 与堆栈信息",
+    "数据变化与页面展示一致，可重复复现"
+   ],
+   "trace": "TR-ORG-07-24",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-FAM-66",
+   "title": "家属管理｜分页 total 与数据库 count 一致性核对",
+   "module": "家属管理",
+   "priority": "P2",
+   "type": "功能",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「系统管理 → 家属管理（/#/mamagement/dependents）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「系统管理 → 家属管理（/#/mamagement/dependents）」",
+    "翻到最后一页，核对 total 与 stoma 库 count(*) 是否一致",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/baseDependentsInfo/page）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "页面表现与需求一致，异常输入被拦截或给出友好提示",
+    "接口返回结构稳定（success/code + msg），无 500 与堆栈信息",
+    "数据变化与页面展示一致，可重复复现"
+   ],
+   "trace": "TR-ORG-07-24",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-FAM-67",
+   "title": "家属管理｜筛选后继续翻页（条件是否丢失）",
+   "module": "家属管理",
+   "priority": "P2",
+   "type": "功能",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「系统管理 → 家属管理（/#/mamagement/dependents）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「系统管理 → 家属管理（/#/mamagement/dependents）」",
+    "设置筛选条件后翻到第 2 页，核对条件是否保持",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/baseDependentsInfo/page）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "页面表现与需求一致，异常输入被拦截或给出友好提示",
+    "接口返回结构稳定（success/code + msg），无 500 与堆栈信息",
+    "数据变化与页面展示一致，可重复复现"
+   ],
+   "trace": "TR-ORG-07-24",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  }
+ ]
+}

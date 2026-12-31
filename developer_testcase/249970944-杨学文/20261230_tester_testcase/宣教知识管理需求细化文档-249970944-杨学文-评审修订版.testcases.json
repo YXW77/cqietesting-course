@@ -1,0 +1,2164 @@
+{
+ "meta": {
+  "project": "患者术后随访管理系统（造口患者术后回访应用系统）",
+  "module": "宣教知识管理",
+  "source": "宣教知识管理需求细化文档-249970944-杨学文.md（V1.1，评审通过）",
+  "derivedFrom": "宣教知识管理测试需求细化表-249970944-杨学文.md",
+  "studentId": "249970944",
+  "author": "杨学文",
+  "generatedAt": "2026-12-31",
+  "count": 70,
+  "note": "用例按「字段校验（必填/长度/格式/枚举/唯一）＋列表交互＋权限鉴权＋数据一致性＋异常健壮性」展开，trace 对应测试需求细化表编号，可直接照步骤执行。",
+  "generator": "field-level-expansion",
+  "purpose": "供开发执行（开发者测试）：原执行稿重置为未执行，并按字段级展开补充用例",
+  "statusSummary": "未执行 70 条（原有 20 + 补充 50）"
+ },
+ "cases": [
+  {
+   "id": "TC-KNW-01",
+   "title": "宣教知识管理｜权限与数据范围：查询列表",
+   "module": "宣教知识管理",
+   "priority": "P0",
+   "type": "安全",
+   "precondition": [
+    "已使用 管理员 账号登录系统（演示环境 http://localhost:8091）",
+    "具备「宣教知识管理」菜单访问权限，相关基础数据（医院/科室/字典）已存在",
+    "另准备一个无该菜单权限的账号（如护士账号）用于越权验证"
+   ],
+   "steps": [
+    "进入「消息管理 → 护理知识（/#/message/knowledge）」",
+    "针对「权限与数据范围」执行验证：查询列表：全部/本科室范围=系统管理员、科室负责人；仅本人范围=普通医护、患者；不可操作=无",
+    "按需求构造输入并提交，观察页面提示与列表变化",
+    "必要时登录数据库（stoma 库）核对数据是否落库/是否越权可见"
+   ],
+   "expected": [
+    "各角色仅能按矩阵操作本人/本科室数据，越权请求被拒绝并记审计",
+    "无权限账号访问时请求被拒绝（403/跳转登录/菜单不可见），数据不泄露、不落库"
+   ],
+   "trace": "TR-MSG-01-28",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-KNW-02",
+   "title": "宣教知识管理｜权限与数据范围：新增/编辑",
+   "module": "宣教知识管理",
+   "priority": "P0",
+   "type": "安全",
+   "precondition": [
+    "已使用 管理员 账号登录系统（演示环境 http://localhost:8091）",
+    "具备「宣教知识管理」菜单访问权限，相关基础数据（医院/科室/字典）已存在",
+    "另准备一个无该菜单权限的账号（如护士账号）用于越权验证"
+   ],
+   "steps": [
+    "进入「消息管理 → 护理知识（/#/message/knowledge）」",
+    "针对「权限与数据范围」执行验证：新增/编辑：全部/本科室范围=系统管理员、科室负责人；仅本人范围=普通医护；不可操作=患者",
+    "按需求构造输入并提交，观察页面提示与列表变化",
+    "必要时登录数据库（stoma 库）核对数据是否落库/是否越权可见"
+   ],
+   "expected": [
+    "各角色仅能按矩阵操作本人/本科室数据，越权请求被拒绝并记审计",
+    "无权限账号访问时请求被拒绝（403/跳转登录/菜单不可见），数据不泄露、不落库"
+   ],
+   "trace": "TR-MSG-01-29",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-KNW-03",
+   "title": "宣教知识管理｜权限与数据范围：状态变更与删除",
+   "module": "宣教知识管理",
+   "priority": "P0",
+   "type": "安全",
+   "precondition": [
+    "已使用 管理员 账号登录系统（演示环境 http://localhost:8091）",
+    "具备「宣教知识管理」菜单访问权限，相关基础数据（医院/科室/字典）已存在",
+    "另准备一个无该菜单权限的账号（如护士账号）用于越权验证"
+   ],
+   "steps": [
+    "进入「消息管理 → 护理知识（/#/message/knowledge）」",
+    "针对「权限与数据范围」执行验证：状态变更与删除：全部/本科室范围=系统管理员、科室负责人；仅本人范围=无；不可操作=普通医护、患者",
+    "按需求构造输入并提交，观察页面提示与列表变化",
+    "必要时登录数据库（stoma 库）核对数据是否落库/是否越权可见"
+   ],
+   "expected": [
+    "各角色仅能按矩阵操作本人/本科室数据，越权请求被拒绝并记审计",
+    "无权限账号访问时请求被拒绝（403/跳转登录/菜单不可见），数据不泄露、不落库"
+   ],
+   "trace": "TR-MSG-01-30",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-KNW-04",
+   "title": "宣教知识管理｜标题：必填",
+   "module": "宣教知识管理",
+   "priority": "P0",
+   "type": "功能",
+   "precondition": [
+    "已使用 管理员 账号登录系统（演示环境 http://localhost:8091）",
+    "具备「宣教知识管理」菜单访问权限，相关基础数据（医院/科室/字典）已存在"
+   ],
+   "steps": [
+    "进入「消息管理 → 护理知识（/#/message/knowledge）」",
+    "针对「标题」执行验证：必填，去首尾空格后 2～100 个字符；纯空格视为空",
+    "按需求构造输入并提交，观察页面提示与列表变化",
+    "必要时登录数据库（stoma 库）核对数据是否落库/是否越权可见"
+   ],
+   "expected": [
+    "列表展示，新增/编辑填写",
+    "提示文案与需求一致，校验不通过时不产生脏数据"
+   ],
+   "trace": "TR-MSG-01-01",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-KNW-05",
+   "title": "宣教知识管理｜标题（边界/异常）：边界值：必填",
+   "module": "宣教知识管理",
+   "priority": "P0",
+   "type": "功能",
+   "precondition": [
+    "已使用 管理员 账号登录系统（演示环境 http://localhost:8091）",
+    "具备「宣教知识管理」菜单访问权限，相关基础数据（医院/科室/字典）已存在"
+   ],
+   "steps": [
+    "进入「消息管理 → 护理知识（/#/message/knowledge）」",
+    "针对「标题（边界/异常）」执行验证：空值、纯空格、超长、非法格式等边界输入",
+    "按需求构造输入并提交，观察页面提示与列表变化",
+    "必要时登录数据库（stoma 库）核对数据是否落库/是否越权可见"
+   ],
+   "expected": [
+    "必填，去首尾空格后 2～100 个字符；纯空格视为空",
+    "提示文案与需求一致，校验不通过时不产生脏数据"
+   ],
+   "trace": "TR-MSG-01-02",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-KNW-06",
+   "title": "宣教知识管理｜正文：必填",
+   "module": "宣教知识管理",
+   "priority": "P0",
+   "type": "功能",
+   "precondition": [
+    "已使用 管理员 账号登录系统（演示环境 http://localhost:8091）",
+    "具备「宣教知识管理」菜单访问权限，相关基础数据（医院/科室/字典）已存在"
+   ],
+   "steps": [
+    "进入「消息管理 → 护理知识（/#/message/knowledge）」",
+    "针对「正文」执行验证：必填；纯空格、仅图片无文字均判定为不安全内容，需确认是否允许纯图知识（原文 E1）",
+    "按需求构造输入并提交，观察页面提示与列表变化",
+    "必要时登录数据库（stoma 库）核对数据是否落库/是否越权可见"
+   ],
+   "expected": [
+    "新增/编辑填写；为空时提示错误",
+    "提示文案与需求一致，校验不通过时不产生脏数据"
+   ],
+   "trace": "TR-MSG-01-06",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-KNW-07",
+   "title": "宣教知识管理｜异常与边界：必填字段为空或纯空格",
+   "module": "宣教知识管理",
+   "priority": "P0",
+   "type": "功能",
+   "precondition": [
+    "已使用 管理员 账号登录系统（演示环境 http://localhost:8091）",
+    "具备「宣教知识管理」菜单访问权限，相关基础数据（医院/科室/字典）已存在"
+   ],
+   "steps": [
+    "进入「消息管理 → 护理知识（/#/message/knowledge）」",
+    "针对「异常与边界」执行验证：必填字段为空或纯空格（系统行为：阻止提交并逐字段高亮）",
+    "按需求构造输入并提交，观察页面提示与列表变化",
+    "必要时登录数据库（stoma 库）核对数据是否落库/是否越权可见"
+   ],
+   "expected": [
+    "「XX 不能为空」",
+    "提示文案与需求一致，校验不通过时不产生脏数据"
+   ],
+   "trace": "TR-MSG-01-19",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-KNW-08",
+   "title": "宣教知识管理｜异常与边界：重复值提交",
+   "module": "宣教知识管理",
+   "priority": "P0",
+   "type": "功能",
+   "precondition": [
+    "已使用 管理员 账号登录系统（演示环境 http://localhost:8091）",
+    "具备「宣教知识管理」菜单访问权限，相关基础数据（医院/科室/字典）已存在"
+   ],
+   "steps": [
+    "进入「消息管理 → 护理知识（/#/message/knowledge）」",
+    "针对「异常与边界」执行验证：重复值提交（标题在同一分类下全局唯一）（系统行为：阻止保存并提示冲突值）",
+    "按需求构造输入并提交，观察页面提示与列表变化",
+    "必要时登录数据库（stoma 库）核对数据是否落库/是否越权可见"
+   ],
+   "expected": [
+    "「该值已存在」",
+    "提示文案与需求一致，校验不通过时不产生脏数据"
+   ],
+   "trace": "TR-MSG-01-20",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-KNW-09",
+   "title": "宣教知识管理｜异常与边界：内容不符合格式或超出长度",
+   "module": "宣教知识管理",
+   "priority": "P0",
+   "type": "功能",
+   "precondition": [
+    "已使用 管理员 账号登录系统（演示环境 http://localhost:8091）",
+    "具备「宣教知识管理」菜单访问权限，相关基础数据（医院/科室/字典）已存在"
+   ],
+   "steps": [
+    "进入「消息管理 → 护理知识（/#/message/knowledge）」",
+    "针对「异常与边界」执行验证：内容不符合格式或超出长度（标题为 2～100 个字符）（系统行为：阻止提交并提示合法格式与长度）",
+    "按需求构造输入并提交，观察页面提示与列表变化",
+    "必要时登录数据库（stoma 库）核对数据是否落库/是否越权可见"
+   ],
+   "expected": [
+    "「请输入符合要求的格式」",
+    "提示文案与需求一致，校验不通过时不产生脏数据"
+   ],
+   "trace": "TR-MSG-01-21",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-KNW-10",
+   "title": "宣教知识管理｜适用病种（边界/异常）：边界值：建议支持多选",
+   "module": "宣教知识管理",
+   "priority": "P1",
+   "type": "功能",
+   "precondition": [
+    "已使用 管理员 账号登录系统（演示环境 http://localhost:8091）",
+    "具备「宣教知识管理」菜单访问权限，相关基础数据（医院/科室/字典）已存在"
+   ],
+   "steps": [
+    "进入「消息管理 → 护理知识（/#/message/knowledge）」",
+    "针对「适用病种（边界/异常）」执行验证：空值、纯空格、超长、非法格式等边界输入",
+    "按需求构造输入并提交，观察页面提示与列表变化",
+    "必要时登录数据库（stoma 库）核对数据是否落库/是否越权可见"
+   ],
+   "expected": [
+    "建议支持多选；为空时视为“通用”需明确提示，避免按病种推送时漏推",
+    "提示文案与需求一致，校验不通过时不产生脏数据"
+   ],
+   "trace": "TR-MSG-01-05",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-KNW-11",
+   "title": "宣教知识管理｜状态（边界/异常）：边界值：建议取值为草稿、已发布、已下线",
+   "module": "宣教知识管理",
+   "priority": "P1",
+   "type": "功能",
+   "precondition": [
+    "已使用 管理员 账号登录系统（演示环境 http://localhost:8091）",
+    "具备「宣教知识管理」菜单访问权限，相关基础数据（医院/科室/字典）已存在"
+   ],
+   "steps": [
+    "进入「消息管理 → 护理知识（/#/message/knowledge）」",
+    "针对「状态（边界/异常）」执行验证：空值、纯空格、超长、非法格式等边界输入",
+    "按需求构造输入并提交，观察页面提示与列表变化",
+    "必要时登录数据库（stoma 库）核对数据是否落库/是否越权可见"
+   ],
+   "expected": [
+    "建议取值为草稿、已发布、已下线；草稿不可被患者查看",
+    "提示文案与需求一致，校验不通过时不产生脏数据"
+   ],
+   "trace": "TR-MSG-01-09",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-KNW-12",
+   "title": "宣教知识管理｜图文素材：建议支持 JPG/PNG",
+   "module": "宣教知识管理",
+   "priority": "P1",
+   "type": "功能",
+   "precondition": [
+    "已使用 管理员 账号登录系统（演示环境 http://localhost:8091）",
+    "具备「宣教知识管理」菜单访问权限，相关基础数据（医院/科室/字典）已存在"
+   ],
+   "steps": [
+    "进入「消息管理 → 护理知识（/#/message/knowledge）」",
+    "针对「图文素材」执行验证：建议支持 JPG/PNG，单图不超过 5MB，数量上限待确认；上传失败需明确提示",
+    "按需求构造输入并提交，观察页面提示与列表变化",
+    "必要时登录数据库（stoma 库）核对数据是否落库/是否越权可见"
+   ],
+   "expected": [
+    "新增/编辑填写，支持图文",
+    "提示文案与需求一致，校验不通过时不产生脏数据"
+   ],
+   "trace": "TR-MSG-01-07",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-KNW-13",
+   "title": "宣教知识管理｜推送时间：定时时间必须晚于当前时间",
+   "module": "宣教知识管理",
+   "priority": "P1",
+   "type": "功能",
+   "precondition": [
+    "已使用 管理员 账号登录系统（演示环境 http://localhost:8091）",
+    "具备「宣教知识管理」菜单访问权限，相关基础数据（医院/科室/字典）已存在"
+   ],
+   "steps": [
+    "进入「消息管理 → 护理知识（/#/message/knowledge）」",
+    "针对「推送时间」执行验证：定时时间必须晚于当前时间；时区统一为北京时间；定时任务失败需可重试",
+    "按需求构造输入并提交，观察页面提示与列表变化",
+    "必要时登录数据库（stoma 库）核对数据是否落库/是否越权可见"
+   ],
+   "expected": [
+    "A1 支持不定期与定时推送",
+    "提示文案与需求一致，校验不通过时不产生脏数据"
+   ],
+   "trace": "TR-MSG-01-11",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-KNW-14",
+   "title": "宣教知识管理｜分类：必填",
+   "module": "宣教知识管理",
+   "priority": "P0",
+   "type": "功能",
+   "precondition": [
+    "已使用 管理员 账号登录系统（演示环境 http://localhost:8091）",
+    "具备「宣教知识管理」菜单访问权限，相关基础数据（医院/科室/字典）已存在"
+   ],
+   "steps": [
+    "进入「消息管理 → 护理知识（/#/message/knowledge）」",
+    "针对「分类」执行验证：必填，建议取自宣教分类字典（仅限字典中已启用的分类：饮食、用药、造口护理、复诊提醒、运动康复）",
+    "按需求构造输入并提交，观察页面提示与列表变化",
+    "必要时登录数据库（stoma 库）核对数据是否落库/是否越权可见"
+   ],
+   "expected": [
+    "列表展示，新增/编辑填写",
+    "提示文案与需求一致，校验不通过时不产生脏数据"
+   ],
+   "trace": "TR-MSG-01-03",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-KNW-15",
+   "title": "宣教知识管理｜验收场景：正文为空或仅空格时保存",
+   "module": "宣教知识管理",
+   "priority": "P0",
+   "type": "功能",
+   "precondition": [
+    "已使用 管理员 账号登录系统（演示环境 http://localhost:8091）",
+    "具备「宣教知识管理」菜单访问权限，相关基础数据（医院/科室/字典）已存在"
+   ],
+   "steps": [
+    "进入「消息管理 → 护理知识（/#/message/knowledge）」",
+    "针对「验收场景」执行验证：正文为空或仅空格时保存",
+    "按需求构造输入并提交，观察页面提示与列表变化",
+    "必要时登录数据库（stoma 库）核对数据是否落库/是否越权可见"
+   ],
+   "expected": [
+    "提示正文不能为空，阻止保存",
+    "提示文案与需求一致，校验不通过时不产生脏数据"
+   ],
+   "trace": "TR-MSG-01-14",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-KNW-16",
+   "title": "宣教知识管理｜验收场景：设置定时推送并等待触发",
+   "module": "宣教知识管理",
+   "priority": "P0",
+   "type": "功能",
+   "precondition": [
+    "已使用 管理员 账号登录系统（演示环境 http://localhost:8091）",
+    "具备「宣教知识管理」菜单访问权限，相关基础数据（医院/科室/字典）已存在"
+   ],
+   "steps": [
+    "进入「消息管理 → 护理知识（/#/message/knowledge）」",
+    "针对「验收场景」执行验证：设置定时推送并等待触发",
+    "按需求构造输入并提交，观察页面提示与列表变化",
+    "必要时登录数据库（stoma 库）核对数据是否落库/是否越权可见"
+   ],
+   "expected": [
+    "到点推送一次，无重复推送；服务重启后仍按计划执行",
+    "提示文案与需求一致，校验不通过时不产生脏数据"
+   ],
+   "trace": "TR-MSG-01-17",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-KNW-17",
+   "title": "宣教知识管理｜验收场景：进入宣教知识页面",
+   "module": "宣教知识管理",
+   "priority": "P0",
+   "type": "功能",
+   "precondition": [
+    "已使用 管理员 账号登录系统（演示环境 http://localhost:8091）",
+    "具备「宣教知识管理」菜单访问权限，相关基础数据（医院/科室/字典）已存在"
+   ],
+   "steps": [
+    "进入「消息管理 → 护理知识（/#/message/knowledge）」",
+    "针对「验收场景」执行验证：进入宣教知识页面",
+    "按需求构造输入并提交，观察页面提示与列表变化",
+    "必要时登录数据库（stoma 库）核对数据是否落库/是否越权可见"
+   ],
+   "expected": [
+    "列表展示标题、分类、适用病种、状态，与已保存数据一致",
+    "提示文案与需求一致，校验不通过时不产生脏数据"
+   ],
+   "trace": "TR-MSG-01-12",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-KNW-18",
+   "title": "宣教知识管理｜适用病种：建议支持多选",
+   "module": "宣教知识管理",
+   "priority": "P1",
+   "type": "功能",
+   "precondition": [
+    "已使用 管理员 账号登录系统（演示环境 http://localhost:8091）",
+    "具备「宣教知识管理」菜单访问权限，相关基础数据（医院/科室/字典）已存在"
+   ],
+   "steps": [
+    "进入「消息管理 → 护理知识（/#/message/knowledge）」",
+    "针对「适用病种」执行验证：建议支持多选；为空时视为“通用”需明确提示，避免按病种推送时漏推",
+    "按需求构造输入并提交，观察页面提示与列表变化",
+    "必要时登录数据库（stoma 库）核对数据是否落库/是否越权可见"
+   ],
+   "expected": [
+    "列表展示，新增/编辑填写",
+    "提示文案与需求一致，校验不通过时不产生脏数据"
+   ],
+   "trace": "TR-MSG-01-04",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-KNW-19",
+   "title": "宣教知识管理｜状态：建议取值为草稿、已发布、已下线",
+   "module": "宣教知识管理",
+   "priority": "P1",
+   "type": "功能",
+   "precondition": [
+    "已使用 管理员 账号登录系统（演示环境 http://localhost:8091）",
+    "具备「宣教知识管理」菜单访问权限，相关基础数据（医院/科室/字典）已存在"
+   ],
+   "steps": [
+    "进入「消息管理 → 护理知识（/#/message/knowledge）」",
+    "针对「状态」执行验证：建议取值为草稿、已发布、已下线；草稿不可被患者查看",
+    "按需求构造输入并提交，观察页面提示与列表变化",
+    "必要时登录数据库（stoma 库）核对数据是否落库/是否越权可见"
+   ],
+   "expected": [
+    "列表展示",
+    "提示文案与需求一致，校验不通过时不产生脏数据"
+   ],
+   "trace": "TR-MSG-01-08",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-KNW-20",
+   "title": "宣教知识管理｜推送对象：三个维度互斥或按确认规则组合",
+   "module": "宣教知识管理",
+   "priority": "P1",
+   "type": "功能",
+   "precondition": [
+    "已使用 管理员 账号登录系统（演示环境 http://localhost:8091）",
+    "具备「宣教知识管理」菜单访问权限，相关基础数据（医院/科室/字典）已存在"
+   ],
+   "steps": [
+    "进入「消息管理 → 护理知识（/#/message/knowledge）」",
+    "针对「推送对象」执行验证：三个维度互斥或按确认规则组合；指定患者需按姓名或手机号检索并二次确认人数",
+    "按需求构造输入并提交，观察页面提示与列表变化",
+    "必要时登录数据库（stoma 库）核对数据是否落库/是否越权可见"
+   ],
+   "expected": [
+    "推送时选择全部/按病种/指定患者；未选择时提示错误",
+    "提示文案与需求一致，校验不通过时不产生脏数据"
+   ],
+   "trace": "TR-MSG-01-10",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-KNW-21",
+   "title": "宣教知识管理｜图文素材-超长（6 字符）",
+   "module": "宣教知识管理",
+   "priority": "P1",
+   "type": "功能",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「消息管理 → 护理知识（/#/message/knowledge）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「消息管理 → 护理知识（/#/message/knowledge）」",
+    "点击「新增」（或编辑已有记录），定位「图文素材」字段：该字段输入 6 个字符后提交",
+    "其余必填项按正常值填写后点击「保存」",
+    "记录页面提示文案，核对列表是否新增/变更该记录",
+    "后端复核：POST /save，请求体中 图文素材 使用同一非法值，观察 HTTP 状态码与 success/msg",
+    "必要时在 MySQL 3308 的 stoma 库核对是否落库、是否被截断"
+   ],
+   "expected": [
+    "页面阻止提交并逐字段提示，提示口径与需求「新增/编辑填写，支持图文」一致",
+    "后端二次校验生效：直连接口返回校验失败（success=false 或 HTTP 400），不产生脏数据",
+    "列表与数据库均无该非法值记录"
+   ],
+   "trace": "TR-MSG-01-07",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-KNW-22",
+   "title": "宣教知识管理｜图文素材-最大长度边界（5 字符）",
+   "module": "宣教知识管理",
+   "priority": "P2",
+   "type": "功能",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「消息管理 → 护理知识（/#/message/knowledge）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「消息管理 → 护理知识（/#/message/knowledge）」",
+    "点击「新增」（或编辑已有记录），定位「图文素材」字段：该字段输入恰好 5 个字符后保存",
+    "其余必填项按正常值填写后点击「保存」",
+    "记录页面提示文案，核对列表是否新增/变更该记录",
+    "后端复核：POST /save，请求体中 图文素材 使用同一非法值，观察 HTTP 状态码与 success/msg",
+    "必要时在 MySQL 3308 的 stoma 库核对是否落库、是否被截断"
+   ],
+   "expected": [
+    "恰好 5 字符时保存成功，列表展示与录入一致",
+    "数据库对应字段长度与输入一致，无截断、无乱码"
+   ],
+   "trace": "TR-MSG-01-07",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-KNW-23",
+   "title": "宣教知识管理｜标题-展示与空值占位",
+   "module": "宣教知识管理",
+   "priority": "P2",
+   "type": "功能",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「消息管理 → 护理知识（/#/message/knowledge）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「消息管理 → 护理知识（/#/message/knowledge）」",
+    "找到该字段为空/未录入的记录，观察占位文案",
+    "再找该字段内容较长的记录，观察是否截断、能否查看全文",
+    "对照需求「列表展示，新增/编辑填写」核对展示口径"
+   ],
+   "expected": [
+    "空值显示约定占位（如「未填写」「未录入」「未制定」），不显示 null/undefined",
+    "长文本按需求省略/截断，悬浮或详情可见全文",
+    "字段取值与来源数据（手术信息/档案/随访计划）一致"
+   ],
+   "trace": "TR-MSG-01-01",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-KNW-24",
+   "title": "宣教知识管理｜分类-展示与空值占位",
+   "module": "宣教知识管理",
+   "priority": "P2",
+   "type": "功能",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「消息管理 → 护理知识（/#/message/knowledge）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「消息管理 → 护理知识（/#/message/knowledge）」",
+    "找到该字段为空/未录入的记录，观察占位文案",
+    "再找该字段内容较长的记录，观察是否截断、能否查看全文",
+    "对照需求「列表展示，新增/编辑填写」核对展示口径"
+   ],
+   "expected": [
+    "空值显示约定占位（如「未填写」「未录入」「未制定」），不显示 null/undefined",
+    "长文本按需求省略/截断，悬浮或详情可见全文",
+    "字段取值与来源数据（手术信息/档案/随访计划）一致"
+   ],
+   "trace": "TR-MSG-01-03",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-KNW-25",
+   "title": "宣教知识管理｜适用病种-展示与空值占位",
+   "module": "宣教知识管理",
+   "priority": "P2",
+   "type": "功能",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「消息管理 → 护理知识（/#/message/knowledge）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「消息管理 → 护理知识（/#/message/knowledge）」",
+    "找到该字段为空/未录入的记录，观察占位文案",
+    "再找该字段内容较长的记录，观察是否截断、能否查看全文",
+    "对照需求「列表展示，新增/编辑填写」核对展示口径"
+   ],
+   "expected": [
+    "空值显示约定占位（如「未填写」「未录入」「未制定」），不显示 null/undefined",
+    "长文本按需求省略/截断，悬浮或详情可见全文",
+    "字段取值与来源数据（手术信息/档案/随访计划）一致"
+   ],
+   "trace": "TR-MSG-01-04",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-KNW-26",
+   "title": "宣教知识管理｜正文-展示与空值占位",
+   "module": "宣教知识管理",
+   "priority": "P2",
+   "type": "功能",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「消息管理 → 护理知识（/#/message/knowledge）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「消息管理 → 护理知识（/#/message/knowledge）」",
+    "找到该字段为空/未录入的记录，观察占位文案",
+    "再找该字段内容较长的记录，观察是否截断、能否查看全文",
+    "对照需求「新增/编辑填写；为空时提示错误」核对展示口径"
+   ],
+   "expected": [
+    "空值显示约定占位（如「未填写」「未录入」「未制定」），不显示 null/undefined",
+    "长文本按需求省略/截断，悬浮或详情可见全文",
+    "字段取值与来源数据（手术信息/档案/随访计划）一致"
+   ],
+   "trace": "TR-MSG-01-06",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-KNW-27",
+   "title": "宣教知识管理｜状态-展示与空值占位",
+   "module": "宣教知识管理",
+   "priority": "P2",
+   "type": "功能",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「消息管理 → 护理知识（/#/message/knowledge）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「消息管理 → 护理知识（/#/message/knowledge）」",
+    "找到该字段为空/未录入的记录，观察占位文案",
+    "再找该字段内容较长的记录，观察是否截断、能否查看全文",
+    "对照需求「列表展示」核对展示口径"
+   ],
+   "expected": [
+    "空值显示约定占位（如「未填写」「未录入」「未制定」），不显示 null/undefined",
+    "长文本按需求省略/截断，悬浮或详情可见全文",
+    "字段取值与来源数据（手术信息/档案/随访计划）一致"
+   ],
+   "trace": "TR-MSG-01-08",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-KNW-28",
+   "title": "宣教知识管理｜推送对象-展示与空值占位",
+   "module": "宣教知识管理",
+   "priority": "P2",
+   "type": "功能",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「消息管理 → 护理知识（/#/message/knowledge）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「消息管理 → 护理知识（/#/message/knowledge）」",
+    "找到该字段为空/未录入的记录，观察占位文案",
+    "再找该字段内容较长的记录，观察是否截断、能否查看全文",
+    "对照需求「推送时选择全部/按病种/指定患者；未选择时提示错误」核对展示口径"
+   ],
+   "expected": [
+    "空值显示约定占位（如「未填写」「未录入」「未制定」），不显示 null/undefined",
+    "长文本按需求省略/截断，悬浮或详情可见全文",
+    "字段取值与来源数据（手术信息/档案/随访计划）一致"
+   ],
+   "trace": "TR-MSG-01-10",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-KNW-29",
+   "title": "宣教知识管理｜推送时间-展示与空值占位",
+   "module": "宣教知识管理",
+   "priority": "P2",
+   "type": "功能",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「消息管理 → 护理知识（/#/message/knowledge）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「消息管理 → 护理知识（/#/message/knowledge）」",
+    "找到该字段为空/未录入的记录，观察占位文案",
+    "再找该字段内容较长的记录，观察是否截断、能否查看全文",
+    "对照需求「A1 支持不定期与定时推送」核对展示口径"
+   ],
+   "expected": [
+    "空值显示约定占位（如「未填写」「未录入」「未制定」），不显示 null/undefined",
+    "长文本按需求省略/截断，悬浮或详情可见全文",
+    "字段取值与来源数据（手术信息/档案/随访计划）一致"
+   ],
+   "trace": "TR-MSG-01-11",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-KNW-30",
+   "title": "宣教知识管理｜列表默认加载与字段展示",
+   "module": "宣教知识管理",
+   "priority": "P1",
+   "type": "功能",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「消息管理 → 护理知识（/#/message/knowledge）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「消息管理 → 护理知识（/#/message/knowledge）」",
+    "不输入任何条件进入页面，核对首屏字段、排序与分页信息",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/knowledgePush/page）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "页面表现与需求一致，异常输入被拦截或给出友好提示",
+    "接口返回结构稳定（success/code + msg），无 500 与堆栈信息",
+    "数据变化与页面展示一致，可重复复现"
+   ],
+   "trace": "TR-MSG-01-28",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-KNW-31",
+   "title": "宣教知识管理｜组合筛选（两个条件叠加）",
+   "module": "宣教知识管理",
+   "priority": "P1",
+   "type": "功能",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「消息管理 → 护理知识（/#/message/knowledge）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「消息管理 → 护理知识（/#/message/knowledge）」",
+    "依次选择两个筛选条件查询，再清空其中一个复查结果集",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/knowledgePush/page）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "页面表现与需求一致，异常输入被拦截或给出友好提示",
+    "接口返回结构稳定（success/code + msg），无 500 与堆栈信息",
+    "数据变化与页面展示一致，可重复复现"
+   ],
+   "trace": "TR-MSG-01-28",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-KNW-32",
+   "title": "宣教知识管理｜查询关键字超长（256 字符）",
+   "module": "宣教知识管理",
+   "priority": "P2",
+   "type": "功能",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「消息管理 → 护理知识（/#/message/knowledge）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「消息管理 → 护理知识（/#/message/knowledge）」",
+    "在名称/关键字搜索框输入 256 个字符后回车",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/knowledgePush/page）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "页面表现与需求一致，异常输入被拦截或给出友好提示",
+    "接口返回结构稳定（success/code + msg），无 500 与堆栈信息",
+    "数据变化与页面展示一致，可重复复现"
+   ],
+   "trace": "TR-MSG-01-28",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-KNW-33",
+   "title": "宣教知识管理｜查询无匹配关键字",
+   "module": "宣教知识管理",
+   "priority": "P2",
+   "type": "功能",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「消息管理 → 护理知识（/#/message/knowledge）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「消息管理 → 护理知识（/#/message/knowledge）」",
+    "输入系统内不存在的关键字查询，观察空状态提示",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/knowledgePush/page）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "页面表现与需求一致，异常输入被拦截或给出友好提示",
+    "接口返回结构稳定（success/code + msg），无 500 与堆栈信息",
+    "数据变化与页面展示一致，可重复复现"
+   ],
+   "trace": "TR-MSG-01-28",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-KNW-34",
+   "title": "宣教知识管理｜分页越界（请求第 9999 页）",
+   "module": "宣教知识管理",
+   "priority": "P2",
+   "type": "功能",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「消息管理 → 护理知识（/#/message/knowledge）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「消息管理 → 护理知识（/#/message/knowledge）」",
+    "直接请求列表第 9999 页，观察是否空列表与提示",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/knowledgePush/page）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "页面表现与需求一致，异常输入被拦截或给出友好提示",
+    "接口返回结构稳定（success/code + msg），无 500 与堆栈信息",
+    "数据变化与页面展示一致，可重复复现"
+   ],
+   "trace": "TR-MSG-01-28",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-KNW-35",
+   "title": "宣教知识管理｜每页条数超限（pageSize=1000）",
+   "module": "宣教知识管理",
+   "priority": "P2",
+   "type": "功能",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「消息管理 → 护理知识（/#/message/knowledge）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「消息管理 → 护理知识（/#/message/knowledge）」",
+    "请求列表时把 pageSize 改为 1000",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/knowledgePush/page）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "页面表现与需求一致，异常输入被拦截或给出友好提示",
+    "接口返回结构稳定（success/code + msg），无 500 与堆栈信息",
+    "数据变化与页面展示一致，可重复复现"
+   ],
+   "trace": "TR-MSG-01-28",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-KNW-36",
+   "title": "宣教知识管理｜查询关键字含 SQL 注入串（' or 1=1 --）",
+   "module": "宣教知识管理",
+   "priority": "P1",
+   "type": "安全",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「消息管理 → 护理知识（/#/message/knowledge）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「消息管理 → 护理知识（/#/message/knowledge）」",
+    "搜索框输入 SQL 注入串后查询",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/knowledgePush/page）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "越权/未鉴权请求被拒绝（401/403），不返回业务数据、不落库",
+    "有权限时按需求返回正常结果，无 500 与堆栈外泄"
+   ],
+   "trace": "TR-MSG-01-28",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-KNW-37",
+   "title": "宣教知识管理｜未登录直接请求列表接口",
+   "module": "宣教知识管理",
+   "priority": "P0",
+   "type": "安全",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「消息管理 → 护理知识（/#/message/knowledge）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「消息管理 → 护理知识（/#/message/knowledge）」",
+    "不带 Authorization 头请求列表接口",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/knowledgePush/page）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "越权/未鉴权请求被拒绝（401/403），不返回业务数据、不落库",
+    "有权限时按需求返回正常结果，无 500 与堆栈外泄"
+   ],
+   "trace": "TR-MSG-01-22",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-KNW-38",
+   "title": "宣教知识管理｜伪造/失效 token 请求保存接口",
+   "module": "宣教知识管理",
+   "priority": "P0",
+   "type": "安全",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「消息管理 → 护理知识（/#/message/knowledge）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「消息管理 → 护理知识（/#/message/knowledge）」",
+    "使用伪造 token 请求保存接口",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/save）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "越权/未鉴权请求被拒绝（401/403），不返回业务数据、不落库",
+    "有权限时按需求返回正常结果，无 500 与堆栈外泄"
+   ],
+   "trace": "TR-MSG-01-22",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-KNW-39",
+   "title": "宣教知识管理｜无权限账号（护士）调用保存接口",
+   "module": "宣教知识管理",
+   "priority": "P0",
+   "type": "安全",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「消息管理 → 护理知识（/#/message/knowledge）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「消息管理 → 护理知识（/#/message/knowledge）」",
+    "用护士账号 13800000002 的 token 请求保存接口",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/save）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "越权/未鉴权请求被拒绝（401/403），不返回业务数据、不落库",
+    "有权限时按需求返回正常结果，无 500 与堆栈外泄"
+   ],
+   "trace": "TR-MSG-01-22",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-KNW-40",
+   "title": "宣教知识管理｜护士账号调用删除接口",
+   "module": "宣教知识管理",
+   "priority": "P0",
+   "type": "安全",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「消息管理 → 护理知识（/#/message/knowledge）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「消息管理 → 护理知识（/#/message/knowledge）」",
+    "用护士账号 token 请求删除接口，删除临时记录",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/remove）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "越权/未鉴权请求被拒绝（401/403），不返回业务数据、不落库",
+    "有权限时按需求返回正常结果，无 500 与堆栈外泄"
+   ],
+   "trace": "TR-MSG-01-22",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-KNW-41",
+   "title": "宣教知识管理｜新增成功后刷新列表并核对落库",
+   "module": "宣教知识管理",
+   "priority": "P1",
+   "type": "功能",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「消息管理 → 护理知识（/#/message/knowledge）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「消息管理 → 护理知识（/#/message/knowledge）」",
+    "正常新增一条记录，刷新页面并在 stoma 库核对新增行",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/save）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "页面表现与需求一致，异常输入被拦截或给出友好提示",
+    "接口返回结构稳定（success/code + msg），无 500 与堆栈信息",
+    "数据变化与页面展示一致，可重复复现"
+   ],
+   "trace": "TR-MSG-01-12",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-KNW-42",
+   "title": "宣教知识管理｜编辑保存后重新进入核对",
+   "module": "宣教知识管理",
+   "priority": "P1",
+   "type": "功能",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「消息管理 → 护理知识（/#/message/knowledge）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「消息管理 → 护理知识（/#/message/knowledge）」",
+    "编辑一条记录保存后退出重进，核对字段值",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/save）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "页面表现与需求一致，异常输入被拦截或给出友好提示",
+    "接口返回结构稳定（success/code + msg），无 500 与堆栈信息",
+    "数据变化与页面展示一致，可重复复现"
+   ],
+   "trace": "TR-MSG-01-12",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-KNW-43",
+   "title": "宣教知识管理｜编辑不保存直接返回列表",
+   "module": "宣教知识管理",
+   "priority": "P2",
+   "type": "功能",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「消息管理 → 护理知识（/#/message/knowledge）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「消息管理 → 护理知识（/#/message/knowledge）」",
+    "编辑任一记录，修改后不点保存直接返回列表",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/save）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "页面表现与需求一致，异常输入被拦截或给出友好提示",
+    "接口返回结构稳定（success/code + msg），无 500 与堆栈信息",
+    "数据变化与页面展示一致，可重复复现"
+   ],
+   "trace": "TR-MSG-01-12",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-KNW-44",
+   "title": "宣教知识管理｜删除不存在/非法 id（99999999）",
+   "module": "宣教知识管理",
+   "priority": "P2",
+   "type": "功能",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「消息管理 → 护理知识（/#/message/knowledge）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「消息管理 → 护理知识（/#/message/knowledge）」",
+    "请求删除接口时传入不存在的 id",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/save）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "页面表现与需求一致，异常输入被拦截或给出友好提示",
+    "接口返回结构稳定（success/code + msg），无 500 与堆栈信息",
+    "数据变化与页面展示一致，可重复复现"
+   ],
+   "trace": "TR-MSG-01-19",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-KNW-45",
+   "title": "宣教知识管理｜连续点击保存 3 次（防重）",
+   "module": "宣教知识管理",
+   "priority": "P1",
+   "type": "功能",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「消息管理 → 护理知识（/#/message/knowledge）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「消息管理 → 护理知识（/#/message/knowledge）」",
+    "保存按钮连续点击 3 次，核对是否只落一条数据",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/save）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "页面表现与需求一致，异常输入被拦截或给出友好提示",
+    "接口返回结构稳定（success/code + msg），无 500 与堆栈信息",
+    "数据变化与页面展示一致，可重复复现"
+   ],
+   "trace": "TR-MSG-01-19",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-KNW-46",
+   "title": "宣教知识管理｜详情接口 id 传非数字（abc）",
+   "module": "宣教知识管理",
+   "priority": "P3",
+   "type": "功能",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「消息管理 → 护理知识（/#/message/knowledge）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「消息管理 → 护理知识（/#/message/knowledge）」",
+    "详情接口 id 参数传 abc",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/save）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "页面表现与需求一致，异常输入被拦截或给出友好提示",
+    "接口返回结构稳定（success/code + msg），无 500 与堆栈信息",
+    "数据变化与页面展示一致，可重复复现"
+   ],
+   "trace": "TR-MSG-01-19",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-KNW-47",
+   "title": "宣教知识管理｜详情接口 id 拼 1000 字符串",
+   "module": "宣教知识管理",
+   "priority": "P3",
+   "type": "安全",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「消息管理 → 护理知识（/#/message/knowledge）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「消息管理 → 护理知识（/#/message/knowledge）」",
+    "id 参数拼接 1000 个字符",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/save）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "越权/未鉴权请求被拒绝（401/403），不返回业务数据、不落库",
+    "有权限时按需求返回正常结果，无 500 与堆栈外泄"
+   ],
+   "trace": "TR-MSG-01-19",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-KNW-48",
+   "title": "宣教知识管理｜保存接口只传 id 缺业务字段",
+   "module": "宣教知识管理",
+   "priority": "P2",
+   "type": "功能",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「消息管理 → 护理知识（/#/message/knowledge）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「消息管理 → 护理知识（/#/message/knowledge）」",
+    "直连保存接口时只传 id，不传业务字段",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/save）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "页面表现与需求一致，异常输入被拦截或给出友好提示",
+    "接口返回结构稳定（success/code + msg），无 500 与堆栈信息",
+    "数据变化与页面展示一致，可重复复现"
+   ],
+   "trace": "TR-MSG-01-19",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-KNW-49",
+   "title": "宣教知识管理｜编辑时并发保存同一条记录",
+   "module": "宣教知识管理",
+   "priority": "P2",
+   "type": "功能",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「消息管理 → 护理知识（/#/message/knowledge）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「消息管理 → 护理知识（/#/message/knowledge）」",
+    "两个窗口同时打开同一条记录并先后保存",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/save）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "页面表现与需求一致，异常输入被拦截或给出友好提示",
+    "接口返回结构稳定（success/code + msg），无 500 与堆栈信息",
+    "数据变化与页面展示一致，可重复复现"
+   ],
+   "trace": "TR-MSG-01-12",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-KNW-50",
+   "title": "宣教知识管理｜筛选后刷新页面条件保持",
+   "module": "宣教知识管理",
+   "priority": "P3",
+   "type": "功能",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「消息管理 → 护理知识（/#/message/knowledge）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「消息管理 → 护理知识（/#/message/knowledge）」",
+    "设置筛选条件后刷新页面，观察条件是否保留",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/knowledgePush/page）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "页面表现与需求一致，异常输入被拦截或给出友好提示",
+    "接口返回结构稳定（success/code + msg），无 500 与堆栈信息",
+    "数据变化与页面展示一致，可重复复现"
+   ],
+   "trace": "TR-MSG-01-28",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-KNW-51",
+   "title": "宣教知识管理｜列表排序切换后翻页",
+   "module": "宣教知识管理",
+   "priority": "P3",
+   "type": "功能",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「消息管理 → 护理知识（/#/message/knowledge）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「消息管理 → 护理知识（/#/message/knowledge）」",
+    "切换排序字段后翻到第 2 页，核对排序是否延续",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/knowledgePush/page）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "页面表现与需求一致，异常输入被拦截或给出友好提示",
+    "接口返回结构稳定（success/code + msg），无 500 与堆栈信息",
+    "数据变化与页面展示一致，可重复复现"
+   ],
+   "trace": "TR-MSG-01-28",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-KNW-52",
+   "title": "宣教知识管理｜列表响应敏感字段脱敏检查（手机号/身份证）",
+   "module": "宣教知识管理",
+   "priority": "P1",
+   "type": "安全",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「消息管理 → 护理知识（/#/message/knowledge）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「消息管理 → 护理知识（/#/message/knowledge）」",
+    "请求列表接口，检查手机号、身份证号是否脱敏",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/knowledgePush/page）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "越权/未鉴权请求被拒绝（401/403），不返回业务数据、不落库",
+    "有权限时按需求返回正常结果，无 500 与堆栈外泄"
+   ],
+   "trace": "TR-MSG-01-22",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-KNW-53",
+   "title": "宣教知识管理｜分页参数边界（page=0 / pageSize=-1）",
+   "module": "宣教知识管理",
+   "priority": "P3",
+   "type": "功能",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「消息管理 → 护理知识（/#/message/knowledge）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「消息管理 → 护理知识（/#/message/knowledge）」",
+    "请求列表时把 page 设为 0、pageSize 设为 -1",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/knowledgePush/page）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "页面表现与需求一致，异常输入被拦截或给出友好提示",
+    "接口返回结构稳定（success/code + msg），无 500 与堆栈信息",
+    "数据变化与页面展示一致，可重复复现"
+   ],
+   "trace": "TR-MSG-01-28",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-KNW-54",
+   "title": "宣教知识管理｜排序参数注入（orderBy=id;drop table）",
+   "module": "宣教知识管理",
+   "priority": "P2",
+   "type": "安全",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「消息管理 → 护理知识（/#/message/knowledge）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「消息管理 → 护理知识（/#/message/knowledge）」",
+    "orderBy 参数传入 SQL 片段后请求列表",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/knowledgePush/page）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "越权/未鉴权请求被拒绝（401/403），不返回业务数据、不落库",
+    "有权限时按需求返回正常结果，无 500 与堆栈外泄"
+   ],
+   "trace": "TR-MSG-01-28",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-KNW-55",
+   "title": "宣教知识管理｜筛选日期格式非法（2026-13-45）",
+   "module": "宣教知识管理",
+   "priority": "P2",
+   "type": "功能",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「消息管理 → 护理知识（/#/message/knowledge）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「消息管理 → 护理知识（/#/message/knowledge）」",
+    "筛选日期填入 2026-13-45 后查询",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/knowledgePush/page）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "页面表现与需求一致，异常输入被拦截或给出友好提示",
+    "接口返回结构稳定（success/code + msg），无 500 与堆栈信息",
+    "数据变化与页面展示一致，可重复复现"
+   ],
+   "trace": "TR-MSG-01-28",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-KNW-56",
+   "title": "宣教知识管理｜详情接口不传 id 直接请求",
+   "module": "宣教知识管理",
+   "priority": "P3",
+   "type": "功能",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「消息管理 → 护理知识（/#/message/knowledge）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「消息管理 → 护理知识（/#/message/knowledge）」",
+    "详情接口不带 id 参数请求",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/save）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "页面表现与需求一致，异常输入被拦截或给出友好提示",
+    "接口返回结构稳定（success/code + msg），无 500 与堆栈信息",
+    "数据变化与页面展示一致，可重复复现"
+   ],
+   "trace": "TR-MSG-01-19",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-KNW-57",
+   "title": "宣教知识管理｜连续刷新列表 5 次（重复请求）",
+   "module": "宣教知识管理",
+   "priority": "P3",
+   "type": "功能",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「消息管理 → 护理知识（/#/message/knowledge）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「消息管理 → 护理知识（/#/message/knowledge）」",
+    "连续刷新列表页面 5 次，观察是否报错或重复渲染",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/knowledgePush/page）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "页面表现与需求一致，异常输入被拦截或给出友好提示",
+    "接口返回结构稳定（success/code + msg），无 500 与堆栈信息",
+    "数据变化与页面展示一致，可重复复现"
+   ],
+   "trace": "TR-MSG-01-28",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-KNW-58",
+   "title": "宣教知识管理｜列表接口返回结构完整性（success/code/msg/total/list）",
+   "module": "宣教知识管理",
+   "priority": "P2",
+   "type": "功能",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「消息管理 → 护理知识（/#/message/knowledge）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「消息管理 → 护理知识（/#/message/knowledge）」",
+    "请求列表接口，检查返回字段是否齐全、是否有 null 值",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/knowledgePush/page）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "页面表现与需求一致，异常输入被拦截或给出友好提示",
+    "接口返回结构稳定（success/code + msg），无 500 与堆栈信息",
+    "数据变化与页面展示一致，可重复复现"
+   ],
+   "trace": "TR-MSG-01-28",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-KNW-59",
+   "title": "宣教知识管理｜护士账号查询列表的数据范围（越权读取）",
+   "module": "宣教知识管理",
+   "priority": "P0",
+   "type": "安全",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「消息管理 → 护理知识（/#/message/knowledge）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「消息管理 → 护理知识（/#/message/knowledge）」",
+    "用护士账号 token 请求列表接口，核对是否只返回本人/本科室数据",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/knowledgePush/page）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "越权/未鉴权请求被拒绝（401/403），不返回业务数据、不落库",
+    "有权限时按需求返回正常结果，无 500 与堆栈外泄"
+   ],
+   "trace": "TR-MSG-01-22",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-KNW-60",
+   "title": "宣教知识管理｜请求体字段类型错误（id 传字符串 abc）",
+   "module": "宣教知识管理",
+   "priority": "P2",
+   "type": "功能",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「消息管理 → 护理知识（/#/message/knowledge）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「消息管理 → 护理知识（/#/message/knowledge）」",
+    "把请求中的 id 改为字符串 abc 后提交",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/save）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "页面表现与需求一致，异常输入被拦截或给出友好提示",
+    "接口返回结构稳定（success/code + msg），无 500 与堆栈信息",
+    "数据变化与页面展示一致，可重复复现"
+   ],
+   "trace": "TR-MSG-01-19",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-KNW-61",
+   "title": "宣教知识管理｜缺少 Content-Type 头直连接口",
+   "module": "宣教知识管理",
+   "priority": "P3",
+   "type": "功能",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「消息管理 → 护理知识（/#/message/knowledge）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「消息管理 → 护理知识（/#/message/knowledge）」",
+    "直连接口时不带 Content-Type 请求",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/save）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "页面表现与需求一致，异常输入被拦截或给出友好提示",
+    "接口返回结构稳定（success/code + msg），无 500 与堆栈信息",
+    "数据变化与页面展示一致，可重复复现"
+   ],
+   "trace": "TR-MSG-01-19",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-KNW-62",
+   "title": "宣教知识管理｜大页码 + 大 pageSize 组合（9999 页 1000 条）",
+   "module": "宣教知识管理",
+   "priority": "P3",
+   "type": "功能",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「消息管理 → 护理知识（/#/message/knowledge）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「消息管理 → 护理知识（/#/message/knowledge）」",
+    "请求 page=9999&pageSize=1000 的列表",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/knowledgePush/page）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "页面表现与需求一致，异常输入被拦截或给出友好提示",
+    "接口返回结构稳定（success/code + msg），无 500 与堆栈信息",
+    "数据变化与页面展示一致，可重复复现"
+   ],
+   "trace": "TR-MSG-01-28",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-KNW-63",
+   "title": "宣教知识管理｜后端不可用时页面提示（停 8090 后查询）",
+   "module": "宣教知识管理",
+   "priority": "P2",
+   "type": "功能",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「消息管理 → 护理知识（/#/message/knowledge）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「消息管理 → 护理知识（/#/message/knowledge）」",
+    "临时停止 8090 后端后点击查询，观察错误提示",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/save）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "页面表现与需求一致，异常输入被拦截或给出友好提示",
+    "接口返回结构稳定（success/code + msg），无 500 与堆栈信息",
+    "数据变化与页面展示一致，可重复复现"
+   ],
+   "trace": "TR-MSG-01-19",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-KNW-64",
+   "title": "宣教知识管理｜翻页数据去重（第 1 页与第 2 页不重复）",
+   "module": "宣教知识管理",
+   "priority": "P2",
+   "type": "功能",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「消息管理 → 护理知识（/#/message/knowledge）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「消息管理 → 护理知识（/#/message/knowledge）」",
+    "翻到第 2 页，核对与第 1 页记录无重复",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/knowledgePush/page）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "页面表现与需求一致，异常输入被拦截或给出友好提示",
+    "接口返回结构稳定（success/code + msg），无 500 与堆栈信息",
+    "数据变化与页面展示一致，可重复复现"
+   ],
+   "trace": "TR-MSG-01-28",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-KNW-65",
+   "title": "宣教知识管理｜删除操作二次确认弹窗（取消后数据不变）",
+   "module": "宣教知识管理",
+   "priority": "P2",
+   "type": "功能",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「消息管理 → 护理知识（/#/message/knowledge）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「消息管理 → 护理知识（/#/message/knowledge）」",
+    "点击删除后取消确认，核对数据未被删除",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/save）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "页面表现与需求一致，异常输入被拦截或给出友好提示",
+    "接口返回结构稳定（success/code + msg），无 500 与堆栈信息",
+    "数据变化与页面展示一致，可重复复现"
+   ],
+   "trace": "TR-MSG-01-19",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-KNW-66",
+   "title": "宣教知识管理｜越权请求后审计日志检查",
+   "module": "宣教知识管理",
+   "priority": "P2",
+   "type": "安全",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「消息管理 → 护理知识（/#/message/knowledge）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「消息管理 → 护理知识（/#/message/knowledge）」",
+    "护士越权请求后检查后台是否记录审计/操作日志",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/knowledgePush/page）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "越权/未鉴权请求被拒绝（401/403），不返回业务数据、不落库",
+    "有权限时按需求返回正常结果，无 500 与堆栈外泄"
+   ],
+   "trace": "TR-MSG-01-22",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-KNW-67",
+   "title": "宣教知识管理｜两个标签页同时查询列表",
+   "module": "宣教知识管理",
+   "priority": "P3",
+   "type": "功能",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「消息管理 → 护理知识（/#/message/knowledge）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「消息管理 → 护理知识（/#/message/knowledge）」",
+    "同时打开两个标签页查询同一列表，核对结果一致",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/knowledgePush/page）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "页面表现与需求一致，异常输入被拦截或给出友好提示",
+    "接口返回结构稳定（success/code + msg），无 500 与堆栈信息",
+    "数据变化与页面展示一致，可重复复现"
+   ],
+   "trace": "TR-MSG-01-28",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-KNW-68",
+   "title": "宣教知识管理｜表头字段名称与顺序核对",
+   "module": "宣教知识管理",
+   "priority": "P3",
+   "type": "功能",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「消息管理 → 护理知识（/#/message/knowledge）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「消息管理 → 护理知识（/#/message/knowledge）」",
+    "逐列核对表头名称、顺序与需求文档是否一致",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/knowledgePush/page）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "页面表现与需求一致，异常输入被拦截或给出友好提示",
+    "接口返回结构稳定（success/code + msg），无 500 与堆栈信息",
+    "数据变化与页面展示一致，可重复复现"
+   ],
+   "trace": "TR-MSG-01-28",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-KNW-69",
+   "title": "宣教知识管理｜筛选条件逐个单独验证（结果准确性）",
+   "module": "宣教知识管理",
+   "priority": "P1",
+   "type": "功能",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「消息管理 → 护理知识（/#/message/knowledge）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「消息管理 → 护理知识（/#/message/knowledge）」",
+    "对每个筛选条件单独查询，核对结果与条件匹配",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/knowledgePush/page）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "页面表现与需求一致，异常输入被拦截或给出友好提示",
+    "接口返回结构稳定（success/code + msg），无 500 与堆栈信息",
+    "数据变化与页面展示一致，可重复复现"
+   ],
+   "trace": "TR-MSG-01-28",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-KNW-70",
+   "title": "宣教知识管理｜点击记录进入详情并核对字段一致性",
+   "module": "宣教知识管理",
+   "priority": "P2",
+   "type": "功能",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「消息管理 → 护理知识（/#/message/knowledge）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「消息管理 → 护理知识（/#/message/knowledge）」",
+    "点击列表中任一记录进入详情，核对字段与列表一致",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/knowledgePush/page）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "页面表现与需求一致，异常输入被拦截或给出友好提示",
+    "接口返回结构稳定（success/code + msg），无 500 与堆栈信息",
+    "数据变化与页面展示一致，可重复复现"
+   ],
+   "trace": "TR-MSG-01-28",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  }
+ ]
+}

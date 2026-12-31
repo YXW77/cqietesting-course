@@ -1,0 +1,1916 @@
+{
+ "meta": {
+  "project": "患者术后随访管理系统（造口患者术后回访应用系统）",
+  "module": "患者列表",
+  "source": "患者列表需求细化文档-249970944-杨学文.md（V1.1，评审通过）",
+  "derivedFrom": "患者列表测试需求细化表-249970944-杨学文.md",
+  "studentId": "249970944",
+  "author": "杨学文",
+  "generatedAt": "2026-12-31",
+  "count": 62,
+  "note": "用例按「字段校验（必填/长度/格式/枚举/唯一）＋列表交互＋权限鉴权＋数据一致性＋异常健壮性」展开，trace 对应测试需求细化表编号，可直接照步骤执行。",
+  "generator": "field-level-expansion",
+  "purpose": "供开发执行（开发者测试）：原执行稿重置为未执行，并按字段级展开补充用例",
+  "statusSummary": "未执行 62 条（原有 19 + 补充 43）"
+ },
+ "cases": [
+  {
+   "id": "TC-PLST-01",
+   "title": "患者列表｜权限与数据范围：查询列表",
+   "module": "患者列表",
+   "priority": "P0",
+   "type": "安全",
+   "precondition": [
+    "已使用 管理员/护士 账号登录系统（演示环境 http://localhost:8091）",
+    "具备「患者列表」菜单访问权限，相关基础数据（医院/科室/字典）已存在",
+    "另准备一个无该菜单权限的账号（如护士账号）用于越权验证"
+   ],
+   "steps": [
+    "进入「系统管理 → 患者管理（/#/mamagement/patient）」",
+    "针对「权限与数据范围」执行验证：查询列表：全部/本科室范围=系统管理员、科室负责人；仅本人范围=普通医护、患者；不可操作=无",
+    "按需求构造输入并提交，观察页面提示与列表变化",
+    "必要时登录数据库（stoma 库）核对数据是否落库/是否越权可见"
+   ],
+   "expected": [
+    "各角色仅能按矩阵操作本人/本科室数据，越权请求被拒绝并记审计",
+    "无权限账号访问时请求被拒绝（403/跳转登录/菜单不可见），数据不泄露、不落库"
+   ],
+   "trace": "TR-ORG-05-24",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-PLST-02",
+   "title": "患者列表｜权限与数据范围：新增/编辑",
+   "module": "患者列表",
+   "priority": "P0",
+   "type": "安全",
+   "precondition": [
+    "已使用 管理员/护士 账号登录系统（演示环境 http://localhost:8091）",
+    "具备「患者列表」菜单访问权限，相关基础数据（医院/科室/字典）已存在",
+    "另准备一个无该菜单权限的账号（如护士账号）用于越权验证"
+   ],
+   "steps": [
+    "进入「系统管理 → 患者管理（/#/mamagement/patient）」",
+    "针对「权限与数据范围」执行验证：新增/编辑：全部/本科室范围=系统管理员、科室负责人；仅本人范围=普通医护；不可操作=患者",
+    "按需求构造输入并提交，观察页面提示与列表变化",
+    "必要时登录数据库（stoma 库）核对数据是否落库/是否越权可见"
+   ],
+   "expected": [
+    "各角色仅能按矩阵操作本人/本科室数据，越权请求被拒绝并记审计",
+    "无权限账号访问时请求被拒绝（403/跳转登录/菜单不可见），数据不泄露、不落库"
+   ],
+   "trace": "TR-ORG-05-25",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-PLST-03",
+   "title": "患者列表｜权限与数据范围：状态变更与删除",
+   "module": "患者列表",
+   "priority": "P0",
+   "type": "安全",
+   "precondition": [
+    "已使用 管理员/护士 账号登录系统（演示环境 http://localhost:8091）",
+    "具备「患者列表」菜单访问权限，相关基础数据（医院/科室/字典）已存在",
+    "另准备一个无该菜单权限的账号（如护士账号）用于越权验证"
+   ],
+   "steps": [
+    "进入「系统管理 → 患者管理（/#/mamagement/patient）」",
+    "针对「权限与数据范围」执行验证：状态变更与删除：全部/本科室范围=系统管理员、科室负责人；仅本人范围=无；不可操作=普通医护、患者",
+    "按需求构造输入并提交，观察页面提示与列表变化",
+    "必要时登录数据库（stoma 库）核对数据是否落库/是否越权可见"
+   ],
+   "expected": [
+    "各角色仅能按矩阵操作本人/本科室数据，越权请求被拒绝并记审计",
+    "无权限账号访问时请求被拒绝（403/跳转登录/菜单不可见），数据不泄露、不落库"
+   ],
+   "trace": "TR-ORG-05-26",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-PLST-04",
+   "title": "患者列表｜验收场景：患者解绑或转交后刷新列表",
+   "module": "患者列表",
+   "priority": "P0",
+   "type": "安全",
+   "precondition": [
+    "已使用 管理员/护士 账号登录系统（演示环境 http://localhost:8091）",
+    "具备「患者列表」菜单访问权限，相关基础数据（医院/科室/字典）已存在",
+    "另准备一个无该菜单权限的账号（如护士账号）用于越权验证"
+   ],
+   "steps": [
+    "进入「系统管理 → 患者管理（/#/mamagement/patient）」",
+    "针对「验收场景」执行验证：患者解绑或转交后刷新列表",
+    "按需求构造输入并提交，观察页面提示与列表变化",
+    "必要时登录数据库（stoma 库）核对数据是否落库/是否越权可见"
+   ],
+   "expected": [
+    "列表不再展示或按新归属展示，历史随访记录仍可按权限追溯",
+    "无权限账号访问时请求被拒绝（403/跳转登录/菜单不可见），数据不泄露、不落库"
+   ],
+   "trace": "TR-ORG-05-15",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-PLST-05",
+   "title": "患者列表｜当前随访节点（边界/异常）：边界值：按最新已生成随访计划与待办状态计算",
+   "module": "患者列表",
+   "priority": "P0",
+   "type": "功能",
+   "precondition": [
+    "已使用 管理员/护士 账号登录系统（演示环境 http://localhost:8091）",
+    "具备「患者列表」菜单访问权限，相关基础数据（医院/科室/字典）已存在"
+   ],
+   "steps": [
+    "进入「系统管理 → 患者管理（/#/mamagement/patient）」",
+    "针对「当前随访节点（边界/异常）」执行验证：空值、纯空格、超长、非法格式等边界输入",
+    "按需求构造输入并提交，观察页面提示与列表变化",
+    "必要时登录数据库（stoma 库）核对数据是否落库/是否越权可见"
+   ],
+   "expected": [
+    "按最新已生成随访计划与待办状态计算；无计划时显示“未制定”",
+    "提示文案与需求一致，校验不通过时不产生脏数据"
+   ],
+   "trace": "TR-ORG-05-06",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-PLST-06",
+   "title": "患者列表｜随访状态（边界/异常）：边界值：取值建议为“待随访、已完成、逾期、未制定”",
+   "module": "患者列表",
+   "priority": "P0",
+   "type": "功能",
+   "precondition": [
+    "已使用 管理员/护士 账号登录系统（演示环境 http://localhost:8091）",
+    "具备「患者列表」菜单访问权限，相关基础数据（医院/科室/字典）已存在"
+   ],
+   "steps": [
+    "进入「系统管理 → 患者管理（/#/mamagement/patient）」",
+    "针对「随访状态（边界/异常）」执行验证：空值、纯空格、超长、非法格式等边界输入",
+    "按需求构造输入并提交，观察页面提示与列表变化",
+    "必要时登录数据库（stoma 库）核对数据是否落库/是否越权可见"
+   ],
+   "expected": [
+    "取值建议为“待随访、已完成、逾期、未制定”，口径与随访任务状态一致",
+    "提示文案与需求一致，校验不通过时不产生脏数据"
+   ],
+   "trace": "TR-ORG-05-08",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-PLST-07",
+   "title": "患者列表｜异常与边界：必填字段为空或纯空格",
+   "module": "患者列表",
+   "priority": "P0",
+   "type": "功能",
+   "precondition": [
+    "已使用 管理员/护士 账号登录系统（演示环境 http://localhost:8091）",
+    "具备「患者列表」菜单访问权限，相关基础数据（医院/科室/字典）已存在"
+   ],
+   "steps": [
+    "进入「系统管理 → 患者管理（/#/mamagement/patient）」",
+    "针对「异常与边界」执行验证：必填字段为空或纯空格（系统行为：阻止提交并逐字段高亮）",
+    "按需求构造输入并提交，观察页面提示与列表变化",
+    "必要时登录数据库（stoma 库）核对数据是否落库/是否越权可见"
+   ],
+   "expected": [
+    "「XX 不能为空」",
+    "提示文案与需求一致，校验不通过时不产生脏数据"
+   ],
+   "trace": "TR-ORG-05-16",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-PLST-08",
+   "title": "患者列表｜异常与边界：重复值提交",
+   "module": "患者列表",
+   "priority": "P0",
+   "type": "功能",
+   "precondition": [
+    "已使用 管理员/护士 账号登录系统（演示环境 http://localhost:8091）",
+    "具备「患者列表」菜单访问权限，相关基础数据（医院/科室/字典）已存在"
+   ],
+   "steps": [
+    "进入「系统管理 → 患者管理（/#/mamagement/patient）」",
+    "针对「异常与边界」执行验证：重复值提交（患者与医护的绑定关系全局唯一）（系统行为：阻止保存并提示冲突值）",
+    "按需求构造输入并提交，观察页面提示与列表变化",
+    "必要时登录数据库（stoma 库）核对数据是否落库/是否越权可见"
+   ],
+   "expected": [
+    "「该值已存在」",
+    "提示文案与需求一致，校验不通过时不产生脏数据"
+   ],
+   "trace": "TR-ORG-05-17",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-PLST-09",
+   "title": "患者列表｜异常与边界：内容不符合格式或超出长度",
+   "module": "患者列表",
+   "priority": "P0",
+   "type": "功能",
+   "precondition": [
+    "已使用 管理员/护士 账号登录系统（演示环境 http://localhost:8091）",
+    "具备「患者列表」菜单访问权限，相关基础数据（医院/科室/字典）已存在"
+   ],
+   "steps": [
+    "进入「系统管理 → 患者管理（/#/mamagement/patient）」",
+    "针对「异常与边界」执行验证：内容不符合格式或超出长度（手术日期为 YYYY-MM-DD）（系统行为：阻止提交并提示合法格式与长度）",
+    "按需求构造输入并提交，观察页面提示与列表变化",
+    "必要时登录数据库（stoma 库）核对数据是否落库/是否越权可见"
+   ],
+   "expected": [
+    "「请输入符合要求的格式」",
+    "提示文案与需求一致，校验不通过时不产生脏数据"
+   ],
+   "trace": "TR-ORG-05-18",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-PLST-10",
+   "title": "患者列表｜病种（边界/异常）：边界值：取患者手术信息或档案中的病种字段",
+   "module": "患者列表",
+   "priority": "P1",
+   "type": "功能",
+   "precondition": [
+    "已使用 管理员/护士 账号登录系统（演示环境 http://localhost:8091）",
+    "具备「患者列表」菜单访问权限，相关基础数据（医院/科室/字典）已存在"
+   ],
+   "steps": [
+    "进入「系统管理 → 患者管理（/#/mamagement/patient）」",
+    "针对「病种（边界/异常）」执行验证：空值、纯空格、超长、非法格式等边界输入",
+    "按需求构造输入并提交，观察页面提示与列表变化",
+    "必要时登录数据库（stoma 库）核对数据是否落库/是否越权可见"
+   ],
+   "expected": [
+    "取患者手术信息或档案中的病种字段；为空时显示「未填写」并提供跳转至编辑页入口",
+    "提示文案与需求一致，校验不通过时不产生脏数据"
+   ],
+   "trace": "TR-ORG-05-03",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-PLST-11",
+   "title": "患者列表｜手术日期：统一 YYYY-MM-DD 格式",
+   "module": "患者列表",
+   "priority": "P1",
+   "type": "功能",
+   "precondition": [
+    "已使用 管理员/护士 账号登录系统（演示环境 http://localhost:8091）",
+    "具备「患者列表」菜单访问权限，相关基础数据（医院/科室/字典）已存在"
+   ],
+   "steps": [
+    "进入「系统管理 → 患者管理（/#/mamagement/patient）」",
+    "针对「手术日期」执行验证：统一 YYYY-MM-DD 格式；未录入时显示“未录入”",
+    "按需求构造输入并提交，观察页面提示与列表变化",
+    "必要时登录数据库（stoma 库）核对数据是否落库/是否越权可见"
+   ],
+   "expected": [
+    "列表展示",
+    "提示文案与需求一致，校验不通过时不产生脏数据"
+   ],
+   "trace": "TR-ORG-05-04",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-PLST-12",
+   "title": "患者列表｜当前随访节点：按最新已生成随访计划与待办状态计算",
+   "module": "患者列表",
+   "priority": "P0",
+   "type": "功能",
+   "precondition": [
+    "已使用 管理员/护士 账号登录系统（演示环境 http://localhost:8091）",
+    "具备「患者列表」菜单访问权限，相关基础数据（医院/科室/字典）已存在"
+   ],
+   "steps": [
+    "进入「系统管理 → 患者管理（/#/mamagement/patient）」",
+    "针对「当前随访节点」执行验证：按最新已生成随访计划与待办状态计算；无计划时显示“未制定”",
+    "按需求构造输入并提交，观察页面提示与列表变化",
+    "必要时登录数据库（stoma 库）核对数据是否落库/是否越权可见"
+   ],
+   "expected": [
+    "列表展示",
+    "提示文案与需求一致，校验不通过时不产生脏数据"
+   ],
+   "trace": "TR-ORG-05-05",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-PLST-13",
+   "title": "患者列表｜随访状态：取值建议为“待随访、已完成、逾期、未制定”",
+   "module": "患者列表",
+   "priority": "P0",
+   "type": "功能",
+   "precondition": [
+    "已使用 管理员/护士 账号登录系统（演示环境 http://localhost:8091）",
+    "具备「患者列表」菜单访问权限，相关基础数据（医院/科室/字典）已存在"
+   ],
+   "steps": [
+    "进入「系统管理 → 患者管理（/#/mamagement/patient）」",
+    "针对「随访状态」执行验证：取值建议为“待随访、已完成、逾期、未制定”，口径与随访任务状态一致",
+    "按需求构造输入并提交，观察页面提示与列表变化",
+    "必要时登录数据库（stoma 库）核对数据是否落库/是否越权可见"
+   ],
+   "expected": [
+    "列表展示，可筛选",
+    "提示文案与需求一致，校验不通过时不产生脏数据"
+   ],
+   "trace": "TR-ORG-05-07",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-PLST-14",
+   "title": "患者列表｜验收场景：无绑定患者时进入列表",
+   "module": "患者列表",
+   "priority": "P0",
+   "type": "功能",
+   "precondition": [
+    "已使用 管理员/护士 账号登录系统（演示环境 http://localhost:8091）",
+    "具备「患者列表」菜单访问权限，相关基础数据（医院/科室/字典）已存在"
+   ],
+   "steps": [
+    "进入「系统管理 → 患者管理（/#/mamagement/patient）」",
+    "针对「验收场景」执行验证：无绑定患者时进入列表",
+    "按需求构造输入并提交，观察页面提示与列表变化",
+    "必要时登录数据库（stoma 库）核对数据是否落库/是否越权可见"
+   ],
+   "expected": [
+    "显示空状态提示，不报错",
+    "提示文案与需求一致，校验不通过时不产生脏数据"
+   ],
+   "trace": "TR-ORG-05-11",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-PLST-15",
+   "title": "患者列表｜验收场景：按姓名、病种、状态筛选及组合筛选",
+   "module": "患者列表",
+   "priority": "P0",
+   "type": "功能",
+   "precondition": [
+    "已使用 管理员/护士 账号登录系统（演示环境 http://localhost:8091）",
+    "具备「患者列表」菜单访问权限，相关基础数据（医院/科室/字典）已存在"
+   ],
+   "steps": [
+    "进入「系统管理 → 患者管理（/#/mamagement/patient）」",
+    "针对「验收场景」执行验证：按姓名、病种、状态筛选及组合筛选",
+    "按需求构造输入并提交，观察页面提示与列表变化",
+    "必要时登录数据库（stoma 库）核对数据是否落库/是否越权可见"
+   ],
+   "expected": [
+    "结果准确，无匹配时显示空状态，可重置",
+    "提示文案与需求一致，校验不通过时不产生脏数据"
+   ],
+   "trace": "TR-ORG-05-12",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-PLST-16",
+   "title": "患者列表｜流程与状态规则：列表接口必须校验登录状态与数据归属",
+   "module": "患者列表",
+   "priority": "P0",
+   "type": "功能",
+   "precondition": [
+    "已使用 管理员/护士 账号登录系统（演示环境 http://localhost:8091）",
+    "具备「患者列表」菜单访问权限，相关基础数据（医院/科室/字典）已存在"
+   ],
+   "steps": [
+    "进入「系统管理 → 患者管理（/#/mamagement/patient）」",
+    "针对「流程与状态规则」执行验证：列表接口必须校验登录状态与数据归属，不能仅靠前端隐藏数据。",
+    "按需求构造输入并提交，观察页面提示与列表变化",
+    "必要时登录数据库（stoma 库）核对数据是否落库/是否越权可见"
+   ],
+   "expected": [
+    "系统行为与该条规则一致，无相反表现",
+    "提示文案与需求一致，校验不通过时不产生脏数据"
+   ],
+   "trace": "TR-ORG-05-28",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-PLST-17",
+   "title": "患者列表｜患者姓名：姓名过长时中间省略",
+   "module": "患者列表",
+   "priority": "P1",
+   "type": "功能",
+   "precondition": [
+    "已使用 管理员/护士 账号登录系统（演示环境 http://localhost:8091）",
+    "具备「患者列表」菜单访问权限，相关基础数据（医院/科室/字典）已存在"
+   ],
+   "steps": [
+    "进入「系统管理 → 患者管理（/#/mamagement/patient）」",
+    "针对「患者姓名」执行验证：姓名过长时中间省略，悬浮或详情展示全名；点击可进入详情",
+    "按需求构造输入并提交，观察页面提示与列表变化",
+    "必要时登录数据库（stoma 库）核对数据是否落库/是否越权可见"
+   ],
+   "expected": [
+    "列表展示",
+    "提示文案与需求一致，校验不通过时不产生脏数据"
+   ],
+   "trace": "TR-ORG-05-01",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-PLST-18",
+   "title": "患者列表｜病种：取患者手术信息或档案中的病种字段",
+   "module": "患者列表",
+   "priority": "P1",
+   "type": "功能",
+   "precondition": [
+    "已使用 管理员/护士 账号登录系统（演示环境 http://localhost:8091）",
+    "具备「患者列表」菜单访问权限，相关基础数据（医院/科室/字典）已存在"
+   ],
+   "steps": [
+    "进入「系统管理 → 患者管理（/#/mamagement/patient）」",
+    "针对「病种」执行验证：取患者手术信息或档案中的病种字段；为空时显示「未填写」并提供跳转至编辑页入口",
+    "按需求构造输入并提交，观察页面提示与列表变化",
+    "必要时登录数据库（stoma 库）核对数据是否落库/是否越权可见"
+   ],
+   "expected": [
+    "列表展示，可筛选",
+    "提示文案与需求一致，校验不通过时不产生脏数据"
+   ],
+   "trace": "TR-ORG-05-02",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-PLST-19",
+   "title": "患者列表｜逾期标记：超过计划节点且未完成任务显示明确文字标识与颜色",
+   "module": "患者列表",
+   "priority": "P1",
+   "type": "功能",
+   "precondition": [
+    "已使用 管理员/护士 账号登录系统（演示环境 http://localhost:8091）",
+    "具备「患者列表」菜单访问权限，相关基础数据（医院/科室/字典）已存在"
+   ],
+   "steps": [
+    "进入「系统管理 → 患者管理（/#/mamagement/patient）」",
+    "针对「逾期标记」执行验证：超过计划节点且未完成任务显示明确文字标识与颜色；颜色之外同时提供文字，避免仅靠颜色区分",
+    "按需求构造输入并提交，观察页面提示与列表变化",
+    "必要时登录数据库（stoma 库）核对数据是否落库/是否越权可见"
+   ],
+   "expected": [
+    "逾期未随访患者醒目标记",
+    "提示文案与需求一致，校验不通过时不产生脏数据"
+   ],
+   "trace": "TR-ORG-05-09",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-PLST-20",
+   "title": "患者列表｜患者姓名-展示与空值占位",
+   "module": "患者列表",
+   "priority": "P2",
+   "type": "功能",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「系统管理 → 患者管理（/#/mamagement/patient）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「系统管理 → 患者管理（/#/mamagement/patient）」",
+    "找到该字段为空/未录入的记录，观察占位文案",
+    "再找该字段内容较长的记录，观察是否截断、能否查看全文",
+    "对照需求「列表展示」核对展示口径"
+   ],
+   "expected": [
+    "空值显示约定占位（如「未填写」「未录入」「未制定」），不显示 null/undefined",
+    "长文本按需求省略/截断，悬浮或详情可见全文",
+    "字段取值与来源数据（手术信息/档案/随访计划）一致"
+   ],
+   "trace": "TR-ORG-05-01",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-PLST-21",
+   "title": "患者列表｜病种-展示与空值占位",
+   "module": "患者列表",
+   "priority": "P2",
+   "type": "功能",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「系统管理 → 患者管理（/#/mamagement/patient）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「系统管理 → 患者管理（/#/mamagement/patient）」",
+    "找到该字段为空/未录入的记录，观察占位文案",
+    "再找该字段内容较长的记录，观察是否截断、能否查看全文",
+    "对照需求「列表展示，可筛选」核对展示口径"
+   ],
+   "expected": [
+    "空值显示约定占位（如「未填写」「未录入」「未制定」），不显示 null/undefined",
+    "长文本按需求省略/截断，悬浮或详情可见全文",
+    "字段取值与来源数据（手术信息/档案/随访计划）一致"
+   ],
+   "trace": "TR-ORG-05-02",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-PLST-22",
+   "title": "患者列表｜手术日期-展示与空值占位",
+   "module": "患者列表",
+   "priority": "P2",
+   "type": "功能",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「系统管理 → 患者管理（/#/mamagement/patient）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「系统管理 → 患者管理（/#/mamagement/patient）」",
+    "找到该字段为空/未录入的记录，观察占位文案",
+    "再找该字段内容较长的记录，观察是否截断、能否查看全文",
+    "对照需求「列表展示」核对展示口径"
+   ],
+   "expected": [
+    "空值显示约定占位（如「未填写」「未录入」「未制定」），不显示 null/undefined",
+    "长文本按需求省略/截断，悬浮或详情可见全文",
+    "字段取值与来源数据（手术信息/档案/随访计划）一致"
+   ],
+   "trace": "TR-ORG-05-04",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-PLST-23",
+   "title": "患者列表｜当前随访节点-展示与空值占位",
+   "module": "患者列表",
+   "priority": "P2",
+   "type": "功能",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「系统管理 → 患者管理（/#/mamagement/patient）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「系统管理 → 患者管理（/#/mamagement/patient）」",
+    "找到该字段为空/未录入的记录，观察占位文案",
+    "再找该字段内容较长的记录，观察是否截断、能否查看全文",
+    "对照需求「列表展示」核对展示口径"
+   ],
+   "expected": [
+    "空值显示约定占位（如「未填写」「未录入」「未制定」），不显示 null/undefined",
+    "长文本按需求省略/截断，悬浮或详情可见全文",
+    "字段取值与来源数据（手术信息/档案/随访计划）一致"
+   ],
+   "trace": "TR-ORG-05-05",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-PLST-24",
+   "title": "患者列表｜随访状态-展示与空值占位",
+   "module": "患者列表",
+   "priority": "P2",
+   "type": "功能",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「系统管理 → 患者管理（/#/mamagement/patient）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「系统管理 → 患者管理（/#/mamagement/patient）」",
+    "找到该字段为空/未录入的记录，观察占位文案",
+    "再找该字段内容较长的记录，观察是否截断、能否查看全文",
+    "对照需求「列表展示，可筛选」核对展示口径"
+   ],
+   "expected": [
+    "空值显示约定占位（如「未填写」「未录入」「未制定」），不显示 null/undefined",
+    "长文本按需求省略/截断，悬浮或详情可见全文",
+    "字段取值与来源数据（手术信息/档案/随访计划）一致"
+   ],
+   "trace": "TR-ORG-05-07",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-PLST-25",
+   "title": "患者列表｜逾期标记-展示与空值占位",
+   "module": "患者列表",
+   "priority": "P2",
+   "type": "功能",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「系统管理 → 患者管理（/#/mamagement/patient）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「系统管理 → 患者管理（/#/mamagement/patient）」",
+    "找到该字段为空/未录入的记录，观察占位文案",
+    "再找该字段内容较长的记录，观察是否截断、能否查看全文",
+    "对照需求「逾期未随访患者醒目标记」核对展示口径"
+   ],
+   "expected": [
+    "空值显示约定占位（如「未填写」「未录入」「未制定」），不显示 null/undefined",
+    "长文本按需求省略/截断，悬浮或详情可见全文",
+    "字段取值与来源数据（手术信息/档案/随访计划）一致"
+   ],
+   "trace": "TR-ORG-05-09",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-PLST-26",
+   "title": "患者列表｜流程与状态规则-展示与空值占位",
+   "module": "患者列表",
+   "priority": "P2",
+   "type": "功能",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「系统管理 → 患者管理（/#/mamagement/patient）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「系统管理 → 患者管理（/#/mamagement/patient）」",
+    "找到该字段为空/未录入的记录，观察占位文案",
+    "再找该字段内容较长的记录，观察是否截断、能否查看全文",
+    "对照需求「系统行为与该条规则一致，无相反表现」核对展示口径"
+   ],
+   "expected": [
+    "空值显示约定占位（如「未填写」「未录入」「未制定」），不显示 null/undefined",
+    "长文本按需求省略/截断，悬浮或详情可见全文",
+    "字段取值与来源数据（手术信息/档案/随访计划）一致"
+   ],
+   "trace": "TR-ORG-05-28",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-PLST-27",
+   "title": "患者列表｜列表默认加载与字段展示",
+   "module": "患者列表",
+   "priority": "P1",
+   "type": "功能",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「系统管理 → 患者管理（/#/mamagement/patient）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「系统管理 → 患者管理（/#/mamagement/patient）」",
+    "不输入任何条件进入页面，核对首屏字段、排序与分页信息",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/basePatientInfo/page）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "页面表现与需求一致，异常输入被拦截或给出友好提示",
+    "接口返回结构稳定（success/code + msg），无 500 与堆栈信息",
+    "数据变化与页面展示一致，可重复复现"
+   ],
+   "trace": "TR-ORG-05-24",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-PLST-28",
+   "title": "患者列表｜组合筛选（两个条件叠加）",
+   "module": "患者列表",
+   "priority": "P1",
+   "type": "功能",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「系统管理 → 患者管理（/#/mamagement/patient）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「系统管理 → 患者管理（/#/mamagement/patient）」",
+    "依次选择两个筛选条件查询，再清空其中一个复查结果集",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/basePatientInfo/page）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "页面表现与需求一致，异常输入被拦截或给出友好提示",
+    "接口返回结构稳定（success/code + msg），无 500 与堆栈信息",
+    "数据变化与页面展示一致，可重复复现"
+   ],
+   "trace": "TR-ORG-05-24",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-PLST-29",
+   "title": "患者列表｜查询关键字超长（256 字符）",
+   "module": "患者列表",
+   "priority": "P2",
+   "type": "功能",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「系统管理 → 患者管理（/#/mamagement/patient）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「系统管理 → 患者管理（/#/mamagement/patient）」",
+    "在名称/关键字搜索框输入 256 个字符后回车",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/basePatientInfo/page）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "页面表现与需求一致，异常输入被拦截或给出友好提示",
+    "接口返回结构稳定（success/code + msg），无 500 与堆栈信息",
+    "数据变化与页面展示一致，可重复复现"
+   ],
+   "trace": "TR-ORG-05-24",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-PLST-30",
+   "title": "患者列表｜查询无匹配关键字",
+   "module": "患者列表",
+   "priority": "P2",
+   "type": "功能",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「系统管理 → 患者管理（/#/mamagement/patient）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「系统管理 → 患者管理（/#/mamagement/patient）」",
+    "输入系统内不存在的关键字查询，观察空状态提示",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/basePatientInfo/page）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "页面表现与需求一致，异常输入被拦截或给出友好提示",
+    "接口返回结构稳定（success/code + msg），无 500 与堆栈信息",
+    "数据变化与页面展示一致，可重复复现"
+   ],
+   "trace": "TR-ORG-05-24",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-PLST-31",
+   "title": "患者列表｜分页越界（请求第 9999 页）",
+   "module": "患者列表",
+   "priority": "P2",
+   "type": "功能",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「系统管理 → 患者管理（/#/mamagement/patient）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「系统管理 → 患者管理（/#/mamagement/patient）」",
+    "直接请求列表第 9999 页，观察是否空列表与提示",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/basePatientInfo/page）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "页面表现与需求一致，异常输入被拦截或给出友好提示",
+    "接口返回结构稳定（success/code + msg），无 500 与堆栈信息",
+    "数据变化与页面展示一致，可重复复现"
+   ],
+   "trace": "TR-ORG-05-24",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-PLST-32",
+   "title": "患者列表｜每页条数超限（pageSize=1000）",
+   "module": "患者列表",
+   "priority": "P2",
+   "type": "功能",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「系统管理 → 患者管理（/#/mamagement/patient）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「系统管理 → 患者管理（/#/mamagement/patient）」",
+    "请求列表时把 pageSize 改为 1000",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/basePatientInfo/page）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "页面表现与需求一致，异常输入被拦截或给出友好提示",
+    "接口返回结构稳定（success/code + msg），无 500 与堆栈信息",
+    "数据变化与页面展示一致，可重复复现"
+   ],
+   "trace": "TR-ORG-05-24",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-PLST-33",
+   "title": "患者列表｜查询关键字含 SQL 注入串（' or 1=1 --）",
+   "module": "患者列表",
+   "priority": "P1",
+   "type": "安全",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「系统管理 → 患者管理（/#/mamagement/patient）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「系统管理 → 患者管理（/#/mamagement/patient）」",
+    "搜索框输入 SQL 注入串后查询",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/basePatientInfo/page）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "越权/未鉴权请求被拒绝（401/403），不返回业务数据、不落库",
+    "有权限时按需求返回正常结果，无 500 与堆栈外泄"
+   ],
+   "trace": "TR-ORG-05-24",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-PLST-34",
+   "title": "患者列表｜未登录直接请求列表接口",
+   "module": "患者列表",
+   "priority": "P0",
+   "type": "安全",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「系统管理 → 患者管理（/#/mamagement/patient）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「系统管理 → 患者管理（/#/mamagement/patient）」",
+    "不带 Authorization 头请求列表接口",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/basePatientInfo/page）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "越权/未鉴权请求被拒绝（401/403），不返回业务数据、不落库",
+    "有权限时按需求返回正常结果，无 500 与堆栈外泄"
+   ],
+   "trace": "TR-ORG-05-19",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-PLST-35",
+   "title": "患者列表｜详情接口 id 传非数字（abc）",
+   "module": "患者列表",
+   "priority": "P3",
+   "type": "功能",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「系统管理 → 患者管理（/#/mamagement/patient）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「系统管理 → 患者管理（/#/mamagement/patient）」",
+    "详情接口 id 参数传 abc",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/basePatientInfo/save）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "页面表现与需求一致，异常输入被拦截或给出友好提示",
+    "接口返回结构稳定（success/code + msg），无 500 与堆栈信息",
+    "数据变化与页面展示一致，可重复复现"
+   ],
+   "trace": "TR-ORG-05-16",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-PLST-36",
+   "title": "患者列表｜详情接口 id 拼 1000 字符串",
+   "module": "患者列表",
+   "priority": "P3",
+   "type": "安全",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「系统管理 → 患者管理（/#/mamagement/patient）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「系统管理 → 患者管理（/#/mamagement/patient）」",
+    "id 参数拼接 1000 个字符",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/basePatientInfo/save）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "越权/未鉴权请求被拒绝（401/403），不返回业务数据、不落库",
+    "有权限时按需求返回正常结果，无 500 与堆栈外泄"
+   ],
+   "trace": "TR-ORG-05-16",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-PLST-37",
+   "title": "患者列表｜筛选后刷新页面条件保持",
+   "module": "患者列表",
+   "priority": "P3",
+   "type": "功能",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「系统管理 → 患者管理（/#/mamagement/patient）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「系统管理 → 患者管理（/#/mamagement/patient）」",
+    "设置筛选条件后刷新页面，观察条件是否保留",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/basePatientInfo/page）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "页面表现与需求一致，异常输入被拦截或给出友好提示",
+    "接口返回结构稳定（success/code + msg），无 500 与堆栈信息",
+    "数据变化与页面展示一致，可重复复现"
+   ],
+   "trace": "TR-ORG-05-24",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-PLST-38",
+   "title": "患者列表｜列表排序切换后翻页",
+   "module": "患者列表",
+   "priority": "P3",
+   "type": "功能",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「系统管理 → 患者管理（/#/mamagement/patient）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「系统管理 → 患者管理（/#/mamagement/patient）」",
+    "切换排序字段后翻到第 2 页，核对排序是否延续",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/basePatientInfo/page）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "页面表现与需求一致，异常输入被拦截或给出友好提示",
+    "接口返回结构稳定（success/code + msg），无 500 与堆栈信息",
+    "数据变化与页面展示一致，可重复复现"
+   ],
+   "trace": "TR-ORG-05-24",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-PLST-39",
+   "title": "患者列表｜列表响应敏感字段脱敏检查（手机号/身份证）",
+   "module": "患者列表",
+   "priority": "P1",
+   "type": "安全",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「系统管理 → 患者管理（/#/mamagement/patient）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「系统管理 → 患者管理（/#/mamagement/patient）」",
+    "请求列表接口，检查手机号、身份证号是否脱敏",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/basePatientInfo/page）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "越权/未鉴权请求被拒绝（401/403），不返回业务数据、不落库",
+    "有权限时按需求返回正常结果，无 500 与堆栈外泄"
+   ],
+   "trace": "TR-ORG-05-19",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-PLST-40",
+   "title": "患者列表｜分页参数边界（page=0 / pageSize=-1）",
+   "module": "患者列表",
+   "priority": "P3",
+   "type": "功能",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「系统管理 → 患者管理（/#/mamagement/patient）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「系统管理 → 患者管理（/#/mamagement/patient）」",
+    "请求列表时把 page 设为 0、pageSize 设为 -1",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/basePatientInfo/page）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "页面表现与需求一致，异常输入被拦截或给出友好提示",
+    "接口返回结构稳定（success/code + msg），无 500 与堆栈信息",
+    "数据变化与页面展示一致，可重复复现"
+   ],
+   "trace": "TR-ORG-05-24",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-PLST-41",
+   "title": "患者列表｜排序参数注入（orderBy=id;drop table）",
+   "module": "患者列表",
+   "priority": "P2",
+   "type": "安全",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「系统管理 → 患者管理（/#/mamagement/patient）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「系统管理 → 患者管理（/#/mamagement/patient）」",
+    "orderBy 参数传入 SQL 片段后请求列表",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/basePatientInfo/page）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "越权/未鉴权请求被拒绝（401/403），不返回业务数据、不落库",
+    "有权限时按需求返回正常结果，无 500 与堆栈外泄"
+   ],
+   "trace": "TR-ORG-05-24",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-PLST-42",
+   "title": "患者列表｜筛选日期格式非法（2026-13-45）",
+   "module": "患者列表",
+   "priority": "P2",
+   "type": "功能",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「系统管理 → 患者管理（/#/mamagement/patient）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「系统管理 → 患者管理（/#/mamagement/patient）」",
+    "筛选日期填入 2026-13-45 后查询",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/basePatientInfo/page）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "页面表现与需求一致，异常输入被拦截或给出友好提示",
+    "接口返回结构稳定（success/code + msg），无 500 与堆栈信息",
+    "数据变化与页面展示一致，可重复复现"
+   ],
+   "trace": "TR-ORG-05-24",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-PLST-43",
+   "title": "患者列表｜详情接口不传 id 直接请求",
+   "module": "患者列表",
+   "priority": "P3",
+   "type": "功能",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「系统管理 → 患者管理（/#/mamagement/patient）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「系统管理 → 患者管理（/#/mamagement/patient）」",
+    "详情接口不带 id 参数请求",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/basePatientInfo/save）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "页面表现与需求一致，异常输入被拦截或给出友好提示",
+    "接口返回结构稳定（success/code + msg），无 500 与堆栈信息",
+    "数据变化与页面展示一致，可重复复现"
+   ],
+   "trace": "TR-ORG-05-16",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-PLST-44",
+   "title": "患者列表｜连续刷新列表 5 次（重复请求）",
+   "module": "患者列表",
+   "priority": "P3",
+   "type": "功能",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「系统管理 → 患者管理（/#/mamagement/patient）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「系统管理 → 患者管理（/#/mamagement/patient）」",
+    "连续刷新列表页面 5 次，观察是否报错或重复渲染",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/basePatientInfo/page）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "页面表现与需求一致，异常输入被拦截或给出友好提示",
+    "接口返回结构稳定（success/code + msg），无 500 与堆栈信息",
+    "数据变化与页面展示一致，可重复复现"
+   ],
+   "trace": "TR-ORG-05-24",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-PLST-45",
+   "title": "患者列表｜列表接口返回结构完整性（success/code/msg/total/list）",
+   "module": "患者列表",
+   "priority": "P2",
+   "type": "功能",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「系统管理 → 患者管理（/#/mamagement/patient）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「系统管理 → 患者管理（/#/mamagement/patient）」",
+    "请求列表接口，检查返回字段是否齐全、是否有 null 值",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/basePatientInfo/page）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "页面表现与需求一致，异常输入被拦截或给出友好提示",
+    "接口返回结构稳定（success/code + msg），无 500 与堆栈信息",
+    "数据变化与页面展示一致，可重复复现"
+   ],
+   "trace": "TR-ORG-05-24",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-PLST-46",
+   "title": "患者列表｜护士账号查询列表的数据范围（越权读取）",
+   "module": "患者列表",
+   "priority": "P0",
+   "type": "安全",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「系统管理 → 患者管理（/#/mamagement/patient）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「系统管理 → 患者管理（/#/mamagement/patient）」",
+    "用护士账号 token 请求列表接口，核对是否只返回本人/本科室数据",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/basePatientInfo/page）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "越权/未鉴权请求被拒绝（401/403），不返回业务数据、不落库",
+    "有权限时按需求返回正常结果，无 500 与堆栈外泄"
+   ],
+   "trace": "TR-ORG-05-19",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-PLST-47",
+   "title": "患者列表｜请求体字段类型错误（id 传字符串 abc）",
+   "module": "患者列表",
+   "priority": "P2",
+   "type": "功能",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「系统管理 → 患者管理（/#/mamagement/patient）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「系统管理 → 患者管理（/#/mamagement/patient）」",
+    "把请求中的 id 改为字符串 abc 后提交",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/basePatientInfo/save）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "页面表现与需求一致，异常输入被拦截或给出友好提示",
+    "接口返回结构稳定（success/code + msg），无 500 与堆栈信息",
+    "数据变化与页面展示一致，可重复复现"
+   ],
+   "trace": "TR-ORG-05-16",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-PLST-48",
+   "title": "患者列表｜缺少 Content-Type 头直连接口",
+   "module": "患者列表",
+   "priority": "P3",
+   "type": "功能",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「系统管理 → 患者管理（/#/mamagement/patient）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「系统管理 → 患者管理（/#/mamagement/patient）」",
+    "直连接口时不带 Content-Type 请求",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/basePatientInfo/save）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "页面表现与需求一致，异常输入被拦截或给出友好提示",
+    "接口返回结构稳定（success/code + msg），无 500 与堆栈信息",
+    "数据变化与页面展示一致，可重复复现"
+   ],
+   "trace": "TR-ORG-05-16",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-PLST-49",
+   "title": "患者列表｜大页码 + 大 pageSize 组合（9999 页 1000 条）",
+   "module": "患者列表",
+   "priority": "P3",
+   "type": "功能",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「系统管理 → 患者管理（/#/mamagement/patient）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「系统管理 → 患者管理（/#/mamagement/patient）」",
+    "请求 page=9999&pageSize=1000 的列表",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/basePatientInfo/page）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "页面表现与需求一致，异常输入被拦截或给出友好提示",
+    "接口返回结构稳定（success/code + msg），无 500 与堆栈信息",
+    "数据变化与页面展示一致，可重复复现"
+   ],
+   "trace": "TR-ORG-05-24",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-PLST-50",
+   "title": "患者列表｜后端不可用时页面提示（停 8090 后查询）",
+   "module": "患者列表",
+   "priority": "P2",
+   "type": "功能",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「系统管理 → 患者管理（/#/mamagement/patient）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「系统管理 → 患者管理（/#/mamagement/patient）」",
+    "临时停止 8090 后端后点击查询，观察错误提示",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/basePatientInfo/save）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "页面表现与需求一致，异常输入被拦截或给出友好提示",
+    "接口返回结构稳定（success/code + msg），无 500 与堆栈信息",
+    "数据变化与页面展示一致，可重复复现"
+   ],
+   "trace": "TR-ORG-05-16",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-PLST-51",
+   "title": "患者列表｜翻页数据去重（第 1 页与第 2 页不重复）",
+   "module": "患者列表",
+   "priority": "P2",
+   "type": "功能",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「系统管理 → 患者管理（/#/mamagement/patient）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「系统管理 → 患者管理（/#/mamagement/patient）」",
+    "翻到第 2 页，核对与第 1 页记录无重复",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/basePatientInfo/page）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "页面表现与需求一致，异常输入被拦截或给出友好提示",
+    "接口返回结构稳定（success/code + msg），无 500 与堆栈信息",
+    "数据变化与页面展示一致，可重复复现"
+   ],
+   "trace": "TR-ORG-05-24",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-PLST-52",
+   "title": "患者列表｜越权请求后审计日志检查",
+   "module": "患者列表",
+   "priority": "P2",
+   "type": "安全",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「系统管理 → 患者管理（/#/mamagement/patient）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「系统管理 → 患者管理（/#/mamagement/patient）」",
+    "护士越权请求后检查后台是否记录审计/操作日志",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/basePatientInfo/page）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "越权/未鉴权请求被拒绝（401/403），不返回业务数据、不落库",
+    "有权限时按需求返回正常结果，无 500 与堆栈外泄"
+   ],
+   "trace": "TR-ORG-05-19",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-PLST-53",
+   "title": "患者列表｜两个标签页同时查询列表",
+   "module": "患者列表",
+   "priority": "P3",
+   "type": "功能",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「系统管理 → 患者管理（/#/mamagement/patient）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「系统管理 → 患者管理（/#/mamagement/patient）」",
+    "同时打开两个标签页查询同一列表，核对结果一致",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/basePatientInfo/page）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "页面表现与需求一致，异常输入被拦截或给出友好提示",
+    "接口返回结构稳定（success/code + msg），无 500 与堆栈信息",
+    "数据变化与页面展示一致，可重复复现"
+   ],
+   "trace": "TR-ORG-05-24",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-PLST-54",
+   "title": "患者列表｜表头字段名称与顺序核对",
+   "module": "患者列表",
+   "priority": "P3",
+   "type": "功能",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「系统管理 → 患者管理（/#/mamagement/patient）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「系统管理 → 患者管理（/#/mamagement/patient）」",
+    "逐列核对表头名称、顺序与需求文档是否一致",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/basePatientInfo/page）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "页面表现与需求一致，异常输入被拦截或给出友好提示",
+    "接口返回结构稳定（success/code + msg），无 500 与堆栈信息",
+    "数据变化与页面展示一致，可重复复现"
+   ],
+   "trace": "TR-ORG-05-24",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-PLST-55",
+   "title": "患者列表｜筛选条件逐个单独验证（结果准确性）",
+   "module": "患者列表",
+   "priority": "P1",
+   "type": "功能",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「系统管理 → 患者管理（/#/mamagement/patient）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「系统管理 → 患者管理（/#/mamagement/patient）」",
+    "对每个筛选条件单独查询，核对结果与条件匹配",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/basePatientInfo/page）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "页面表现与需求一致，异常输入被拦截或给出友好提示",
+    "接口返回结构稳定（success/code + msg），无 500 与堆栈信息",
+    "数据变化与页面展示一致，可重复复现"
+   ],
+   "trace": "TR-ORG-05-24",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-PLST-56",
+   "title": "患者列表｜点击记录进入详情并核对字段一致性",
+   "module": "患者列表",
+   "priority": "P2",
+   "type": "功能",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「系统管理 → 患者管理（/#/mamagement/patient）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「系统管理 → 患者管理（/#/mamagement/patient）」",
+    "点击列表中任一记录进入详情，核对字段与列表一致",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/basePatientInfo/page）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "页面表现与需求一致，异常输入被拦截或给出友好提示",
+    "接口返回结构稳定（success/code + msg），无 500 与堆栈信息",
+    "数据变化与页面展示一致，可重复复现"
+   ],
+   "trace": "TR-ORG-05-24",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-PLST-57",
+   "title": "患者列表｜分页 total 与数据库 count 一致性核对",
+   "module": "患者列表",
+   "priority": "P2",
+   "type": "功能",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「系统管理 → 患者管理（/#/mamagement/patient）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「系统管理 → 患者管理（/#/mamagement/patient）」",
+    "翻到最后一页，核对 total 与 stoma 库 count(*) 是否一致",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/basePatientInfo/page）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "页面表现与需求一致，异常输入被拦截或给出友好提示",
+    "接口返回结构稳定（success/code + msg），无 500 与堆栈信息",
+    "数据变化与页面展示一致，可重复复现"
+   ],
+   "trace": "TR-ORG-05-24",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-PLST-58",
+   "title": "患者列表｜筛选后继续翻页（条件是否丢失）",
+   "module": "患者列表",
+   "priority": "P2",
+   "type": "功能",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「系统管理 → 患者管理（/#/mamagement/patient）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「系统管理 → 患者管理（/#/mamagement/patient）」",
+    "设置筛选条件后翻到第 2 页，核对条件是否保持",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/basePatientInfo/page）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "页面表现与需求一致，异常输入被拦截或给出友好提示",
+    "接口返回结构稳定（success/code + msg），无 500 与堆栈信息",
+    "数据变化与页面展示一致，可重复复现"
+   ],
+   "trace": "TR-ORG-05-24",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-PLST-59",
+   "title": "患者列表｜无数据时表头与空状态同时展示",
+   "module": "患者列表",
+   "priority": "P3",
+   "type": "功能",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「系统管理 → 患者管理（/#/mamagement/patient）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「系统管理 → 患者管理（/#/mamagement/patient）」",
+    "查询无结果时核对表头与空状态提示是否同时存在",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/basePatientInfo/page）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "页面表现与需求一致，异常输入被拦截或给出友好提示",
+    "接口返回结构稳定（success/code + msg），无 500 与堆栈信息",
+    "数据变化与页面展示一致，可重复复现"
+   ],
+   "trace": "TR-ORG-05-24",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-PLST-60",
+   "title": "患者列表｜列表返回首页再进入（状态复位）",
+   "module": "患者列表",
+   "priority": "P3",
+   "type": "功能",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「系统管理 → 患者管理（/#/mamagement/patient）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「系统管理 → 患者管理（/#/mamagement/patient）」",
+    "从列表进入其他页面再返回，核对筛选与分页状态",
+    "记录页面表现与请求/响应（浏览器 Network 或接口工具复核：/basePatientInfo/page）",
+    "必要时在 MySQL 3308 的 stoma 库核对数据变化"
+   ],
+   "expected": [
+    "页面表现与需求一致，异常输入被拦截或给出友好提示",
+    "接口返回结构稳定（success/code + msg），无 500 与堆栈信息",
+    "数据变化与页面展示一致，可重复复现"
+   ],
+   "trace": "TR-ORG-05-24",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-PLST-61",
+   "title": "患者列表｜导出/批量操作在筛选结果为空时执行",
+   "module": "患者列表",
+   "priority": "P2",
+   "type": "功能",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「系统管理 → 患者管理（/#/mamagement/patient）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「系统管理 → 患者管理（/#/mamagement/patient）」",
+    "筛选结果为空时执行导出或批量操作",
+    "其余必填项按正常值填写后提交",
+    "记录提示文案与请求响应，必要时在 stoma 库核对"
+   ],
+   "expected": [
+    "按需求拦截或给出友好提示，提示文案与规则一致",
+    "接口直连同样返回校验结果，不产生脏数据"
+   ],
+   "trace": "TR-ORG-05",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  },
+  {
+   "id": "TC-PLST-62",
+   "title": "患者列表｜日期范围倒置（结束早于开始）",
+   "module": "患者列表",
+   "priority": "P2",
+   "type": "功能",
+   "precondition": [
+    "已使用管理员账号登录系统（http://localhost:8091，15088889999 / 123456）",
+    "已进入「系统管理 → 患者管理（/#/mamagement/patient）」页面，列表有可用数据"
+   ],
+   "steps": [
+    "进入「系统管理 → 患者管理（/#/mamagement/patient）」",
+    "筛选时把结束日期设为早于开始日期",
+    "其余必填项按正常值填写后提交",
+    "记录提示文案与请求响应，必要时在 stoma 库核对"
+   ],
+   "expected": [
+    "按需求拦截或给出友好提示，提示文案与规则一致",
+    "接口直连同样返回校验结果，不产生脏数据"
+   ],
+   "trace": "TR-ORG-05",
+   "status": "未执行",
+   "actual": "",
+   "executor": "",
+   "studentId": "249970944",
+   "executedAt": "",
+   "deviceId": "",
+   "signature": "",
+   "bugId": ""
+  }
+ ]
+}
