@@ -11,7 +11,10 @@
   "note": "用例按「字段校验（必填/长度/格式/枚举/唯一）＋列表交互＋权限鉴权＋数据一致性＋异常健壮性」展开，trace 对应测试需求细化表编号，可直接照步骤执行。",
   "generator": "field-level-expansion",
   "purpose": "供开发执行（开发者测试）：原执行稿重置为未执行，并按字段级展开补充用例",
-  "statusSummary": "未执行 70 条（原有 20 + 补充 50）"
+  "statusSummary": "未执行 70 条（原有 20 + 补充 50）",
+  "dbTable": "record_problem + record_option",
+  "dbColumns": "record_problem: id,description,question_type,create_user_id,create_time,update_user_id,update_time,version；record_option: id,description,bind_problem,score,option_order,create_user_id,create_time,update_user_id,update_time,version",
+  "dbNote": "以上为 MySQL 3308 stoma 库的实际表字段（2026-12-31 查询 information_schema）。需求细化表里存在、库表未建的字段（如科室管理的科室编码/状态/简介，参数配置的菜单名称/图标/路由等），相关用例执行时若入口或字段不存在，按「跳过（阻塞：字段未实现）」处理，不要记为通过。"
  },
  "cases": [
   {
