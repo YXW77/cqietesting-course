@@ -117,6 +117,9 @@ public class TestCasePanel extends JPanel {
     private final JTextField executorField = new JTextField(8);
     private final JTextField studentIdField = new JTextField(9);
     private final JTextField reportDirField = new JTextField(26);
+    private final JComboBox<String> moduleBox = new JComboBox<String>(new String[]{"全部模块"});
+    private String selectedModule = "全部模块";
+    private boolean updatingModules = false;
     private String lastExecutor = "";
     private String lastStudentId = "";
     private final JTable table = new JTable(model) {
@@ -371,6 +374,22 @@ public class TestCasePanel extends JPanel {
 
         JPanel row2 = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 3));
         row2.setBackground(C_BG);
+        JLabel modLabel = new JLabel("业务模块：");
+        modLabel.setForeground(C_TEXT);
+        modLabel.setFont(new Font("Microsoft YaHei", Font.PLAIN, 12));
+        row2.add(modLabel);
+        styleWhiteCombo(moduleBox);
+        moduleBox.setFont(new Font("Microsoft YaHei", Font.PLAIN, 12));
+        moduleBox.setToolTipText("按业务模块筛选用例；选择「全部模块」显示全部");
+        moduleBox.addActionListener(e -> {
+            if (updatingModules) {
+                return;
+            }
+            Object v = moduleBox.getSelectedItem();
+            selectedModule = v == null ? "全部模块" : String.valueOf(v);
+            refresh();
+        });
+        row2.add(moduleBox);
         row2.add(blueButton("刷新", new Runnable() {
             @Override
             public void run() {
@@ -645,6 +664,33 @@ public class TestCasePanel extends JPanel {
         }
     }
 
+    /** 根据当前文档的业务模块刷新下拉框，保留已选模块。 */
+    private void updateModuleBox(TestCaseDocument doc) {
+        updatingModules = true;
+        try {
+            List<String> mods = new ArrayList<String>();
+            mods.add("全部模块");
+            if (doc != null) {
+                for (TestCase c : doc.cases) {
+                    String m = c.module == null || c.module.trim().length() == 0 ? "未分模块" : c.module.trim();
+                    if (!mods.contains(m)) {
+                        mods.add(m);
+                    }
+                }
+            }
+            if (!mods.contains(selectedModule)) {
+                selectedModule = "全部模块";
+            }
+            moduleBox.removeAllItems();
+            for (String m : mods) {
+                moduleBox.addItem(m);
+            }
+            moduleBox.setSelectedItem(selectedModule);
+        } finally {
+            updatingModules = false;
+        }
+    }
+
     private void refresh() {
         int selected = table.getSelectedRow();
         // 保留刷新前的勾选状态
@@ -655,7 +701,8 @@ public class TestCasePanel extends JPanel {
             }
         }
         TestCaseDocument doc = service.getDocument();
-        model.setDocument(doc);
+        updateModuleBox(doc);
+        model.setDocument(doc, "全部模块".equals(selectedModule) ? null : selectedModule);
         for (int i = 0; i < model.getRowCount(); i++) {
             TestCase c = model.getCase(i);
             if (c != null && keep.contains(c.id)) {
@@ -665,16 +712,18 @@ public class TestCasePanel extends JPanel {
         if (doc == null) {
             infoLabel.setText("未加载用例文件（点「打开用例文件」或双击 .testcases.json）");
             detail.setText("<html><body style='font-family:Microsoft YaHei;font-size:13px;color:#24292F;'>"
-                    + "<p>未加载用例。请在项目中打开由 testcase-generation 生成的 .testcases.json。</p>"
+                    + "<p>未加载用例。请在项目中打开由 testcase-generation / performance-test 生成的 .testcases.json。</p>"
                     + "</body></html>");
             repaint();
             return;
         }
         String name = doc.file == null ? "（内存）" : doc.file.getName();
-        infoLabel.setText(String.format("文件：%s%s　共 %d 条 ｜ 通过 %d ｜ 未通过 %d ｜ 跳过 %d ｜ 未执行 %d",
+        infoLabel.setText(String.format("文件：%s%s　%s共 %d 条（当前显示 %d 条）｜ 通过 %d ｜ 未通过 %d ｜ 跳过 %d ｜ 未执行 %d",
                 name,
                 doc.readOnly ? "（只读：" + doc.parseNote + "）" : "",
+                "全部模块".equals(selectedModule) ? "" : "业务模块「" + selectedModule + "」｜ ",
                 doc.cases.size(),
+                model.getRowCount(),
                 doc.countByStatus(TestCase.STATUS_PASS),
                 doc.countByStatus(TestCase.STATUS_FAIL),
                 doc.countByStatus(TestCase.STATUS_SKIP),
@@ -701,11 +750,9 @@ public class TestCasePanel extends JPanel {
     }
 
     private void openFile() {
-        // 只让选 *.testcases.json / *.testcases.md，避免误选评审数据、package.json 这类普通 json
-        FileChooserDescriptor d = new FileChooserDescriptor(true, false, false, false, false, false);
+        FileChooserDescriptor d = FileChooserDescriptorFactory.createSingleFileDescriptor("json");
         d.setTitle("选择 .testcases.json 用例文件");
-        d.setDescription("只显示 *.testcases.json 与 *.testcases.md（由 testcase-generation 生成，须含 meta 与 cases）");
-        d.withFileFilter(file -> file.getName().endsWith(".testcases.json") || file.getName().endsWith(".testcases.md"));
+        d.setDescription("由 testcase-generation 或 performance-test 技能生成的 .testcases.json 用例文件");
         VirtualFile[] files = FileChooser.chooseFiles(d, project, null);
         if (files.length == 0) {
             return;
@@ -718,22 +765,8 @@ public class TestCasePanel extends JPanel {
             service.load(file);
             info("已加载用例文件：" + file.getName());
         } catch (IOException ex) {
-            error("加载失败：" + ex.getMessage() + "。" + diagnose(file, ex));
+            error("加载失败：" + ex.getMessage());
         }
-    }
-
-    /** 把常见的"选错文件"翻成一句人话，省得学生去猜 cases 数组是什么。 */
-    private static String diagnose(File file, IOException ex) {
-        String msg = String.valueOf(ex.getMessage());
-        String name = file == null ? "" : file.getName();
-        if (msg.contains("cases")) {
-            return "该文件不是用例文件：请选择由 testcase-generation 生成、含 meta 与 cases 数组的 *.testcases.json，"
-                    + "例如 作业文档/患者术后随访管理系统.testcases.json；评审数据 *.json 不能被本插件加载";
-        }
-        if (!name.endsWith(".testcases.json") && !name.endsWith(".testcases.md")) {
-            return "该文件名后缀不对：请把用例文件命名为 xxx.testcases.json，双击它才会自动加载";
-        }
-        return "请检查文件是否为合法 JSON（可用浏览器或在线 JSON 校验）";
     }
 
     /** 打开蓝白配色的禅道连接配置弹窗（可修改 IP/地址并测试连接）。 */
@@ -759,42 +792,14 @@ public class TestCasePanel extends JPanel {
         }
         try {
             File out = SummaryReport.write(doc, dir);
-            openReport(out);
+            VirtualFile vf = LocalFileSystem.getInstance().refreshAndFindFileByIoFile(out);
+            if (vf != null) {
+                FileEditorManager.getInstance(project).openFile(vf, true);
+            }
             info("已生成执行汇总报告：" + out.getAbsolutePath());
         } catch (IOException ex) {
             error("生成汇总报告失败：" + ex.getMessage());
         }
-    }
-
-    /**
-     * 报告写完磁盘后再在编辑器里打开。
-     * VFS 刷新必须在写动作里做：在 EDT 上直接调 refreshAndFindFileByIoFile 会抛
-     * "Access is allowed from write thread only"，IDE 还会弹「IDE 找不到以下文件…请重试」的对话框，
-     * 并把锅算在插件头上。刷新失败也不影响报告本身（文件已经在磁盘上）。
-     */
-    private void openReport(final File out) {
-        if (out == null) {
-            return;
-        }
-        ApplicationManager.getApplication().invokeLater(new Runnable() {
-            @Override
-            public void run() {
-                final VirtualFile[] holder = new VirtualFile[1];
-                try {
-                    ApplicationManager.getApplication().runWriteAction(new Runnable() {
-                        @Override
-                        public void run() {
-                            holder[0] = LocalFileSystem.getInstance().refreshAndFindFileByIoFile(out);
-                        }
-                    });
-                } catch (Throwable ex) {
-                    holder[0] = null;
-                }
-                if (holder[0] != null) {
-                    FileEditorManager.getInstance(project).openFile(holder[0], true);
-                }
-            }
-        });
     }
 
     /** 扫描项目内所有 *.testcases.json，让用户勾选要汇总的文件，再生成「全部用例执行汇总.html」。 */
@@ -942,7 +947,10 @@ public class TestCasePanel extends JPanel {
         }
         try {
             File out = SummaryReport.writeAll(docs, outDir);
-            openReport(out);
+            VirtualFile vf = LocalFileSystem.getInstance().refreshAndFindFileByIoFile(out);
+            if (vf != null) {
+                FileEditorManager.getInstance(project).openFile(vf, true);
+            }
             info("已汇总 " + docs.size() + " 个用例文件，生成：" + out.getAbsolutePath());
         } catch (IOException ex) {
             error("生成全部汇总失败：" + ex.getMessage());
@@ -1153,6 +1161,7 @@ public class TestCasePanel extends JPanel {
         sb.append("<div style='color:").append(proofColor).append(";'>执行凭证：").append(proof).append("</div>");
         sb.append("<h4 style='margin:8px 0 2px;color:#24292F;'>执行结果（实际）</h4>");
         sb.append("<div>").append(esc(c.actual.length() == 0 ? "—" : c.actual)).append("</div>");
+        appendApiInfo(sb, c);
         sb.append("<h4 style='margin:8px 0 2px;color:#24292F;'>前置条件</h4>");
         sb.append(list(c.precondition, false));
         sb.append("<h4 style='margin:8px 0 2px;color:#24292F;'>测试步骤</h4>");
@@ -1175,6 +1184,47 @@ public class TestCasePanel extends JPanel {
         }
         sb.append("</" + tag + ">");
         return sb.toString();
+    }
+
+    /** 展示 performance-test 生成的可选接口与性能字段；旧版 V1 用例无这些字段时自动隐藏。 */
+    private void appendApiInfo(StringBuilder sb, TestCase c) {
+        if (c.extras == null || c.extras.isEmpty()) {
+            return;
+        }
+        String[][] fields = {
+                {"apiPath", "接口地址"}, {"httpMethod", "请求方式"},
+                {"requestHeaders", "请求头部"}, {"requestParams", "请求参数"},
+                {"statusCode", "状态码"}, {"expectedBody", "预期返回"},
+                {"caseTemplate", "用例类别"}, {"apiSource", "接口文档"},
+                {"concurrency", "并发用户数"}, {"duration", "持续时间"},
+                {"p95Threshold", "P95 阈值"}, {"errorRateThreshold", "错误率阈值"},
+                {"tpsThreshold", "TPS 阈值"}
+        };
+        boolean any = false;
+        for (String[] f : fields) {
+            Object v = c.extras.get(f[0]);
+            if (v != null && String.valueOf(v).trim().length() > 0) {
+                any = true;
+                break;
+            }
+        }
+        if (!any) {
+            return;
+        }
+        sb.append("<h4 style='margin:8px 0 2px;color:#0D6EFD;'>接口与性能信息</h4>");
+        sb.append("<table style='width:100%;border-collapse:collapse;font-size:12px;'>");
+        for (String[] f : fields) {
+            Object v = c.extras.get(f[0]);
+            if (v == null || String.valueOf(v).trim().length() == 0) {
+                continue;
+            }
+            String val = esc(String.valueOf(v)).replace("\n", "<br/>");
+            sb.append("<tr><td style='border:1px solid #D0D7DE;padding:4px 6px;background:#F0F1F3;width:110px;'>")
+                    .append(f[1])
+                    .append("</td><td style='border:1px solid #D0D7DE;padding:4px 6px;word-break:break-all;'>")
+                    .append(val).append("</td></tr>");
+        }
+        sb.append("</table>");
     }
 
     private void submitBug() {

@@ -22,20 +22,6 @@ if (-not $javac) {
 }
 $jdkHome = Split-Path -Parent (Split-Path -Parent $javac)
 $jarExe = Join-Path $jdkHome "bin\jar.exe"
-# PyCharm 自带的 JBR 只带 javac 不带 jar，这里再兜底找一次 jar.exe
-if (-not (Test-Path $jarExe)) {
-  foreach ($cand in @($env:JAVA_HOME, "C:\Program Files\Java\jdk-19", "C:\Program Files\Java\jdk-17")) {
-    if ($cand) {
-      $exe = Join-Path $cand "bin\jar.exe"
-      if (Test-Path $exe) { $jarExe = $exe; break }
-    }
-  }
-}
-if (-not (Test-Path $jarExe)) {
-  $cmd = Get-Command jar.exe -ErrorAction SilentlyContinue
-  if ($cmd) { $jarExe = $cmd.Source }
-}
-if (-not (Test-Path $jarExe)) { throw "找不到 jar.exe：请安装 JDK（含 jar 工具）或设置 JAVA_HOME" }
 
 # 2) 查找 PyCharm 的 lib：PYCHARM_LIB -> 常见安装位置
 $ideLib = $env:PYCHARM_LIB
@@ -90,7 +76,7 @@ $manifest = Join-Path $here "build\MANIFEST.MF"
 @(
   "Manifest-Version: 1.0",
   "Implementation-Title: pycharm-testcase-runner",
-  "Implementation-Version: 1.2.1"
+  "Implementation-Version: 1.2.0"
 ) | Set-Content -Path $manifest -Encoding ASCII
 
 $jarPath = Join-Path $dist "pycharm-testcase-runner.jar"
