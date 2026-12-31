@@ -1,0 +1,14 @@
+timeStamp,elapsed,label,responseCode,responseMessage,threadName,dataType,success,failureMessage,bytes,sentBytes,grpThreads,allThreads,URL,Latency,IdleTime,Connect
+1798702663637,136,POST /baseUserInfo/login 登录,200,,00-前置：登录并缓存Token（鉴权） 1-1,text,true,,651,272,1,1,http://127.0.0.1:8090/baseUserInfo/login,136,0,30
+1798702665166,231,TC-API-01 医院分页查询 POST /medicalAuthorizedHospital/page,200,,01-医院管理（系统管理）接口自动化 1-1,text,true,,1563,489,1,1,http://127.0.0.1:8090/medicalAuthorizedHospital/page,231,0,2
+1798702665400,134,TC-API-02 医院详情 GET /medicalAuthorizedHospital/detail/{id},200,,01-医院管理（系统管理）接口自动化 1-1,text,true,,783,441,1,1,http://127.0.0.1:8090/medicalAuthorizedHospital/detail/1,134,0,0
+1798702665535,165,TC-API-03 医院按名称检索 POST /medicalAuthorizedHospital/page,200,,01-医院管理（系统管理）接口自动化 1-1,text,true,,787,534,1,1,http://127.0.0.1:8090/medicalAuthorizedHospital/page,164,0,0
+1798702665702,102,TC-API-04 医院下拉列表 GET /medicalAuthorizedHospital/ddlist,200,,01-医院管理（系统管理）接口自动化 1-1,text,true,,508,439,1,1,http://127.0.0.1:8090/medicalAuthorizedHospital/ddlist,102,0,0
+1798702665811,106,TC-API-05 科室分页查询 POST /medicalDepartment/page,200,,02-科室管理（系统管理）接口自动化 2-1,text,true,,735,495,1,1,http://127.0.0.1:8090/medicalDepartment/page,106,0,1
+1798702665919,218,TC-API-06 科室新增 POST /medicalDepartment/save,200,,02-科室管理（系统管理）接口自动化 2-1,text,true,,345,506,1,1,http://127.0.0.1:8090/medicalDepartment/save,218,0,0
+1798702666138,236,TC-API-07 新增后按名称回查 POST /medicalDepartment/findDepartmentByPage,200,,02-科室管理（系统管理）接口自动化 2-1,text,true,,531,551,1,1,http://127.0.0.1:8090/medicalDepartment/findDepartmentByPage,236,0,0
+1798702666376,162,TC-API-08 科室删除（清理数据） POST /medicalDepartment/remove/{id},200,,02-科室管理（系统管理）接口自动化 2-1,text,true,,345,454,1,1,http://127.0.0.1:8090/medicalDepartment/remove/34,162,0,0
+1798702666548,512,TC-API-09 宣教知识分页 POST /knowledgePush/queryByPage,200,,03-宣教知识推送（消息管理）接口自动化 3-1,text,true,,1312,483,1,1,http://127.0.0.1:8090/knowledgePush/queryByPage,512,0,2
+1798702667062,286,TC-API-10 知识详情 GET /knowledgePush/selectKnowledgeById/{id},200,,03-宣教知识推送（消息管理）接口自动化 3-1,text,true,,1872,442,1,1,http://127.0.0.1:8090/knowledgePush/selectKnowledgeById/2,286,0,0
+1798702667349,398,TC-API-11 知识按标题检索 POST /knowledgePush/queryByPage,200,,03-宣教知识推送（消息管理）接口自动化 3-1,text,true,,1095,500,1,1,http://127.0.0.1:8090/knowledgePush/queryByPage,398,0,0
+1798702667751,7,TC-API-12 无 token 访问知识分页,200,,04-鉴权反例（无 token 访问） 4-1,text,true,,232,239,1,1,http://127.0.0.1:8090/knowledgePush/queryByPage,7,0,1

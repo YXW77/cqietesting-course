@@ -1,0 +1,85 @@
+{
+  "summary": {
+    "start": "2026-12-31 15:31:03",
+    "end": "2026-12-31 15:32:20",
+    "elapsed": 76.3,
+    "base_url": "http://localhost:8091",
+    "browser": "Microsoft Edge（Selenium 4 自带驱动管理）",
+    "total": 10,
+    "passed": 10,
+    "failed": 0,
+    "pass_rate": 1.0
+  },
+  "cases": [
+    {
+      "case": "test_01_login_success",
+      "title": "UI-01 正确账号密码登录成功，跳转首页且写入登录 cookie",
+      "status": "通过",
+      "elapsed": 3.62,
+      "detail": ""
+    },
+    {
+      "case": "test_02_login_wrong_password",
+      "title": "UI-02 错误密码登录被拦截，停留在登录页并给出提示",
+      "status": "通过",
+      "elapsed": 2.37,
+      "detail": ""
+    },
+    {
+      "case": "test_03_hospital_search",
+      "title": "UI-03 医院管理按名称精确检索，命中行数与关键字均正确",
+      "status": "通过",
+      "elapsed": 2.05,
+      "detail": ""
+    },
+    {
+      "case": "test_04_hospital_reset",
+      "title": "UI-04 点击重置后检索条件清空，列表恢复全量 3 行",
+      "status": "通过",
+      "elapsed": 1.95,
+      "detail": ""
+    },
+    {
+      "case": "test_05_hospital_add_dialog",
+      "title": "UI-05 新增医院弹窗要素完整（标题/必填项/确定取消），取消后不落库",
+      "status": "通过",
+      "elapsed": 4.66,
+      "detail": ""
+    },
+    {
+      "case": "test_06_department_filter_by_hospital",
+      "title": "UI-06 按所属医院（联想输入）筛选后，结果每行所属医院与条件一致",
+      "status": "通过",
+      "elapsed": 5.13,
+      "detail": ""
+    },
+    {
+      "case": "test_07_department_empty_search",
+      "title": "UI-07 检索不存在的科室名称，列表给出「暂无数据」提示",
+      "status": "通过",
+      "elapsed": 1.8,
+      "detail": ""
+    },
+    {
+      "case": "test_08_knowledge_search",
+      "title": "UI-08 宣教知识按标题模糊检索，命中结果标题包含关键字",
+      "status": "通过",
+      "elapsed": 1.85,
+      "detail": ""
+    },
+    {
+      "case": "test_09_knowledge_header",
+      "title": "UI-09 宣教知识列表表头字段齐全（封面/标题/阅读量/关注度/发布人/状态/操作）",
+      "status": "通过",
+      "elapsed": 0.49,
+      "detail": ""
+    },
+    {
+      "case": "test_10_knowledge_row_fields",
+      "title": "UI-10 宣教知识数据行字段非空且状态取值合法（审核通过/审核中/未通过）",
+      "status": "通过",
+      "elapsed": 1.7,
+      "detail": ""
+    }
+  ]
+}

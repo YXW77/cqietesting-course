@@ -1,0 +1,2 @@
+base_url,phone,password,hospital_keyword,hospital_phone,hospital_total_rows,department_hospital,not_exist_department,knowledge_keyword,add_dialog_title
+http://localhost:8091,15088889999,123456,重庆医科大学附属第一医院,023-68811360,3,重庆医科大学附属第一医院,不存在的科室_自动化校验,造口,添加授权医院
